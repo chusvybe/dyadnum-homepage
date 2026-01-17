@@ -1,0 +1,12 @@
+# Prevent Internet Archive and web scrapers
+User-agent: ia_archiver
+Disallow: /
+
+User-agent: archive.org_bot
+Disallow: /
+
+# Allow search engines but protect sensitive pages
+User-agent: *
+Disallow: /api/
+Disallow: /admin/
+Allow: /
