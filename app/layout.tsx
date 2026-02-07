@@ -3,6 +3,7 @@ import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import localFont from "next/font/local";
+import { PostHogProvider } from "./providers";
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-geist" });
 const geistMono = Geist_Mono({
@@ -162,29 +163,31 @@ export default function RootLayout({
       <body
         className={`${geist.variable} ${geistMono.variable} ${ownersWide.variable} ${InstrumentSerif.variable} font-sans antialiased bg-black text-white select-none`}
       >
-        {/* SVG filters for glass effects */}
-        <svg style={{ position: "absolute", width: 0, height: 0 }}>
-          <defs>
-            <filter id="glass-distortion">
-              <feTurbulence
-                type="fractalNoise"
-                baseFrequency="0.02"
-                numOctaves="1"
-                result="turbulence"
-                seed="1"
-              />
-              <feDisplacementMap
-                in2="turbulence"
-                in="SourceGraphic"
-                scale="1"
-                xChannelSelector="R"
-                yChannelSelector="G"
-              />
-            </filter>
-          </defs>
-        </svg>
-        {children}
-        <Analytics />
+        <PostHogProvider>
+          {/* SVG filters for glass effects */}
+          <svg style={{ position: "absolute", width: 0, height: 0 }}>
+            <defs>
+              <filter id="glass-distortion">
+                <feTurbulence
+                  type="fractalNoise"
+                  baseFrequency="0.02"
+                  numOctaves="1"
+                  result="turbulence"
+                  seed="1"
+                />
+                <feDisplacementMap
+                  in2="turbulence"
+                  in="SourceGraphic"
+                  scale="1"
+                  xChannelSelector="R"
+                  yChannelSelector="G"
+                />
+              </filter>
+            </defs>
+          </svg>
+          {children}
+          <Analytics />
+        </PostHogProvider>
       </body>
     </html>
   );
