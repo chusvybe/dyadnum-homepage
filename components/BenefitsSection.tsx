@@ -1,50 +1,9 @@
 "use client";
 import React from 'react';
-import BenefitCard from './BenefitCard';
-
-interface BenefitItem {
-  title: string;
-  description: string;
-  image: string;
-  imageWidth?: number;
-  imageHeight?: number;
-  className?: string;
-  imageClassName?: string;
-  contentClassName?: string;
-  isBackgroundImage?: boolean;
-}
-
-const benefitsData: BenefitItem[] = [
-  {
-    title: 'Adaptive 2FA Security',
-    description: 'From critical actions to irreversible withdrawals, security scales with the moment.',
-    image: '/benefit-1.webp',
-    className: 'h-[450px]',
-    imageWidth: 650,
-    imageHeight: 337,
-  },
-  {
-    title: 'AI-Powered Discipline',
-    description: 'Monitors transactions, safeguards users, and guides every core decision with intelligent insight.',
-    image: '/benefit-2.webp',
-    className: 'h-[450px]',
-  },
-  {
-    title: 'Unlimited 1% Cash Back',
-    description: 'Spend crypto like cash with a virtual Visa or Mastercard linked to your account.',
-    image: '/benefit-3.webp',
-    className: 'h-[450px]',
-  },
-  {
-    title: 'Instant Access & Borderless',
-    description: 'Access deposits and withdrawals in seconds across 100+ authorized countries.',
-    image: '/benefit-4.webp',
-    className: 'h-[450px]',
-    isBackgroundImage: true,
-    imageWidth: 500,
-    imageHeight: 0,
-  },
-];
+import FingerprintScan from './FingerprintScan';
+import AiPoweredChat from './AiPoweredChat';
+import WalletCards from './WalletCards';
+import GlobalAccess from './GlobalAccess';
 
 const BenefitsSection = () => {
   return (
@@ -63,56 +22,24 @@ const BenefitsSection = () => {
       </div>
 
       {/* Benefits Grid */}
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-7xl mx-auto space-y-6">
         {/* Top Row - Uneven columns (3:2 ratio) */}
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-6 mb-6">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
           <div className="md:col-span-3">
-            <BenefitCard
-              title={benefitsData[0].title}
-              description={benefitsData[0].description}
-              image={benefitsData[0].image}
-              className={benefitsData[0].className}
-              imageHeight={benefitsData[0].imageHeight}
-              imageWidth={benefitsData[0].imageWidth}
-              isBackgroundImage={benefitsData[0].isBackgroundImage}
-            />
+            <FingerprintScan />
           </div>
           <div className="md:col-span-2">
-            <BenefitCard
-              title={benefitsData[1].title}
-              description={benefitsData[1].description}
-              image={benefitsData[1].image}
-              className={benefitsData[1].className}
-              imageHeight={benefitsData[1].imageHeight}
-              imageWidth={benefitsData[1].imageWidth}
-              isBackgroundImage={benefitsData[1].isBackgroundImage}
-            />
+            <AiPoweredChat />
           </div>
         </div>
 
         {/* Bottom Row - Uneven columns (2:3 ratio) */}
         <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
           <div className="md:col-span-2">
-            <BenefitCard
-              title={benefitsData[2].title}
-              description={benefitsData[2].description}
-              image={benefitsData[2].image}
-              className={benefitsData[2].className}
-              imageWidth={benefitsData[2].imageWidth}
-              imageHeight={benefitsData[2].imageHeight}
-              isBackgroundImage={benefitsData[2].isBackgroundImage}
-            />
+            <WalletCards />
           </div>
           <div className="md:col-span-3">
-            <BenefitCard
-              title={benefitsData[3].title}
-              description={benefitsData[3].description}
-              image={benefitsData[3].image}
-              className={benefitsData[3].className}
-              imageWidth={benefitsData[3].imageWidth}
-              imageHeight={benefitsData[3].imageHeight}
-              isBackgroundImage={benefitsData[3].isBackgroundImage}
-            />
+            <GlobalAccess />
           </div>
         </div>
       </div>

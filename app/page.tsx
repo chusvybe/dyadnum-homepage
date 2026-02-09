@@ -17,6 +17,9 @@ import CryptoToFiat from "@/components/CryptoToFiat";
 import CryptoControl from "@/components/CryptoControl";
 import ShieldCard from "@/components/ShieldCard";
 import FingerprintScan from "@/components/FingerprintScan";
+import AiPoweredChat from "@/components/AiPoweredChat";
+import WalletCards from "@/components/WalletCards";
+import GlobalAccess from "@/components/GlobalAccess";
 // import ZeroDragSetup from "@/components/ZeroDragSetup";
 
 export default function Home() {
@@ -25,16 +28,6 @@ export default function Home() {
       <HeroSection />
       <AvailableOn />
       <OnboardingSection />
-      <PhoneAnimation />
-      <SpeedometerTile />
-      <ExecuteEarn />
-      <CardScanAnimation />
-      <LimitOrders />
-      <NotificationAlert />
-      <CryptoToFiat />
-      <CryptoControl />
-      <ShieldCard />
-      <FingerprintScan />
       <FeaturesSection />
       <BenefitsSection />
       <TestimonialsSection />

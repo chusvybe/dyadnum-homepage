@@ -16,3 +16,25 @@ export const glassStyle: React.CSSProperties = {
         0px 6px 16px 0px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 8%), transparent)
     `,
 };
+
+
+export const cardBodyStyle: React.CSSProperties = {
+  background:
+    "linear-gradient(0deg, rgba(16, 16, 16, 0.3), rgba(16, 16, 16, 0.3)), linear-gradient(0deg, #141416, #000000)",
+  boxShadow: "0px 0px 30px 0px #0000001A",
+  border: "1px solid #414141",
+  borderRadius: "32px",
+};
+
+  // Glass theme variables
+   export const glassVars = {
+        "--c-glass": "#bbbbbc",
+        "--c-light": "#fff",
+        "--c-dark": "#000",
+        "--c-content": "#e1e1e1",
+        "--c-action": "#03d5ff",
+        "--c-bg": "#1b1b1d",
+        "--glass-reflex-dark": "2",
+        "--glass-reflex-light": "0.3",
+        "--saturation": "150%",
+    } as React.CSSProperties;

@@ -1,6 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { cardBodyStyle } from "./GlassStyle";
 
 
 
@@ -16,84 +17,115 @@ export default function FingerprintScan() {
         "--saturation": "150%",
     } as React.CSSProperties;
     return (
-        <div className="flex items-center justify-center min-h-screen bg-black" style={glassVars}>
+        <div className="flex flex-col items-center justify-center min-h-full w-[372px] md:w-full max-w-[700px] p-8 relative overflow-hidden mx-auto"
+            style={{ ...glassVars, ...cardBodyStyle }}
+        >
+            {/* Decorative Glow Ellipse */}
+            <div
+                className="absolute rounded-full pointer-events-none z-0"
+                style={{
+                    width: '150px',
+                    height: '150px',
+                    left: '-75px',
+                    top: '-75px',
+                    background: '#D9D9D9',
+                    filter: 'blur(80px)',
+                    opacity: 0.15
+                }}
+            />
 
+            {/* Glossy Top Shine Overlay */}
+            {/* <div className="absolute inset-0 bg-gradient-to-b from-white/[0.03] to-transparent rounded-[48px] pointer-events-none z-0" /> */}
+            {/* Background Dots Animation */}
+            {/* Background Dots Animation */}
+            <BackgroundGrid />
 
-            <div className="flex flex-col items-center justify-center min-h-[600px] w-[400px] bg-[#0C0C0C] p-8 rounded-[32px] relative overflow-hidden">
-                {/* Background Dots Animation */}
-                {/* Background Dots Animation */}
-                <BackgroundGrid />
+            {/* Glowing Backdrop for Fingerprint Card */}
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-white/5 blur-[100px] rounded-full pointer-events-none" />
 
-                {/* Glowing Backdrop for Fingerprint Card */}
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-white/5 blur-[100px] rounded-full pointer-events-none" />
+            {/* Fingerprint Card Container */}
+            <div className="relative z-10 w-[280px] h-[280px] flex flex-col items-center justify-center overflow-hidden"
+                style={{
+                    background: "linear-gradient(0deg, rgba(16, 16, 16, 0.3), rgba(16, 16, 16, 0.3)), linear-gradient(0deg, #141416, #141416)",
+                    boxShadow: "0px 0px 30px 0px #0000001A",
+                    border: "1px solid #414141",
+                    borderRadius: "32px",
+                }}
+            >
 
-                {/* Fingerprint Card Container */}
-                <div className="relative z-10 w-[280px] h-[280px] flex flex-col items-center justify-center overflow-hidden"
+                {/* Background Glow - Behind the card */}
+                <div
+                    className="absolute pointer-events-none"
                     style={{
-                        background: "linear-gradient(0deg, rgba(16, 16, 16, 0.3), rgba(16, 16, 16, 0.3)), linear-gradient(0deg, #141416, #141416)",
-                        boxShadow: "0px 0px 30px 0px #0000001A",
-                        border: "1px solid #414141",
-                        borderRadius: "32px",
+                        width: '150px',
+                        height: '150px',
+                        left: '50%',
+                        top: '30%', // Positioned at the top edge of the card area
+                        transform: 'translate(-50%, -50%)', // Pull it up so center is at top edge
+                        background: '#D9D9D9',
+                        opacity: 0.64,
+                        filter: 'blur(150px)',
+                        zIndex: 0,
+                        borderRadius: "100px",
+                    }}
+                />
+                {/* 1. Static Base Fingerprint (Dim) */}
+                <div className="relative w-[160px] h-[160px] opacity-20 grayscale">
+                    <Image
+                        src="/fingerprint.png"
+                        alt="Scan Base"
+                        fill
+                        className="object-contain"
+                    />
+                </div>
+
+                {/* 2. Lit Fingerprint (Revealed by Laser) - Uses maskImage to create illumination effect */}
+                <motion.div
+                    className="absolute w-[160px] h-[160px] z-10"
+                    style={{
+                        // Creates a "window" of light that follows the laser
+                        maskImage: "linear-gradient(to bottom, transparent, black 15%, black 85%, transparent)",
+                        WebkitMaskImage: "linear-gradient(to bottom, transparent, black 15%, black 85%, transparent)",
+                        maskSize: "100% 40px", // Height of the "light" window
+                        WebkitMaskSize: "100% 40px",
+                        maskRepeat: "no-repeat",
+                        WebkitMaskRepeat: "no-repeat",
+                    }}
+                    animate={{
+                        // Synced with ScanningLaser times array for perfect alignment
+                        maskPosition: ["0% -50px", "0% 210px", "0% 210px", "0% -50px"],
+                    }}
+                    transition={{
+                        duration: 4,
+                        times: [0, 0.45, 0.55, 1], // Must match ScanningLaser times
+                        repeat: Infinity,
+                        ease: "easeInOut"
                     }}
                 >
-
-                    {/* Background Glow - Behind the card */}
-                    <div
-                        className="absolute pointer-events-none"
-                        style={{
-                            width: '150px',
-                            height: '150px',
-                            left: '50%',
-                            top: '30%', // Positioned at the top edge of the card area
-                            transform: 'translate(-50%, -50%)', // Pull it up so center is at top edge
-                            background: '#D9D9D9',
-                            opacity: 0.64,
-                            filter: 'blur(80px)',
-                            zIndex: 0,
-                            borderRadius: "100px",
-                        }}
+                    {/* Color Processing: sepia + hue-rotate tints the fingerprint green without needing a second image */}
+                    <Image
+                        src="/fingerprint.png"
+                        alt="Scan Active"
+                        fill
+                        className="object-contain brightness-150 sepia-[1] hue-rotate-100 saturate-[3]"
                     />
-                    {/* Fingerprint Image */}
-                    <div className="relative w-[160px] h-[160px]">
-                        <Image
-                            src="/fingerprint.png"
-                            alt="Fingerprint"
-                            fill
-                            className="object-contain"
-                        />
-                        {/* Active Fingerprint Overlay (lit up by scan) - Optional refinement if needed */}
-                    </div>
+                </motion.div>
 
-                    {/* Laser Scanner */}
-                    <ScanningLaser />
+                {/* Laser Scanner */}
+                <ScanningLaser />
 
-                    {/* Scanning Text */}
-                    <motion.div
-                        className="absolute bottom-8 text-xs font-mono tracking-widest uppercase"
-                        animate={{
-                            color: ["#71717A", "#71717A", "#10B981", "#10B981", "#71717A"],
-                            textShadow: ["0px 0px 0px rgba(16, 185, 129, 0)", "0px 0px 0px rgba(16, 185, 129, 0)", "0px 0px 10px rgba(16, 185, 129, 0.8)", "0px 0px 10px rgba(16, 185, 129, 0.8)", "0px 0px 0px rgba(16, 185, 129, 0)"]
-                        }}
-                        transition={{
-                            duration: 4,
-                            times: [0, 0.4, 0.45, 0.55, 0.6, 1],
-                            repeat: Infinity,
-                            ease: "linear"
-                        }}
-                    >
-                        - Scanning -
-                    </motion.div>
-                </div>
+                {/* Status Text */}
+                <StatusText />
+            </div>
 
-                {/* Text Content */}
-                <div className="relative z-10 mt-12 text-center max-w-md">
-                    <h2 className="text-white text-[28px] font-medium mb-3 tracking-tight">
-                        Adaptive 2FA Security
-                    </h2>
-                    <p className="text-[#A1A1AA] text-[16px] leading-relaxed">
-                        From critical actions to irreversible withdrawals, security scales with the moment.
-                    </p>
-                </div>
+            {/* Text Content */}
+            <div className="relative z-10 mt-12 text-center max-w-md">
+                <h2 className="text-white text-[28px] font-medium mb-3 tracking-tight">
+                    Adaptive 2FA Security
+                </h2>
+                <p className="text-[#A1A1AA] text-[16px] leading-relaxed">
+                    From critical actions to irreversible withdrawals, security scales with the moment.
+                </p>
             </div>
         </div>
     );
@@ -103,13 +135,13 @@ function BackgroundGrid() {
     // Generate a static grid of dots but animate their opacity
     return (
         <div
-            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] flex flex-wrap content-center justify-center gap-2 opacity-30 pointer-events-none z-0"
+            className="absolute top-[35%] left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] flex flex-wrap content-center justify-center gap-2 opacity-30 pointer-events-none z-0"
             style={{
-                maskImage: "radial-gradient(circle, black 30%, transparent 70%)",
-                WebkitMaskImage: "radial-gradient(circle, black 30%, transparent 70%)",
+                maskImage: "radial-gradient(circle, black 50%, transparent 60%)",
+                WebkitMaskImage: "radial-gradient(circle, black 30%, transparent 60%)",
             }}
         >
-            {Array.from({ length: 400 }).map((_, i) => (
+            {Array.from({ length: 2000 }).map((_, i) => (
                 <motion.div
                     key={i}
                     className="w-1 h-1 bg-[#D9D9D9] rounded-full"
@@ -130,45 +162,39 @@ function BackgroundGrid() {
 function ScanningLaser() {
     return (
         <motion.div
-            className="absolute left-0 right-0 h-[20px] z-20 flex items-center justify-center"
-            initial={{ top: "10%" }}
-            animate={{ top: ["10%", "80%", "80%", "10%"] }}
+            className="absolute left-0 right-0 h-[2px] z-30 flex items-center justify-center"
+            initial={{ top: "30%" }}
+            animate={{ top: ["30%", "65%", "65%", "30%"] }}
             transition={{
                 duration: 4,
-                times: [0, 0.45, 0.55, 1], // Scan down (0-45%), pause (45-55%), scan up (55-100%)
+                times: [0, 0.45, 0.55, 1],
                 repeat: Infinity,
                 ease: "easeInOut"
             }}
         >
-            {/* Provided SVG Green Laser */}
-            <svg width="208" height="16" viewBox="0 0 208 16" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-[120%]">
-                <g filter="url(#filter0_f_1_4113)" style={{ mixBlendMode: "plus-lighter" }}>
-                    <path d="M4 8.01779L104 4L204 8.00244L104 12.0005L4 8.01779Z" fill="url(#paint0_linear_1_4113)" />
-                </g>
-                <g filter="url(#filter1_f_1_4113)" style={{ mixBlendMode: "plus-lighter" }}>
-                    <path d="M4 8.01779L104 4L204 8.00244L104 12.0005L4 8.01779Z" fill="url(#paint1_linear_1_4113)" />
-                </g>
-                <defs>
-                    <filter id="filter0_f_1_4113" x="0" y="0" width="208" height="16.0004" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
-                        <feFlood floodOpacity="0" result="BackgroundImageFix" />
-                        <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
-                        <feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_1_4113" />
-                    </filter>
-                    <filter id="filter1_f_1_4113" x="0" y="0" width="208" height="16.0004" filterUnits="userSpaceOnUse" colorInterpolationFilters="sRGB">
-                        <feFlood floodOpacity="0" result="BackgroundImageFix" />
-                        <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape" />
-                        <feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_1_4113" />
-                    </filter>
-                    <linearGradient id="paint0_linear_1_4113" x1="3.99997" y1="8.00023" x2="204" y2="8.00023" gradientUnits="userSpaceOnUse">
-                        <stop stopColor="#136D35" />
-                        <stop offset="1" stopColor="#136D35" />
-                    </linearGradient>
-                    <linearGradient id="paint1_linear_1_4113" x1="3.99997" y1="8.00023" x2="204" y2="8.00023" gradientUnits="userSpaceOnUse">
-                        <stop stopColor="#136D35" />
-                        <stop offset="1" stopColor="#136D35" />
-                    </linearGradient>
-                </defs>
-            </svg>
+            {/* Laser Glow Effect */}
+            <div className="w-4/5 h-full bg-emerald-400 shadow-[0_0_15px_2px_rgba(16,185,129,0.8)] relative">
+                <div className="absolute inset-0 bg-white blur-[1px]" />
+            </div>
         </motion.div>
     );
 }
+
+function StatusText() {
+    return (
+        <motion.div
+            className="absolute bottom-8 text-[10px] font-mono tracking-[0.3em] uppercase"
+            animate={{ opacity: [0.4, 1, 0.4] }}
+            transition={{ duration: 2, repeat: Infinity }}
+        >
+            <span className=""
+                style={{
+                    textShadow: "0 0 10px rgba(16, 185, 129, 0.8)",
+
+                }}
+            >- Scanning -</span>
+        </motion.div>
+    );
+}
+
+
