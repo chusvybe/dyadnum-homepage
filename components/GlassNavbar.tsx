@@ -93,10 +93,10 @@ const GlassNavbar = () => {
       {/* Logo Section - Stays Top Left */}
       <div className="z-50">
         <Image
-          className="dark:invert w-[155px] h-full object-contain"
+          className="dark:invert w-[210.35px] h-full object-contain"
           src="/page-logo.png"
           alt="Dyadnum logo"
-          width={150}
+          width={210.35}
           height={35}
           priority
           draggable={false}

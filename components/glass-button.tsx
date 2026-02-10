@@ -84,7 +84,7 @@ const GlassButton = ({
                 ref={containerRef}
                 style={{
                     borderRadius: "99em",
-                    backgroundColor: "color-mix(in srgb, var(--c-glass) 12%, transparent)",
+                    backgroundColor: "color-mix(in srgb, var(--c-glass) 4%, #FFFFFF03)",
                     backdropFilter: "blur(8px) saturate(var(--saturation))",
                     WebkitBackdropFilter: "blur(8px) saturate(var(--saturation))",
                     boxShadow: `
