@@ -94,7 +94,7 @@ const GlassNavbar = () => {
       <div className="z-50">
         <Image
           className="dark:invert w-[155px] h-full object-contain"
-          src="/main-logo.png"
+          src="/page-logo.png"
           alt="Dyadnum logo"
           width={150}
           height={35}
@@ -110,7 +110,7 @@ const GlassNavbar = () => {
       <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] md:relative md:bottom-auto md:left-auto md:translate-x-0">
         <div
           ref={containerRef}
-          className="flex items-center p-1.5 rounded-full glass-container whitespace-nowrap overflow-x-auto no-scrollbar max-w-[90vw] md:max-w-none"
+          className="flex items-center p-1.5 rounded-full glass-container whitespace-nowrap overflow-x-auto no-scrollbar max-w-[90vw] md:max-w-none hide-scrollbar"
         >
           {/* Animated Background Blob */}
           <div

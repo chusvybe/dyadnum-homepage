@@ -67,6 +67,7 @@ const HeroSection = () => {
                   height={800}
                   className="object-contain drop-shadow-[0_50px_50px_rgba(0,0,0,0.8)]"
                   priority
+                  draggable={false}
                 />
               </div>
             </div>
@@ -83,6 +84,7 @@ const HeroSection = () => {
                   height={700}
                   className="object-contain drop-shadow-[0_50px_50px_rgba(0,0,0,0.9)]"
                   priority
+                  draggable={false}
                 />
               </div>
             </div>
