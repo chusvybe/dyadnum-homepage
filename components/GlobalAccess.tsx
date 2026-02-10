@@ -59,6 +59,7 @@ export default function GlobalAccess() {
                     alt="World Map"
                     fill
                     className="object-cover opacity-60"
+                    draggable={false}
                 />
 
                 {/* RENDERING NODES FIRST SO THEY ARE AT THE BOTTOM */}

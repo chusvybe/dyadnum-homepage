@@ -41,6 +41,7 @@ export default function NonCustodialWallets() {
             alt="code background"
             fill
             className="object-cover opacity-80"
+            draggable={false}
           />
           {/* Vignette & Fade to prevent code from reaching text area */}
         </div>
@@ -74,6 +75,7 @@ export default function NonCustodialWallets() {
               fill
               priority
               className="object-contain"
+              draggable={false}
             />
           </div>
         </div>

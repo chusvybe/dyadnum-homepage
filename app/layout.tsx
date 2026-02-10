@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, Geist_Mono, Instrument_Serif, Space_Grotesk } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import localFont from "next/font/local";
@@ -15,6 +15,11 @@ const InstrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   weight: ["400"],
   variable: "--font-instrumentSerif",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-spaceGrotesk",
 });
 const ownersWide = localFont({
   src: [
@@ -161,7 +166,7 @@ export default function RootLayout({
       </head>
 
       <body
-        className={`${geist.variable} ${geistMono.variable} ${ownersWide.variable} ${InstrumentSerif.variable} font-sans antialiased bg-black text-white select-none`}
+        className={`${geist.variable} ${geistMono.variable} ${ownersWide.variable} ${InstrumentSerif.variable} ${spaceGrotesk.variable} font-sans antialiased bg-black text-white select-none`}
       >
         <PostHogProvider>
           {/* SVG filters for glass effects */}

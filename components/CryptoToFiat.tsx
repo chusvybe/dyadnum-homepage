@@ -78,7 +78,7 @@ export default function CryptoToFiat() {
 
                             <div className="flex items-center gap-3">
                                 <div className="w-8 h-8 rounded-full overflow-hidden shrink-0">
-                                    <Image src="/usdt.png" alt="USDT" width={38} height={38} />
+                                    <Image src="/usdt.png" alt="USDT" width={38} height={38} draggable={false} />
                                 </div>
                                 <div className="flex flex-col items-start">
                                     <div className="text-white text-[17px] font-medium leading-tight text-left">USDT</div>
@@ -145,7 +145,7 @@ export default function CryptoToFiat() {
 
                             <div className="flex items-center gap-3">
                                 <div className="w-8 h-8 rounded-full overflow-hidden flex items-center justify-center bg-transparent shrink-0">
-                                    <Image src="/usd.png" alt="USD" width={38} height={38} className="object-contain" />
+                                    <Image src="/usd.png" alt="USD" width={38} height={38} className="object-contain" draggable={false} />
                                 </div>
                                 <div className="text-left flex flex-col items-start">
                                     <div className="text-white text-[17px] font-medium leading-tight">USD</div>

@@ -76,6 +76,7 @@ export default function FingerprintScan() {
                         alt="Scan Base"
                         fill
                         className="object-contain"
+                        draggable={false}
                     />
                 </div>
 
@@ -108,6 +109,7 @@ export default function FingerprintScan() {
                         alt="Scan Active"
                         fill
                         className="object-contain brightness-150 sepia-[1] hue-rotate-100 saturate-[3]"
+                        draggable={false}
                     />
                 </motion.div>
 

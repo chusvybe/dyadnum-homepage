@@ -222,18 +222,32 @@ export default function AiPoweredChat() {
             {/* Input Bar - Matching exact design */}
             <div className="relative px-5 pb-6 pt-2 z-10">
                 <div className="flex items-center gap-3">
-                    {/* Logo Button - Dark circle on the left */}
-                    <div className="shrink-0 w-[56px] h-[56px] rounded-full bg-[#1a1a1a] flex items-center justify-center shadow-lg"
+                    {/* Logo Button - Custom styled circular button */}
+                    <div className="shrink-0 w-[56px] h-[56px] rounded-[99px] flex items-center justify-center relative overflow-hidden"
                         style={{
-                            boxShadow: "0 4px 20px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05)",
+                            background: "linear-gradient(180deg, #404040 0%, #000000 100%)",
+                            boxShadow: `
+                                0px 4.74px 9.49px 0px #0000007D,
+                                0px 17.79px 17.79px 0px #0000006E,
+                                0px 40.33px 24.91px 0px #00000040,
+                                0px 72.36px 28.47px 0px #00000012,
+                                0px 113.87px 32.03px 0px #00000003
+                            `
                         }}
                     >
-                        <Image
-                            src="/round-logo.png"
-                            alt="Logo"
-                            width={54}
-                            height={54}
-                            className="object-contain"
+                        <div
+                            className="relative w-[13.33px] h-[20px]"
+                            style={{
+                                background: "linear-gradient(180deg, #FEFEFE 0%, #9AA0A3 84.76%, #B8BCBE 100%)",
+                                maskImage: "url('/logo.svg')",
+                                WebkitMaskImage: "url('/logo.svg')",
+                                maskSize: "contain",
+                                WebkitMaskSize: "contain",
+                                maskRepeat: "no-repeat",
+                                WebkitMaskRepeat: "no-repeat",
+                                maskPosition: "center",
+                                WebkitMaskPosition: "center"
+                            }}
                         />
                     </div>
 

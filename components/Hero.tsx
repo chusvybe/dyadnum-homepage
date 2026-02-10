@@ -7,7 +7,7 @@ const HeroSection = () => {
   return (
     <>
       {/* Hero section */}
-      <div className="relative h-[1826px] bg-[url('/bg-mobile.webp')] md:bg-[url('/bg-hero.webp')] bg-cover bg-center flex flex-col items-center pt-24 md:pt-32">
+      <div className="relative h-[1400px] md:h-[1826px] bg-[url('/bg-mobile.webp')] md:bg-[url('/bg-hero.webp')] bg-cover bg-blend-overlay bg-bottom flex flex-col items-center pt-24 md:pt-32 space-grotesk">
         <div className="container mx-auto flex flex-col items-center">
           <div className="absolute top-0 left-0 w-full">
             <GlassNavbar />
@@ -89,6 +89,9 @@ const HeroSection = () => {
             </div>
           </div>
         </div>
+
+        {/* Bottom Blend Overlay */}
+        <div className="absolute bottom-0 left-0 right-0 h-[200px] md:h-[400px] bg-linear-to-t from-black via-black/80 to-transparent pointer-events-none" />
       </div>
     </>
   );

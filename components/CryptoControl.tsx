@@ -89,23 +89,23 @@ export default function CryptoControl() {
     return (
         // Main Card
         <div
-          className="flex flex-col items-center justify-center min-h-full w-[372px] md:w-full max-w-[600px] relative overflow-hidden mx-auto"
-          style={{ ...glassVars, ...cardBodyStyle }}
+            className="flex flex-col items-center justify-center min-h-full w-[372px] md:w-full max-w-[600px] relative overflow-hidden mx-auto"
+            style={{ ...glassVars, ...cardBodyStyle }}
         >
-    
-          {/* Decorative Glow Ellipse */}
-          <div
-            className="absolute rounded-full pointer-events-none z-0"
-            style={{
-              width: '150px',
-              height: '150px',
-              left: '-75px',
-              top: '-75px',
-              background: '#D9D9D9',
-              filter: 'blur(80px)',
-              opacity: 0.15
-            }}
-          />
+
+            {/* Decorative Glow Ellipse */}
+            <div
+                className="absolute rounded-full pointer-events-none z-0"
+                style={{
+                    width: '150px',
+                    height: '150px',
+                    left: '-75px',
+                    top: '-75px',
+                    background: '#D9D9D9',
+                    filter: 'blur(80px)',
+                    opacity: 0.15
+                }}
+            />
 
             {/* Icons Row */}
             <div className="relative z-20 flex justify-center gap-3 sm:gap-6 mt-12 mb-0 w-full px-6 sm:px-4">
@@ -132,6 +132,7 @@ export default function CryptoControl() {
                                 width={32}
                                 height={32}
                                 className="object-contain opacity-90 group-hover:scale-110 transition-transform duration-300 w-6 h-6 sm:w-8 sm:h-8"
+                                draggable={false}
                             />
                         </div>
                     </div>
@@ -257,6 +258,7 @@ export default function CryptoControl() {
                             width={26}
                             height={26}
                             className="opacity-80"
+                            draggable={false}
                         />
                     </div>
 

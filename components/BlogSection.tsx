@@ -1,10 +1,17 @@
 "use client";
 import React, { useRef, useEffect } from 'react';
-import Image from 'next/image';
 import { useSlider } from '@/hooks/useSlider';
 import BlogCard from './BlogCard';
 
-const blogData = [
+interface BlogPost {
+  title: string;
+  description: string;
+  image: string;
+  author: string;
+  date: string;
+}
+
+const blogData: BlogPost[] = [
   {
     title: 'The New Way Of Trading',
     description: 'Why most profitable decisions quietly lose edge between intent, interface, and on-chain execution.',
@@ -26,86 +33,107 @@ const blogData = [
     author: 'Dyadnum',
     date: 'Dec 31, 2025',
   },
-  {
-    title: 'The New Way Of Trading',
-    description: 'Why most profitable decisions quietly lose edge between intent, interface, and on-chain execution.',
-    image: '/blog-2.webp',
-    author: 'Dyadnum',
-    date: 'Dec 31, 2025',
-  },
 ];
 
-const BlogSection = () => {
+const BlogSection: React.FC = () => {
   const { currentIndex, next, prev } = useSlider({ totalItems: blogData.length });
   const scrollContainerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (scrollContainerRef.current) {
-      const scrollAmount = currentIndex * (400 + 24); // Card width + gap
-      scrollContainerRef.current.scrollTo({
-        left: scrollAmount,
-        behavior: 'smooth',
-      });
-    }
+    const handleScroll = () => {
+      if (scrollContainerRef.current) {
+        const container = scrollContainerRef.current;
+        const firstCard = container.querySelector('.card-wrapper') as HTMLElement;
+
+        if (firstCard) {
+          // Calculate dynamic width + gap for smooth scrolling at any screen size
+          const cardWidth = firstCard.offsetWidth;
+          const gap = parseInt(window.getComputedStyle(container).gap) || 24;
+
+          container.scrollTo({
+            left: currentIndex * (cardWidth + gap),
+            behavior: 'smooth',
+          });
+        }
+      }
+    };
+
+    handleScroll();
+    // Re-calculate on window resize to keep current card centered
+    window.addEventListener('resize', handleScroll);
+    return () => window.removeEventListener('resize', handleScroll);
   }, [currentIndex]);
 
   return (
-    <section className="py-24 px-6 bg-black overflow-hidden">
-      {/* Header Section */}
-      <div className="text-center mb-20">
-        <button className="px-4 py-1.5 rounded-full border border-white/10 bg-white/5 text-gray-400 text-xs font-medium mb-6 hover:bg-white/10 transition-colors">
+    <section id="blog" className="py-24 px-4 md:px-6 bg-black overflow-hidden space-grotesk">
+      {/* Header */}
+      <div className="text-center mb-16 md:mb-20">
+        <button className="px-4 py-1 rounded-full h-[32px] bg-[#FFFFFF1A] text-white text-sm mb-6 hover:bg-white/10 transition-colors space-grotesk"
+          style={{
+            background: "#FFFFFF1A",
+            backdropFilter: "blur(10px)",
+          }}
+        >
           Blog
         </button>
-        <h2 className="text-white text-4xl md:text-6xl font-light leading-tight tracking-tight">
-          Dyadnum <span className="italic font-serif">dispatches</span>
+        <h2 className="text-white text-[32px] sm:text-4xl md:text-[64px] leading-tight tracking-tight font-owners"
+        
+        style={{
+          background: "linear-gradient(0deg, #FFFFFF 0%, #999999 100%)",
+          WebkitBackgroundClip: "text",
+          WebkitTextFillColor: "transparent",
+        }}  
+        >
+          Dyadnum <span className="italic font-instrument-serif">dispatches</span>
         </h2>
-        <p className="text-gray-400 mt-6 max-w-2xl mx-auto text-sm md:text-base leading-relaxed">
-          Where the sharpest minds in crypto spill the trades,<br />tools, and tactics that actually move the market
+        <p className="text-gray-400 mt-6 max-w-2xl mx-auto text-xs sm:text-sm md:text-base leading-relaxed px-4">
+          Where the sharpest minds in crypto spill the trades,<br className="hidden sm:block" />
+          tools, and tactics that actually move the market
         </p>
       </div>
 
-      {/* Carousel Container */}
-      <div className="relative max-w-7xl mx-auto px-4">
-        {/* Navigation Arrows */}
-        <div className="absolute top-1/2 -left-12 -translate-y-1/2 z-10 hidden md:block">
-          <button 
+      {/* Carousel */}
+      <div className="relative max-w-7xl mx-auto group">
+        {/* Nav Arrows - Hidden on mobile, visible on hover for desktop */}
+        <div className="absolute top-1/2 -left-4 lg:-left-15 -translate-y-1/2 z-10 hidden lg:block">
+          <button
             onClick={prev}
-            className="w-12 h-12 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-white hover:bg-white/10 hover:border-white/20 transition-all duration-300 backdrop-blur-sm"
+            className="w-12 h-12 rounded-full border border-white/10 bg-black/50 flex items-center justify-center text-white hover:bg-white/20 transition-all backdrop-blur-md"
           >
             ←
           </button>
         </div>
-        <div className="absolute top-1/2 -right-12 -translate-y-1/2 z-10 hidden md:block">
-          <button 
+        <div className="absolute top-1/2 -right-4 lg:-right-15 -translate-y-1/2 z-10 hidden lg:block">
+          <button
             onClick={next}
-            className="w-12 h-12 rounded-full border border-white/10 bg-white/5 flex items-center justify-center text-white hover:bg-white/10 hover:border-white/20 transition-all duration-300 backdrop-blur-sm"
+            className="w-12 h-12 rounded-full border border-white/10 bg-black/50 flex items-center justify-center text-white hover:bg-white/20 transition-all backdrop-blur-md"
           >
             →
           </button>
         </div>
 
-        {/* Scrollable Area / Grid */}
-        <div 
+        {/* Scrollable Container */}
+        <div
           ref={scrollContainerRef}
-          className="flex flex-col md:flex-row gap-6 md:overflow-x-auto hide-scrollbar pb-8 md:scroll-smooth snap-y md:snap-x snap-mandatory"
+          className="flex overflow-x-auto hide-scrollbar gap-4 md:gap-6 pb-8 snap-x snap-mandatory px-4 md:px-0"
         >
           {blogData.map((post, index) => (
-            <div key={index} className="snap-center md:snap-start">
+            <div
+              key={index}
+              className="card-wrapper flex-shrink-0 pt-5 snap-center w-[85%] sm:w-[45%] lg:w-[31%]"
+            >
               <BlogCard {...post} />
             </div>
           ))}
         </div>
       </div>
 
-      {/* Footer Button */}
+      {/* Footer */}
       <div className="mt-16 text-center">
         <button className="group relative px-8 py-4 bg-white/5 border border-white/10 rounded-full overflow-hidden transition-all duration-500 hover:border-white/20">
-          {/* Glassy Slide Effect Layer */}
           <div className="absolute inset-0 w-0 bg-white/10 transition-all duration-500 group-hover:w-full" />
-          
           <span className="relative text-white font-medium flex items-center gap-2">
-            Visit Our Blog 
-            <span className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
+            Visit Our Blog <span className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
           </span>
         </button>
       </div>

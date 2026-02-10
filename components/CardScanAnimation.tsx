@@ -31,35 +31,34 @@ export default function CardScanAnimation() {
                 }}
             />
 
-            {/* Card Image Container - Increased height and centering */}
-            <div className="relative w-[329px] h-[380px] flex pt-40 items-center justify-center overflow-hidden">
-                {/* Card Image */}
-                <div className="relative w-full h-[380px]">
+            {/* Card Image Container - Fixed height and centered containment */}
+            <div className="relative w-[320px] h-[200px] flex items-center justify-center mt-12 overflow-hidden rounded-[20px]">
+                {/* Card Image wrapper with absolute positioning for fill image */}
+                <div className="relative w-full h-full overflow-hidden">
                     <Image
-                        src="/card.png"
+                        src="/card1.png"
                         alt="Dyadnum Card"
                         fill
-                        className="object-cover"
+                        className="object-contain"
                         priority
+                        draggable={false}
                     />
 
-                    {/* Single Scanning Green Light Effect */}
+                    {/* Single Scanning Green Light Effect - Restricted to card area */}
                     <motion.div
-                        className="absolute left-1/2 top-1 bottom-0 w-[300px] h-[205px]"
+                        className="absolute inset-y-0 w-[150px] z-10"
                         style={{
-                            background: "linear-gradient(90deg, rgba(0, 0, 0, 0) 60%, rgba(34, 122, 67, 0.5) 100%)",
-                            transform: "skewX(-20deg) translateX(-50%)", // Slight skew for dynamic feel
-                            width: "300px",
+                            background: "linear-gradient(90deg, rgba(34, 122, 67, 0) 0%, rgba(34, 122, 67, 0.4) 50%, rgba(34, 122, 67, 0) 100%)",
+                            transform: "skewX(-20deg)",
                         }}
-                        initial={{ x: "-100%" }}
-                        animate={{ x: "100%" }}
+                        initial={{ left: "-150px" }}
+                        animate={{ left: "100%" }}
                         transition={{
-                            duration: 3,
+                            duration: 2.5,
                             repeat: Infinity,
                             ease: "linear",
                             repeatDelay: 0.5
                         }}
-
                     />
                 </div>
             </div>

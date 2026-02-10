@@ -1,5 +1,4 @@
 /* @import url("https://db.onlinewebfonts.com/c/64376f386b1017b6e322dfb558692b06"); */
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap");
 @import "tailwindcss";
 
 /* @font-face {
@@ -115,6 +114,7 @@
   --font-mono: "Geist Mono", "Geist Mono Fallback";
   --font-owners: var(--font-ownersWide), sans-serif;
   --font-instrument-serif: "Instrument Serif", serif;
+  --font-space: var(--font-spaceGrotesk), sans-serif;
   /* Figma Screen Variables */
   --screen-mobile: 430px;
   --screen-desktop: 1440px;
@@ -160,6 +160,33 @@
   --breakpoint-mobile: 430px;
   --breakpoint-desktop: 1440px;
   --breakpoint-ultra: 2560px;
+}
+
+/* Marquee Animations */
+@keyframes scroll-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes scroll-right {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.animate-scroll-left {
+  animation: scroll-left 40s linear infinite;
+}
+
+.animate-scroll-right {
+  animation: scroll-right 40s linear infinite;
 }
 
 @layer base {
@@ -267,7 +294,7 @@
   }
 
   .space-grotesk {
-    font-family: "Space Grotesk", sans-serif;
+    font-family: var(--font-spaceGrotesk), sans-serif;
     font-weight: 500;
     letter-spacing: -0.02em;
   }

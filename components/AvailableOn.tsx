@@ -13,14 +13,14 @@ const AvailableOn = () => {
   ];
 
   return (
-    <section className="bg-black py-20 px-6">
+    <section className="bg-black px-6">
       <div className="max-w-7xl mx-auto flex flex-col items-center">
-        <h2 className="text-white text-3xl md:text-5xl font-medium mb-16 text-center tracking-tight">
+        <h2 className="text-white text-3xl md:text-5xl font-medium mb-16 text-center tracking-wide font-owners">
           Available on
         </h2>
         
         {/* Responsive Grid/Flex */}
-        <div className="grid grid-cols-2 md:flex md:flex-wrap justify-center gap-12 md:gap-20 items-center">
+        <div className="grid grid-cols-2 md:flex md:flex-wrap justify-center gap-12 md:gap-28 items-center">
           {icons.map((item, index) => (
             <div key={index} className="flex justify-center items-center group">
               <item.component 

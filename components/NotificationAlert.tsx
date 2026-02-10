@@ -212,6 +212,7 @@ export default function NotificationAlert() {
                                                         width={32}
                                                         height={32}
                                                         className="object-contain w-full h-full"
+                                                        draggable={false}
                                                     />
                                                 </div>
 

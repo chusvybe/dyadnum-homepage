@@ -71,7 +71,7 @@ export default function WalletCards() {
                     className="absolute w-[234px] h-[147px]"
                     style={{ zIndex: 1 }}
                 >
-                    <Image src="/blackvisa-card.png" alt="Premium Card" width={234} height={147} />
+                    <Image src="/blackvisa-card.png" alt="Premium Card" width={234} height={147} draggable={false} />
                 </motion.div>
 
                 {/* Silver/White Card (The one in front) */}
@@ -85,7 +85,7 @@ export default function WalletCards() {
                     className="absolute w-[234px] h-[147px]"
                     style={{ zIndex: 2 }}
                 >
-                    <Image src="/visa-card.png" alt="Premium Card" width={234} height={147} />
+                    <Image src="/visa-card.png" alt="Premium Card" width={234} height={147} draggable={false} />
                 </motion.div>
 
                 {/* The Wallet Pocket (Glassmorphic) */}

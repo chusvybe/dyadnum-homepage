@@ -76,6 +76,7 @@ export default function ExecuteEarn() {
                             alt="Center Token"
                             fill
                             className="object-contain"
+                            draggable={false}
                         />
                     </div>
                 </motion.div>
@@ -125,6 +126,7 @@ export default function ExecuteEarn() {
                                     width={token.size}
                                     height={token.size}
                                     className="object-contain"
+                                    draggable={false}
                                 />
                             </motion.div>
                         </motion.div>

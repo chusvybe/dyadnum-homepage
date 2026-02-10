@@ -20,6 +20,7 @@ import FingerprintScan from "@/components/FingerprintScan";
 import AiPoweredChat from "@/components/AiPoweredChat";
 import WalletCards from "@/components/WalletCards";
 import GlobalAccess from "@/components/GlobalAccess";
+import SocialPostCard from "@/components/SocialPostCard";
 // import ZeroDragSetup from "@/components/ZeroDragSetup";
 
 export default function Home() {

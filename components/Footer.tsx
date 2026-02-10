@@ -1,6 +1,7 @@
 "use client";
 import React from 'react';
 import Image from 'next/image';
+import GlassButton from './glass-button';
 
 const Footer = () => {
   const links = {
@@ -10,7 +11,7 @@ const Footer = () => {
   };
 
   return (
-    <footer className="bg-black pt-32 pb-10 overflow-hidden border-t border-white/5 ">
+    <footer className="bg-black pt-32 pb-10 overflow-hidden border-t border-white/5 space-grotesk">
       <div className="max-w-[1920px] mx-auto grid grid-cols-1 md:grid-cols-12 gap-12 mb-32 px-4">
         {/* Brand Column */}
         <div className="md:col-span-4">
@@ -74,24 +75,19 @@ const Footer = () => {
               placeholder="hello@dyadnum.com"
               className="bg-[#141416] border border-white/5 rounded-3xl px-5 py-3.5 text-white placeholder:text-gray-700 focus:outline-none focus:border-white/10 transition-all flex-1 min-w-0 text-sm"
             />
-            <button className="relative px-4 py-2 rounded-full text-white text-sm font-medium overflow-hidden group transition-all duration-300 hover:scale-[1.02]">
-              {/* Dark glass background */}
-              <div className="absolute inset-0 bg-gradient-to-br from-gray-900/80 via-black/60 to-gray-900/80 backdrop-blur-md rounded-full"></div>
-              
-              {/* Glossy border - top light, bottom darker */}
-              <div className="absolute inset-0 rounded-full">
-                <div className="absolute inset-0 rounded-full border border-t-gray-500/60 border-l-gray-500/40 border-r-gray-600/30 border-b-gray-700/20"></div>
-              </div>
-              
-              {/* Top highlight/gloss effect */}
-              <div className="absolute top-0 left-0 right-0 h-1/3 bg-gradient-to-b from-white/10 to-transparent rounded-t-full"></div>
-              
-              {/* Bottom shadow/depth */}
-              <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-gradient-to-t from-black/20 to-transparent rounded-b-full"></div>
-              
-              {/* Button text */}
-              <span className="relative z-10 tracking-wide">Subscribe</span>
-            </button>
+           
+            <GlassButton isDark={true} className="">
+              <button
+                type="submit"
+
+                className="cursor-pointer gap-2 px-6 py-2 w-[118px] h-[3.125rem]"
+              >
+                <div className="flex items-center justify-center gap-2">
+                  Subscribe
+
+                </div>
+              </button>
+            </GlassButton>
           </div>
           <p className="text-gray-600 text-[10px] leading-relaxed">
             Your inbox is safe with us. We don't send spam, and we'll only reach out when we have meaningful updates to share. Frequency: 0-2 times per week or for urgent communication.
@@ -100,10 +96,10 @@ const Footer = () => {
       </div>
 
       {/* Large Background Logo */}
-      <div className="relative w-full flex justify-end mt-20 pointer-events-none select-none overflow-hidden">
-        <div className="w-[120%] h-auto flex justify-end translate-x-10">
+      <div className="relative w-full flex justify-end mt-10 pointer-events-none select-none overflow-hidden">
+        <div className="w-[100%] h-auto flex justify-center">
           <Image 
-            src="/footer-logo.webp" 
+            src="/ft-logo.webp" 
             alt="DYADNUM" 
             width={1920} 
             height={600} 

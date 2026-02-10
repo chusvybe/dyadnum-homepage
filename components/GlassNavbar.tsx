@@ -10,11 +10,11 @@ const navLinks = [
   { name: 'Benefits', href: '#benefits', id: 3 },
   { name: 'Blog', href: '#blog', id: 4 },
   { name: 'FAQ', href: '#faq', id: 5 },
-  { name: 'Docs', href: '#docs', id: 6 },
+  { name: 'Docs', href: 'https://docs.dyadnum.com/', id: 6 },
 ];
 
 const GlassNavbar = () => {
-const [currentOption, setCurrentOption] = useState(1);
+  const [currentOption, setCurrentOption] = useState(1);
   const containerRef = useRef<HTMLDivElement>(null);
   const itemsRef = useRef<(HTMLAnchorElement | null)[]>([]);
   const [blobStyle, setBlobStyle] = useState({ left: 0, width: 0, opacity: 0 });
@@ -38,6 +38,22 @@ const [currentOption, setCurrentOption] = useState(1);
     }
   }, [currentOption]);
 
+  const handleScroll = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>, href: string) => {
+    if (href.startsWith('#')) {
+      e.preventDefault();
+      const id = href.substring(1);
+      const element = document.getElementById(id);
+      if (element) {
+        element.scrollIntoView({
+          behavior: 'smooth',
+          block: 'start',
+        });
+        // Update URL hash without jumping
+        window.history.pushState(null, '', href);
+      }
+    }
+  };
+
   const glassVars = {
     "--c-glass": "#bbbbbc",
     "--c-light": "#fff",
@@ -50,8 +66,8 @@ const [currentOption, setCurrentOption] = useState(1);
   } as React.CSSProperties;
 
   return (
-    <nav 
-      className="container mx-auto flex items-center justify-between w-full px-6 py-4 md:px-8 md:py-6 bg-transparent" 
+    <nav
+      className="container mx-auto flex items-center justify-between w-full px-6 py-4 md:px-8 md:py-6 bg-transparent"
       style={glassVars}
     >
       <style>{`
@@ -91,7 +107,7 @@ const [currentOption, setCurrentOption] = useState(1);
           - Desktop: Relative position in the header.
       */}
       <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] md:relative md:bottom-auto md:left-auto md:translate-x-0">
-        <div 
+        <div
           ref={containerRef}
           className="flex items-center p-1.5 rounded-full glass-container whitespace-nowrap overflow-x-auto no-scrollbar max-w-[90vw] md:max-w-none"
         >
@@ -110,10 +126,12 @@ const [currentOption, setCurrentOption] = useState(1);
               key={link.name}
               href={link.href}
               ref={(el) => { itemsRef.current[index] = el; }}
-              onClick={() => setCurrentOption(link.id)}
-              className={`relative z-10 px-4 py-2 md:px-5 md:py-2 rounded-full text-[11px] md:text-sm font-medium transition-colors duration-300 ${
-                currentOption === link.id ? 'text-[#00df81]' : 'text-gray-400 hover:text-white'
-              }`}
+              onClick={(e) => {
+                setCurrentOption(link.id);
+                handleScroll(e, link.href);
+              }}
+              className={`relative z-10 px-4 py-2 md:px-5 md:py-2 rounded-full text-[11px] md:text-sm font-medium transition-colors duration-300 ${currentOption === link.id ? 'text-[#00df81]' : 'text-gray-400 hover:text-white'
+                }`}
             >
               {link.name}
             </Link>
@@ -127,11 +145,12 @@ const [currentOption, setCurrentOption] = useState(1);
         <GlassButton isDark={true} className="text-xs">
           <button
             type="submit"
+            onClick={() => window.open('https://open.dyadnum.com/', '_blank')}
 
-            className="cursor-pointer gap-2 px-6 py-2 w-[160px] h-[3.125rem] "
+            className="cursor-pointer gap-2 px-6 py-2 w-[160px] h-12.5 "
           >
             <div className="flex items-center justify-center gap-2 text-green-500">
-              Early Access
+              Start Trading
 
             </div>
           </button>

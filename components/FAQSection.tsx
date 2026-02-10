@@ -10,7 +10,7 @@ interface FAQItemProps {
 
 const FAQItem: React.FC<FAQItemProps> = ({ question, answer, isOpen, onClick }) => {
   return (
-    <div className={`mb-4 overflow-hidden rounded-[32px] border border-white/10 bg-[#141416] transition-all duration-300 ${isOpen ? 'bg-[#1a1a1c] border-white/20' : 'hover:border-white/20'}`}>
+    <div className={`mb-4 overflow-hidden rounded-[32px] border border-white/10 bg-[#141416] transition-all duration-300 space-grotesk ${isOpen ? 'bg-[#1a1a1c] border-white/20' : 'hover:border-white/20'}`}>
       <button
         onClick={onClick}
         className="flex w-full items-center justify-between p-6 text-left outline-none"
@@ -21,13 +21,12 @@ const FAQItem: React.FC<FAQItemProps> = ({ question, answer, isOpen, onClick }) 
         </span>
       </button>
       <div
-        className={`grid transition-all duration-300 ease-in-out ${
-          isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
-        }`}
+        className={`grid transition-all duration-300 ease-in-out ${isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+          }`}
       >
         <div className="overflow-hidden">
           <div className="px-8 pb-8 pt-0">
-            <p className="max-w-3xl text-lg leading-relaxed text-gray-400">
+            <p className="max-w-3xl text-lg leading-relaxed text-gray-400 space-grotesk">
               {answer}
             </p>
           </div>
@@ -64,18 +63,30 @@ const FAQSection = () => {
   ];
 
   return (
-    <section className="bg-black py-24 px-6 md:px-12">
+    <section id="faq" className="bg-black py-24 px-6 md:px-12 space-grotesk">
       <div className="mx-auto max-w-4xl">
         {/* Header Section */}
         <div className="mb-20 text-center">
-          <button className="mb-6 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-xs font-medium text-gray-400 hover:bg-white/10 transition-all">
+          <button className="px-4 py-1 rounded-full h-[32px] bg-[#FFFFFF1A] text-white text-sm mb-6 hover:bg-white/10 transition-colors space-grotesk"
+            style={{
+              background: "#FFFFFF1A",
+              backdropFilter: "blur(10px)",
+            }}
+          >
             FAQ
           </button>
-          <h2 className="text-white text-5xl md:text-7xl font-light leading-tight tracking-tight">
+          <h2 className="text-white text-[32px] sm:text-4xl md:text-[64px] leading-tight tracking-tight font-owners"
+
+            style={{
+              background: "linear-gradient(0deg, #FFFFFF 0%, #999999 100%)",
+              WebkitBackgroundClip: "text",
+              WebkitTextFillColor: "transparent",
+            }}
+          >
             Frequently asked <br />
-            <span className="italic font-serif">questions</span>
+            <span className="italic font-instrument-serif">questions</span>
           </h2>
-          <p className="mt-8 text-gray-400 text-lg md:text-xl max-w-xl mx-auto leading-relaxed">
+          <p className="mt-8 text-gray-400 text-lg md:text-xl max-w-xl mx-auto leading-relaxed space-grotesk">
             Ask us anything before you make WhatsApp your new Bloomberg Terminal
           </p>
         </div>
