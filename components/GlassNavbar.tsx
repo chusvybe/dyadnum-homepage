@@ -82,7 +82,7 @@ const GlassNavbar = () => {
         }
 
         .glass-blob {
-          background-color: color-mix(in srgb, var(--c-glass) 36%, transparent);
+          background-color: color-mix(in srgb, var(--c-glass) 12%, #FFFFFF1A);
           box-shadow: 
             inset 0 0 0 1px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 10%), transparent),
             inset 2px 1px 0px -1px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 90%), transparent);
@@ -93,12 +93,13 @@ const GlassNavbar = () => {
       {/* Logo Section - Stays Top Left */}
       <div className="z-50">
         <Image
-          className="dark:invert w-[100px] md:w-[120px]"
-          src="/logo-dark.svg"
+          className="dark:invert w-[155px] h-full object-contain"
+          src="/main-logo.png"
           alt="Dyadnum logo"
-          width={120}
-          height={24}
+          width={150}
+          height={35}
           priority
+          draggable={false}
         />
       </div>
 
@@ -141,15 +142,15 @@ const GlassNavbar = () => {
 
       {/* Early Access Button - Stays Top Right */}
 
-      <div className="flex justify-center w-full sm:w-auto">
+      <div className="flex justify-end w-full sm:w-auto">
         <GlassButton isDark={true} className="text-xs">
           <button
             type="submit"
             onClick={() => window.open('https://open.dyadnum.com/', '_blank')}
 
-            className="cursor-pointer gap-2 px-6 py-2 w-[160px] h-12.5 "
+            className="cursor-pointer gap-2 px-4 py-2 w-[126px] h-12 md:w-[150px] md:h-12.5 "
           >
-            <div className="flex items-center justify-center gap-2 text-green-500">
+            <div className="flex items-center justify-center gap-2 text-green-500 text-sm md:text-base">
               Start Trading
 
             </div>

@@ -53,10 +53,10 @@ const HeroSection = () => {
 
           {/* Designed Phone Display */}
           {/* We use a wider max-width and more aggressive positioning to create the gap */}
-          <div className="relative mt-12 w-full max-w-[1000px] h-[600px] md:h-[750px] mx-auto">
+          <div className="relative mt-12 w-[265.17px] h-[320px] md:w-[705.55px] md:h-[864.12px] mx-auto">
 
-            {/* Back Phone (Left - image_9bc774.jpg) */}
-            <div className="absolute left-[5%] md:left-[10%] top-10 w-[260px] md:w-[380px] animate-float-slow z-10">
+            {/* Back Phone (Left) */}
+            <div className="absolute left-0 top-0 w-[125px] md:w-[340px] animate-float-slow z-10">
               <div className="relative group">
                 {/* Optional: Glow effect behind phone */}
                 <div className="absolute -inset-4 bg-emerald-500/10 blur-[100px] rounded-full opacity-50" />
@@ -71,9 +71,8 @@ const HeroSection = () => {
               </div>
             </div>
 
-            {/* Front Phone (Right - Mobile [Example].jpg) */}
-            {/* Increased the 'right' distance to ensure a clear gap */}
-            <div className="absolute right-[5%] md:right-[12%] top-[120px] md:top-[180px] w-[240px] md:w-[340px] animate-float-fast z-20">
+            {/* Front Phone (Right) */}
+            <div className="absolute right-0 top-[15%] w-[124px] md:w-[338px] animate-float-fast z-20">
               <div className="relative">
                 {/* Optional: Glow effect behind phone */}
                 <div className="absolute -inset-4 bg-emerald-400/10 blur-[80px] rounded-full opacity-30" />

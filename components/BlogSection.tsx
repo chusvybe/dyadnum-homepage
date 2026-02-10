@@ -2,6 +2,7 @@
 import React, { useRef, useEffect } from 'react';
 import { useSlider } from '@/hooks/useSlider';
 import BlogCard from './BlogCard';
+import GlassButton from './glass-button';
 
 interface BlogPost {
   title: string;
@@ -77,12 +78,12 @@ const BlogSection: React.FC = () => {
           Blog
         </button>
         <h2 className="text-white text-[32px] sm:text-4xl md:text-[64px] leading-tight tracking-tight font-owners"
-        
-        style={{
-          background: "linear-gradient(0deg, #FFFFFF 0%, #999999 100%)",
-          WebkitBackgroundClip: "text",
-          WebkitTextFillColor: "transparent",
-        }}  
+
+          style={{
+            background: "linear-gradient(0deg, #FFFFFF 0%, #999999 100%)",
+            WebkitBackgroundClip: "text",
+            WebkitTextFillColor: "transparent",
+          }}
         >
           Dyadnum <span className="italic font-instrument-serif">dispatches</span>
         </h2>
@@ -129,13 +130,20 @@ const BlogSection: React.FC = () => {
       </div>
 
       {/* Footer */}
-      <div className="mt-16 text-center">
-        <button className="group relative px-8 py-4 bg-white/5 border border-white/10 rounded-full overflow-hidden transition-all duration-500 hover:border-white/20">
-          <div className="absolute inset-0 w-0 bg-white/10 transition-all duration-500 group-hover:w-full" />
-          <span className="relative text-white font-medium flex items-center gap-2">
-            Visit Our Blog <span className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">↗</span>
-          </span>
-        </button>
+
+      <div className="mt-16 flex justify-center">
+        <GlassButton isDark={true} className="text-base w-[168px]">
+          <button className="w-full py-4 px-8 flex items-center justify-center gap-2 group relative overflow-hidden cursor-pointer">
+            <span className="relative text-white font-medium flex items-center gap-2">
+              Visit Our Blog
+              <span className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
+                <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M11.5312 0H12.2812V9H10.7812V2.5625L1.5625 11.7812L1.03125 12.3125L0 11.25L0.53125 10.7188L9.75 1.5H3.28125V0H11.5312Z" fill="white" />
+                </svg>
+              </span>
+            </span>
+          </button>
+        </GlassButton>
       </div>
     </section>
   );

@@ -1,4 +1,4 @@
-import HeroSection from "@/components/Hero";
+import  HeroSection from "@/components/Hero";
 import AvailableOn from "@/components/AvailableOn";
 import OnboardingSection from "@/components/Onboarding";
 import FeaturesSection from "@/components/FeaturesSection";
