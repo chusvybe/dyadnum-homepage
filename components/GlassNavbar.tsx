@@ -67,7 +67,7 @@ const GlassNavbar = () => {
 
   return (
     <nav
-      className="container mx-auto flex items-center justify-between w-full px-6 py-4 md:px-8 md:py-6 bg-transparent hide-scrollbar"
+      className="mx-auto flex items-center justify-between w-full px-6 py-4 md:px-8 md:py-6 bg-transparent hide-scrollbar"
       style={glassVars}
     >
       <style>{`
