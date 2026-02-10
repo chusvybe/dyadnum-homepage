@@ -44,7 +44,7 @@ export default function CryptoToFiat() {
     return (
         // Main Card
         <div
-            className="relative w-[372px] md:w-full max-w-[500px] h-[600px] shadow-2xl flex flex-col items-center justify-center p-4 sm:p-8 overflow-hidden mx-auto"
+            className="relative w-full max-w-[500px] md:max-w-none h-[600px] shadow-2xl flex flex-col items-center justify-center p-4 sm:p-8 overflow-hidden mx-auto"
             style={{
                 ...glassVars,
                 background: "linear-gradient(0deg, rgba(16, 16, 16, 0.3), rgba(16, 16, 16, 0.3)), linear-gradient(0deg, #141416, #141416)",

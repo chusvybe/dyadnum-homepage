@@ -19,7 +19,7 @@ export default function ExecuteEarn() {
 
     return (
         // Main Card - Removed full screen wrapper
-        <div className="relative w-[372px] md:w-full max-w-[389px] h-[480px] bg-[#0A0A0A] rounded-[48px] p-10 flex flex-col items-center justify-between overflow-hidden border border-white/5 shadow-2xl gap-10 mx-auto"
+        <div className="relative w-full max-w-[389px] md:max-w-none h-[480px] bg-[#0A0A0A] rounded-[48px] p-10 flex flex-col items-center justify-between overflow-hidden border border-white/5 shadow-2xl gap-10 mx-auto"
             style={{
                 background: "linear-gradient(0deg, rgba(16, 16, 16, 0.3), rgba(16, 16, 16, 0.3)), linear-gradient(0deg, #141416, #141416)",
                 boxShadow: "0px 0px 30px 0px #0000001A",

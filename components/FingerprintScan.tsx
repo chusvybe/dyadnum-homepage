@@ -17,7 +17,7 @@ export default function FingerprintScan() {
         "--saturation": "150%",
     } as React.CSSProperties;
     return (
-        <div className="flex flex-col items-center justify-center min-h-full w-[372px] md:w-full max-w-[700px] p-8 relative overflow-hidden mx-auto"
+        <div className="flex flex-col items-center justify-center min-h-full w-full max-w-[700px] md:max-w-none p-8 relative overflow-hidden mx-auto"
             style={{ ...glassVars, ...cardBodyStyle }}
         >
             {/* Decorative Glow Ellipse */}

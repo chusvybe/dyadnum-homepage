@@ -45,12 +45,12 @@ const BlogCard: React.FC<BlogCardProps> = ({
 
         {/* Footer */}
         <div className="mt-auto flex items-center gap-3">
-          <div className="relative w-7 h-7 md:w-8 md:h-8 rounded-full overflow-hidden border border-white/10 bg-white/5">
+          <div className="relative w-7 h-7 md:w-8 md:h-8 ">
             <Image
               src={authorImage}
               alt={author}
               fill
-              className="object-contain p-1"
+              className="object-contain"
             />
           </div>
           <div className="flex flex-wrap items-center gap-x-2 text-[10px] md:text-sm">

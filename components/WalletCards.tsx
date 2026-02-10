@@ -8,7 +8,7 @@ export default function WalletCards() {
     const [isHovered, setIsHovered] = useState(false);
 
     return (
-        <div className="relative w-full max-w-[500px] h-[480px] rounded-[48px] border flex flex-col overflow-hidden p-10 justify-between mx-auto"
+        <div className="relative w-full max-w-[500px] md:max-w-none h-[480px] rounded-[48px] border flex flex-col overflow-hidden p-10 justify-between mx-auto"
             style={cardBodyStyle}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}

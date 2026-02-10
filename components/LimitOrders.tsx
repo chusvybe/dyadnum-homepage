@@ -28,8 +28,8 @@ export default function LimitOrders() {
 
     return (
         // Main Card
-   <div
-            className="flex flex-col items-center justify-center min-h-full w-[372px] md:w-full max-w-[400px] relative overflow-hidden mx-auto"
+        <div
+            className="flex flex-col items-center justify-center min-h-full w-full max-w-[400px] md:max-w-none relative overflow-hidden mx-auto"
             style={{ ...glassVars, ...cardBodyStyle }}
         >
 

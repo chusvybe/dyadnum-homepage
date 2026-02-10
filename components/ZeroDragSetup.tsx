@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 export default function SpeedometerTile() {
     return (
         // Main Card Container - Removed full screen wrapper
-        <div className="relative w-[372px] md:w-full max-w-[380px] h-[480px] bg-gradient-to-b from-[#1a1a1a] to-[#0a0a0a] p-10 flex flex-col items-center justify-between overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.8)] mx-auto"
+        <div className="relative w-full max-w-[372px] md:max-w-none h-[480px] bg-gradient-to-b from-[#1a1a1a] to-[#0a0a0a] p-10 flex flex-col items-center justify-between overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.8)] mx-auto"
 
             style={{
                 background: "linear-gradient(0deg, rgba(16, 16, 16, 0.3), rgba(16, 16, 16, 0.3)), linear-gradient(0deg, #141416, #141416)",

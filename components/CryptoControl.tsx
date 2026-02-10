@@ -89,7 +89,7 @@ export default function CryptoControl() {
     return (
         // Main Card
         <div
-            className="flex flex-col items-center justify-center min-h-full w-[372px] md:w-full max-w-[600px] relative overflow-hidden mx-auto"
+            className="flex flex-col items-center justify-center min-h-full w-full max-w-[600px] md:max-w-none relative overflow-hidden mx-auto"
             style={{ ...glassVars, ...cardBodyStyle }}
         >
 

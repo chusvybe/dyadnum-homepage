@@ -162,7 +162,7 @@ export default function AiPoweredChat() {
     };
 
     return (
-        <div className="relative w-[372px] md:w-full max-w-[500px] h-[640px] rounded-[48px] border flex flex-col overflow-hidden mx-auto"
+        <div className="relative w-full max-w-[500px] md:max-w-none h-[640px] rounded-[48px] border flex flex-col overflow-hidden mx-auto"
             style={{ ...glassVars, ...cardBodyStyle }}
         >
 
