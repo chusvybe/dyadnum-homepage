@@ -42,12 +42,13 @@ export default function LimitOrders() {
                     left: '-75px',
                     top: '-75px',
                     background: '#D9D9D9',
-                    filter: 'blur(80px)',
-                    opacity: 0.15
+                    filter: 'blur(100px)',
+                    opacity: "200px"
+
                 }}
             />
             {/* Grid Background */}
-            <div className="absolute inset-0 z-0 opacity-20"
+            <div className="absolute inset-0 z-0 opacity-20 bg-[#141416]"
                 style={{
                     backgroundImage: "linear-gradient(to right, #333 1px, transparent 1px), linear-gradient(to bottom, #333 1px, transparent 1px)",
                     backgroundSize: "40px 40px"
@@ -149,7 +150,7 @@ export default function LimitOrders() {
             </div>
 
             {/* Text Content */}
-            <div className="text-center z-10 pb-8 pt-4 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A] to-transparent">
+            <div className="text-center z-10 pb-8 pt-4">
                 <h2 className="text-white text-[28px] font-semibold mb-2 tracking-tight">
                     Limit & DCA Orders
                 </h2>

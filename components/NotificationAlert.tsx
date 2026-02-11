@@ -77,8 +77,9 @@ export default function NotificationAlert() {
                     left: '-75px',
                     top: '-75px',
                     background: '#D9D9D9',
-                    filter: 'blur(80px)',
-                    opacity: 0.15
+                    filter: 'blur(100px)',
+                    opacity: "200px"
+                    
                 }}
             />
 
@@ -179,13 +180,14 @@ export default function NotificationAlert() {
                                     onMouseEnter={() => isTop && setHoveredId(note.id)}
                                     onMouseLeave={() => setHoveredId(null)}
                                 >
+                                    
                                     <div className="relative">
                                         {/* Card Content with Glass Effect */}
                                         <div
                                             className="relative overflow-hidden p-4"
                                             style={{
                                                 borderRadius: "24px",
-                                                backgroundColor: "color-mix(in srgb, var(--c-glass) 12%, #0000006E)",
+                                                backgroundColor: "color-mix(in srgb, var(--c-glass) 6%, #1A1A1A)",
                                                 backdropFilter: "blur(8px) saturate(var(--saturation))",
                                                 WebkitBackdropFilter: "blur(8px) saturate(var(--saturation))",
                                                 boxShadow: `
@@ -211,6 +213,7 @@ export default function NotificationAlert() {
                                                         alt="Logo"
                                                         width={32}
                                                         height={32}
+                                                        quality={90}
                                                         className="object-contain w-full h-full"
                                                         draggable={false}
                                                     />
@@ -264,13 +267,12 @@ export default function NotificationAlert() {
                                     {isThird && (
                                         <>
                                             <div
-                                                className="absolute left-3 right-3 -z-10 rounded-b-[20px]"
+                                                className="absolute left-7 right-7 -z-10 rounded-b-[20px]  w-[calc(90%-24px)] "
                                                 style={{
                                                     bottom: '-12px',
                                                     height: '24px',
                                                     background: 'linear-gradient(to bottom, rgba(40,40,40,0.9) 0%, rgba(30,30,30,0.6) 180%)',
-                                                    border: '1px solid rgba(255,255,255,0.05)',
-                                                    borderTop: 'none',
+
                                                     backgroundColor: "color-mix(in srgb, var(--c-glass) 12%, #0000006E)",
                                                     backdropFilter: "blur(8px) saturate(var(--saturation))",
                                                     WebkitBackdropFilter: "blur(8px) saturate(var(--saturation))",
@@ -292,11 +294,10 @@ export default function NotificationAlert() {
                                             <div
                                                 className="absolute left-3 right-3 -z-10 rounded-b-[20px]"
                                                 style={{
-                                                    bottom: '-8px',
+                                                    bottom: '-6px',
                                                     height: '24px',
                                                     background: 'linear-gradient(to bottom, rgba(40,40,40,0.9) 0%, rgba(30,30,30,0.6) 180%)',
-                                                    border: '1px solid rgba(255,255,255,0.05)',
-                                                    borderTop: 'none',
+
                                                     backgroundColor: "color-mix(in srgb, var(--c-glass) 12%, #0000006E)",
                                                     backdropFilter: "blur(8px) saturate(var(--saturation))",
                                                     WebkitBackdropFilter: "blur(8px) saturate(var(--saturation))",

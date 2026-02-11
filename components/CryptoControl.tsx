@@ -102,8 +102,8 @@ export default function CryptoControl() {
                     left: '-75px',
                     top: '-75px',
                     background: '#D9D9D9',
-                    filter: 'blur(80px)',
-                    opacity: 0.15
+                    filter: 'blur(100px)',
+                    opacity: "200px"
                 }}
             />
 
@@ -131,6 +131,7 @@ export default function CryptoControl() {
                                 alt={icon.alt}
                                 width={32}
                                 height={32}
+                                quality={90}
                                 className="object-contain opacity-90 group-hover:scale-110 transition-transform duration-300 w-6 h-6 sm:w-8 sm:h-8"
                                 draggable={false}
                             />
@@ -257,6 +258,7 @@ export default function CryptoControl() {
                             alt="Hourglass"
                             width={26}
                             height={26}
+                            quality={90}
                             className="opacity-80"
                             draggable={false}
                         />

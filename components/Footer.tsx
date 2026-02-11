@@ -137,32 +137,32 @@ const Footer = () => {
                 </feMerge>
               </filter>
               <linearGradient id="paint0_linear_938_90" x1="1280" y1="0" x2="1280" y2="726.311" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#3C3C3C" />
-                <stop offset="1" stop-color="#09090B" stop-opacity="0" />
+                <stop stopColor="#3C3C3C" />
+                <stop offset="1" stopColor="#09090B" stopOpacity="0" />
               </linearGradient>
               <linearGradient id="paint1_linear_938_90" x1="1280" y1="0" x2="1280" y2="726.311" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#3C3C3C" />
-                <stop offset="1" stop-color="#09090B" stop-opacity="0" />
+                <stop stopColor="#3C3C3C" />
+                <stop offset="1" stopColor="#09090B" stopOpacity="0" />
               </linearGradient>
               <linearGradient id="paint2_linear_938_90" x1="1280" y1="0" x2="1280" y2="726.311" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#3C3C3C" />
-                <stop offset="1" stop-color="#09090B" stop-opacity="0" />
+                <stop stopColor="#3C3C3C" />
+                <stop offset="1" stopColor="#09090B" stopOpacity="0" />
               </linearGradient>
               <linearGradient id="paint3_linear_938_90" x1="1280" y1="0" x2="1280" y2="726.311" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#3C3C3C" />
-                <stop offset="1" stop-color="#09090B" stop-opacity="0" />
+                <stop stopColor="#3C3C3C" />
+                <stop offset="1" stopColor="#09090B" stopOpacity="0" />
               </linearGradient>
               <linearGradient id="paint4_linear_938_90" x1="1280" y1="0" x2="1280" y2="726.311" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#3C3C3C" />
-                <stop offset="1" stop-color="#09090B" stop-opacity="0" />
+                <stop stopColor="#3C3C3C" />
+                <stop offset="1" stopColor="#09090B" stopOpacity="0" />
               </linearGradient>
               <linearGradient id="paint5_linear_938_90" x1="1280" y1="0" x2="1280" y2="726.311" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#3C3C3C" />
-                <stop offset="1" stop-color="#09090B" stop-opacity="0" />
+                <stop stopColor="#3C3C3C" />
+                <stop offset="1" stopColor="#09090B" stopOpacity="0" />
               </linearGradient>
               <linearGradient id="paint6_linear_938_90" x1="1280" y1="0" x2="1280" y2="726.311" gradientUnits="userSpaceOnUse">
-                <stop stop-color="#3C3C3C" />
-                <stop offset="1" stop-color="#09090B" stop-opacity="0" />
+                <stop stopColor="#3C3C3C" />
+                <stop offset="1" stopColor="#09090B" stopOpacity="0" />
               </linearGradient>
             </defs>
           </svg>

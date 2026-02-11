@@ -49,7 +49,6 @@ export default function CardScanAnimation() {
                         className="absolute inset-y-0 w-[150px] z-10"
                         style={{
                             background: "linear-gradient(90deg, rgba(34, 122, 67, 0) 0%, rgba(34, 122, 67, 0.4) 50%, rgba(34, 122, 67, 0) 100%)",
-                            transform: "skewX(-20deg)",
                         }}
                         initial={{ left: "-150px" }}
                         animate={{ left: "100%" }}

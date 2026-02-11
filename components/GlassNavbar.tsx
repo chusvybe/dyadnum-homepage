@@ -1,8 +1,9 @@
 "use client";
-import React, { useState, useRef, useLayoutEffect } from 'react';
+import React, { useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import GlassButton from './glass-button';
+import { motion } from 'framer-motion';
 
 const navLinks = [
   { name: 'Home', href: '/', id: 1 },
@@ -15,28 +16,6 @@ const navLinks = [
 
 const GlassNavbar = () => {
   const [currentOption, setCurrentOption] = useState(1);
-  const containerRef = useRef<HTMLDivElement>(null);
-  const itemsRef = useRef<(HTMLAnchorElement | null)[]>([]);
-  const [blobStyle, setBlobStyle] = useState({ left: 0, width: 0, opacity: 0 });
-
-  useLayoutEffect(() => {
-    const container = containerRef.current;
-    const currentItem = itemsRef.current[currentOption - 1];
-
-    if (container && currentItem) {
-      const containerRect = container.getBoundingClientRect();
-      const itemRect = currentItem.getBoundingClientRect();
-
-      // Account for scroll offset and wrapper padding
-      const scrollLeft = container.scrollLeft || 0;
-
-      setBlobStyle({
-        left: itemRect.left - containerRect.left + scrollLeft,
-        width: itemRect.width,
-        opacity: 1,
-      });
-    }
-  }, [currentOption]);
 
   const handleScroll = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>, href: string) => {
     if (href.startsWith('#')) {
@@ -67,7 +46,7 @@ const GlassNavbar = () => {
 
   return (
     <nav
-      className="mx-auto flex items-center justify-between w-full px-6 py-4 md:px-8 md:py-6 bg-transparent hide-scrollbar"
+      className="mx-auto flex items-center justify-between w-full h-12 md:h-[50px] md:px-6 lg:px-[100px] bg-transparent hide-scrollbar max-w-[402px] md:max-w-none lg:max-w-[1440px] 2xl:max-w-[1920px]"
       style={glassVars}
     >
       <style>{`
@@ -86,14 +65,13 @@ const GlassNavbar = () => {
           box-shadow: 
             inset 0 0 0 1px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 10%), transparent),
             inset 2px 1px 0px -1px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 90%), transparent);
-          transition: all 400ms cubic-bezier(1, 0.0, 0.4, 1);
         }
       `}</style>
 
       {/* Logo Section - Stays Top Left */}
-      <div className="z-50">
+      <motion.div layout className="z-50 shrink-0">
         <Image
-          className="dark:invert w-[210.35px] h-full object-contain"
+          className="dark:invert w-[150px] md:w-[160px] lg:w-[210.35px] h-full object-contain"
           src="/page-logo.png"
           alt="Dyadnum logo"
           width={210.35}
@@ -101,48 +79,46 @@ const GlassNavbar = () => {
           priority
           draggable={false}
         />
-      </div>
+      </motion.div>
 
       {/* Glassmorphism Navigation Menu 
           - Mobile: Fixed at bottom, centered.
           - Desktop: Relative position in the header.
       */}
-      <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] md:relative md:bottom-auto md:left-auto md:translate-x-0">
+      <motion.div
+        layout
+        className="fixed bottom-6 left-1/2 -translate-x-1/2 z-100 md:relative md:bottom-auto md:left-auto md:translate-x-0 shrink mx-2"
+      >
         <div
-          ref={containerRef}
           className="flex items-center p-1.5 rounded-full glass-container whitespace-nowrap overflow-x-auto no-scrollbar max-w-[90vw] md:max-w-none hide-scrollbar"
         >
-          {/* Animated Background Blob */}
-          <div
-            className="glass-blob absolute top-1.5 bottom-1.5 z-0 rounded-full"
-            style={{
-              left: blobStyle.left,
-              width: blobStyle.width,
-              opacity: blobStyle.opacity,
-            }}
-          />
-
-          {navLinks.map((link, index) => (
+          {navLinks.map((link) => (
             <Link
               key={link.name}
               href={link.href}
-              ref={(el) => { itemsRef.current[index] = el; }}
-              onClick={(e) => {
+              onClick={(e: React.MouseEvent<HTMLAnchorElement>) => {
                 setCurrentOption(link.id);
                 handleScroll(e, link.href);
               }}
-              className={`relative z-10 px-4 py-2 md:px-5 md:py-2 rounded-full text-[11px] md:text-sm font-medium transition-colors duration-300 ${currentOption === link.id ? 'text-[#00df81]' : 'text-gray-400 hover:text-white'
+              className={`relative z-10 px-4 py-2 md:px-3 lg:px-5 md:py-2 rounded-full text-[11px] md:text-[12px] lg:text-sm font-medium transition-colors duration-300 ${currentOption === link.id ? 'text-[#00df81]' : 'text-gray-400 hover:text-white'
                 }`}
             >
+              {currentOption === link.id && (
+                <motion.div
+                  layoutId="nav-indicator"
+                  className="glass-blob absolute inset-0 z-[-1] rounded-full"
+                  transition={{ type: "spring", bounce: 0.2, duration: 0.3 }}
+                />
+              )}
               {link.name}
             </Link>
           ))}
         </div>
-      </div>
+      </motion.div>
 
       {/* Early Access Button - Stays Top Right */}
 
-      <div className="flex justify-end w-full sm:w-auto">
+      <motion.div layout className="flex justify-end w-auto shrink-0">
         <GlassButton isDark={true} className="text-xs">
           <button
             type="submit"
@@ -156,7 +132,7 @@ const GlassNavbar = () => {
             </div>
           </button>
         </GlassButton>
-      </div>
+      </motion.div>
 
       {/* SVG Liquid Filter */}
       <svg className="absolute w-0 h-0 invisible">

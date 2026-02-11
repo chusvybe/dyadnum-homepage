@@ -9,7 +9,7 @@ const HeroSection = () => {
       {/* Hero section */}
       <div className="relative h-[900px] md:h-[1826px] bg-[url('/bg-mobile.webp')] md:bg-[url('/bg-hero.webp')] bg-cover bg-blend-overlay bg-bottom flex flex-col items-center pt-24 md:pt-32 space-grotesk">
         <div className="mx-auto flex flex-col items-center">
-          <div className="absolute top-0 left-0 w-full">
+          <div className="absolute top-[15px] md:top-[30px] left-0 w-full flex justify-center z-50">
             <GlassNavbar />
           </div>
 

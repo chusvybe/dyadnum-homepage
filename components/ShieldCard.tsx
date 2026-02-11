@@ -40,6 +40,7 @@ export default function NonCustodialWallets() {
             src="/mask-bg.png"
             alt="code background"
             fill
+            quality={60}
             className="object-cover opacity-80"
             draggable={false}
           />
@@ -74,6 +75,7 @@ export default function NonCustodialWallets() {
               alt="Bitcoin Shield"
               fill
               priority
+              quality={100}
               className="object-contain"
               draggable={false}
             />

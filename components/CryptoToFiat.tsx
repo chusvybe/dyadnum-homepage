@@ -41,6 +41,26 @@ export default function CryptoToFiat() {
         "--saturation": "150%",
     } as React.CSSProperties;
 
+
+    // Reusable Glass Style
+    const glassStyle: React.CSSProperties = {
+        borderRadius: "999px", // Slightly more rounded to match design
+        backgroundColor: "color-mix(in srgb, var(--c-glass) 6%,  #1A1A1A)",
+        backdropFilter: "blur(8px) saturate(var(--saturation))",
+        WebkitBackdropFilter: "blur(8px) saturate(var(--saturation))",
+        boxShadow: `
+        inset 0 0 0 1px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 10%), transparent),
+        inset 1.8px 3px 0px -2px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 90%), transparent),
+        inset -2px -2px 0px -2px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 80%), transparent),
+        inset -3px -8px 1px -6px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 60%), transparent),
+        inset -0.3px -1px 4px 0px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 12%), transparent),
+        inset -1.5px 2.5px 0px -2px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 20%), transparent),
+        inset 0px 3px 4px -2px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 20%), transparent),
+        inset 2px -6.5px 1px -4px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 10%), transparent),
+        0px 1px 5px 0px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 10%), transparent),
+        0px 6px 16px 0px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 8%), transparent)
+    `,
+    };
     return (
         // Main Card
         <div
@@ -78,7 +98,7 @@ export default function CryptoToFiat() {
 
                             <div className="flex items-center gap-3">
                                 <div className="w-8 h-8 rounded-full overflow-hidden shrink-0">
-                                    <Image src="/usdt.png" alt="USDT" width={38} height={38} draggable={false} />
+                                    <Image src="/usdt.png" alt="USDT" width={38} height={38} quality={90} draggable={false} />
                                 </div>
                                 <div className="flex flex-col items-start">
                                     <div className="text-white text-[17px] font-medium leading-tight text-left">USDT</div>
@@ -92,8 +112,8 @@ export default function CryptoToFiat() {
                 <div
                     className="absolute pointer-events-none"
                     style={{
-                        width: '150px',
-                        height: '150px',
+                        width: '100px',
+                        height: '100px',
                         left: '50%',
                         top: '30%', // Positioned at the top edge of the card area
                         transform: 'translate(-50%, -50%)', // Pull it up so center is at top edge
@@ -145,7 +165,7 @@ export default function CryptoToFiat() {
 
                             <div className="flex items-center gap-3">
                                 <div className="w-8 h-8 rounded-full overflow-hidden flex items-center justify-center bg-transparent shrink-0">
-                                    <Image src="/usd.png" alt="USD" width={38} height={38} className="object-contain" draggable={false} />
+                                    <Image src="/usd.png" alt="USD" width={38} height={38} quality={90} className="object-contain" draggable={false} />
                                 </div>
                                 <div className="text-left flex flex-col items-start">
                                     <div className="text-white text-[17px] font-medium leading-tight">USD</div>
