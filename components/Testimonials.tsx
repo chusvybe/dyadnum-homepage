@@ -1,13 +1,46 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import SocialPostCard from './SocialPostCard';
+import { tweets, TweetData } from '@/data/tweets';
 
 export default function TestimonialsSection() {
   const [pausedRow, setPausedRow] = useState<string | null>(null);
+  const [tweetDataMap, setTweetDataMap] = useState<Record<string, TweetData>>({});
+  const [loading, setLoading] = useState<boolean>(true);
 
-  // We can just use numbers for the count since we mapped them to components
-  const rowSize = 6;
+  useEffect(() => {
+    const fetchTweets = async () => {
+      setLoading(true);
+      const results: Record<string, TweetData> = {};
+
+      try {
+        await Promise.all(
+          tweets.map(async (id) => {
+            try {
+              const res = await fetch(`/api/tweet?id=${id}`);
+              if (res.ok) {
+                results[id] = await res.json();
+              }
+            } catch (err) {
+              console.error(`Failed to fetch tweet ${id}:`, err);
+            }
+          })
+        );
+        setTweetDataMap(results);
+      } catch (err) {
+        console.error('Error fetching tweets:', err);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchTweets();
+  }, []);
+
+  // Split tweets into two rows
+  const topRowTweets = tweets.slice(0, Math.ceil(tweets.length / 2));
+  const bottomRowTweets = tweets.slice(Math.ceil(tweets.length / 2));
 
   return (
     <div className="min-h-screen bg-black py-20 overflow-hidden relative z-10">
@@ -27,7 +60,7 @@ export default function TestimonialsSection() {
               background: "linear-gradient(0deg, #FFFFFF 0%, #999999 100%)",
               WebkitBackgroundClip: "text",
               WebkitTextFillColor: "transparent",
-            }}  
+            }}
           >
             What our users say
             <br />
@@ -41,7 +74,7 @@ export default function TestimonialsSection() {
         </div>
 
         {/* Testimonials Container */}
-        <div className="space-y-8">
+        <div className="space-y-8 max-w-[1440px] mx-auto">
           {/* Top Row - Scrolling Left */}
           <div
             className="relative"
@@ -55,12 +88,16 @@ export default function TestimonialsSection() {
                   animationPlayState: pausedRow === 'top' ? 'paused' : 'running'
                 }}
               >
-                {[...Array(rowSize * 2)].map((_, index) => (
+                {/* Render cards twice for seamless loop */}
+                {[...topRowTweets, ...topRowTweets].map((id, index) => (
                   <div
-                    key={index}
-                    className="shrink-0 w-[calc(100vw-40px)] md:w-[580px]"
+                    key={`${id}-${index}`}
+                    className="shrink-0 w-[calc(100vw-40px)] md:w-[580px] h-[360px] sm:h-[400px]"
                   >
-                    <SocialPostCard />
+                    <SocialPostCard
+                      tweetData={tweetDataMap[id]}
+                      isLoading={loading && !tweetDataMap[id]}
+                    />
                   </div>
                 ))}
               </div>
@@ -80,12 +117,16 @@ export default function TestimonialsSection() {
                   animationPlayState: pausedRow === 'bottom' ? 'paused' : 'running'
                 }}
               >
-                {[...Array(rowSize * 2)].map((_, index) => (
+                {/* Render cards twice for seamless loop */}
+                {[...bottomRowTweets, ...bottomRowTweets].map((id, index) => (
                   <div
-                    key={index}
-                    className="shrink-0 w-[calc(100vw-40px)] md:w-[580px]"
+                    key={`${id}-${index}`}
+                    className="shrink-0 w-[calc(100vw-40px)] md:w-[580px] h-[360px] sm:h-[400px]"
                   >
-                    <SocialPostCard />
+                    <SocialPostCard
+                      tweetData={tweetDataMap[id]}
+                      isLoading={loading && !tweetDataMap[id]}
+                    />
                   </div>
                 ))}
               </div>

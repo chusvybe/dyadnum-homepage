@@ -32,6 +32,7 @@ export default function Home() {
       <FeaturesSection />
       <BenefitsSection />
       <TestimonialsSection />
+      
       <BlogSection />
       <FAQSection />
       <Footer />
