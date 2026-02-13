@@ -92,7 +92,7 @@ export default function TestimonialsSection() {
                 {[...topRowTweets, ...topRowTweets].map((id, index) => (
                   <div
                     key={`${id}-${index}`}
-                    className="shrink-0 w-[calc(100vw-40px)] md:w-[580px] h-[360px] sm:h-[400px]"
+                    className="shrink-0 w-[calc(100vw-40px)] md:w-[580px] h-[410px] sm:h-[400px]"
                   >
                     <SocialPostCard
                       tweetData={tweetDataMap[id]}
@@ -121,7 +121,7 @@ export default function TestimonialsSection() {
                 {[...bottomRowTweets, ...bottomRowTweets].map((id, index) => (
                   <div
                     key={`${id}-${index}`}
-                    className="shrink-0 w-[calc(100vw-40px)] md:w-[580px] h-[360px] sm:h-[400px]"
+                    className="shrink-0 w-[calc(100vw-40px)] md:w-[580px] h-[410px] sm:h-[400px]"
                   >
                     <SocialPostCard
                       tweetData={tweetDataMap[id]}

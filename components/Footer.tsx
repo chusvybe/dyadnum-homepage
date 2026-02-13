@@ -107,9 +107,9 @@ const Footer = () => {
       </div>
 
       {/* Large Background Logo */}
-      <div className="relative w-full pointer-events-none select-none overflow-hidden lg:mt-10">
+      <div className="relative w-full pointer-events-none select-none overflow-hidden 2xl:mt-20 md:mt-10">
         <div className="w-full flex justify-center">
-          <svg width="2560" height="600" viewBox="0 0 2560 726" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-[250px] md:h-[600px] w-auto">
+          <svg width="2000" height="600" viewBox="0 0 2560 726" fill="none" xmlns="http://www.w3.org/2000/svg" className="h-[250px] lg:h-[600px] w-auto">
             <g filter="url(#filter0_n_938_90)">
               <path d="M539.92 454.048L619.708 133.253H704.43L563.775 646.523C547.324 702.457 515.244 726.311 465.069 726.311H410.779V661.331H446.149C470.825 661.331 483.986 649.814 491.389 626.783L498.793 600.461L371.297 133.253H459.31L539.92 454.048Z" fill="url(#paint0_linear_938_90)" />
               <path fillRule="evenodd" clipRule="evenodd" d="M1357.03 575.785H1271.49L1272.31 516.561C1249.28 560.156 1213.91 583.188 1170.31 583.188C1081.48 583.188 1025.55 501.754 1025.55 354.518C1025.55 209.75 1082.3 125.85 1170.31 125.85C1213.91 125.85 1248.46 148.881 1271.49 191.654V0H1357.03V575.785ZM1190.88 190.832C1139.88 190.832 1111.09 242.653 1111.09 354.518C1111.09 466.385 1139.88 518.206 1190.88 518.206C1241.88 518.206 1271.49 465.563 1271.49 354.518C1271.49 242.652 1241.88 190.832 1190.88 190.832Z" fill="url(#paint1_linear_938_90)" />
