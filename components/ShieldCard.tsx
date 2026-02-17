@@ -1,13 +1,17 @@
 "use client";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import Image from "next/image";
-import React from "react";
+import React, { useRef } from "react";
 import { cardBodyStyle, glassVars } from "./GlassStyle";
 
 export default function NonCustodialWallets() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: false, margin: "0px 0px -100px 0px" });
+
   return (
     // Main Card
     <div
+      ref={ref}
       className="flex flex-col items-center justify-center min-h-full w-full max-w-[600px] md:max-w-none relative overflow-hidden mx-auto"
       style={{ ...glassVars, ...cardBodyStyle }}
     >
@@ -50,22 +54,28 @@ export default function NonCustodialWallets() {
         {/* Rotating Green Beam - Behind shield */}
         <div className="absolute inset-0 flex items-center justify-center">
           {/* SHARP GREEN BEAM: Sharp front, dull back */}
-          <motion.div
-            className="absolute w-[800px] h-[800px] z-10"
-            animate={{ rotate: -360 }}
-            transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-            style={{
-              // Using a very tight conic stop for that "concrete" sharp leading edge
-              background:
-                "conic-gradient(from 0deg, rgba(34, 211, 102, 0.9) 0deg, rgba(34, 211, 102, 0.1) 15deg, transparent 100deg)",
-              maskImage:
-                "radial-gradient(circle, black 15%, transparent 60%)",
-              WebkitMaskImage:
-                "radial-gradient(circle, black 15%, transparent 60%)",
-              // Flip the gradient horizontally so the sharp edge points the opposite way
-              transform: "scaleX(-1)",
-            }}
-          />
+          {isInView && (
+            <motion.div
+              className="absolute w-[800px] h-[800px] z-10"
+              animate={{ rotate: -360 }}
+              transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
+              style={{
+                // Using a very tight conic stop for that "concrete" sharp leading edge
+                background:
+                  "conic-gradient(from 0deg, rgba(34, 211, 102, 0.9) 0deg, rgba(34, 211, 102, 0.1) 15deg, transparent 100deg)",
+                maskImage:
+                  "radial-gradient(circle, black 15%, transparent 60%)",
+                WebkitMaskImage:
+                  "radial-gradient(circle, black 15%, transparent 60%)",
+                // Flip the gradient horizontally so the sharp edge points the opposite way
+                transform: "scaleX(-1)",
+                // GPU acceleration for smooth scrolling
+                willChange: "transform",
+                // @ts-ignore - translateZ is valid but not in TS types
+                transform: "scaleX(-1) translateZ(0)",
+              }}
+            />
+          )}
         </div>
         {/* Central Shield Icon - Centered in Card */}
         <div className="absolute inset-0 flex items-center justify-center z-20">

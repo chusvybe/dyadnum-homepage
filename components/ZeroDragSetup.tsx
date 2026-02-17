@@ -1,10 +1,14 @@
 "use client";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
+import { useRef } from "react";
 
 export default function SpeedometerTile() {
+    const ref = useRef(null);
+    const isInView = useInView(ref, { once: false, margin: "0px 0px -100px 0px" });
+
     return (
         // Main Card Container - Removed full screen wrapper
-        <div className="relative w-full max-w-[372px] md:max-w-none h-[480px] bg-gradient-to-b from-[#1a1a1a] to-[#0a0a0a] p-10 flex flex-col items-center justify-between overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.8)] mx-auto"
+        <div ref={ref} className="relative w-full max-w-[372px] md:max-w-none h-[480px] bg-gradient-to-b from-[#1a1a1a] to-[#0a0a0a] p-10 flex flex-col items-center justify-between overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.8)] mx-auto"
 
             style={{
                 background: "linear-gradient(0deg, rgba(16, 16, 16, 0.3), rgba(16, 16, 16, 0.3)), linear-gradient(0deg, #141416, #141416)",
@@ -71,81 +75,85 @@ export default function SpeedometerTile() {
                 <div className="absolute bottom-[-50px] left-1/2 -translate-x-1/2 z-20">
 
                     {/* Rotating Needle with Radial Glow */}
-                    <motion.div
-                        style={{
-                            position: "absolute",
-                            bottom: "0px",
-                            left: "50%",
-                            transformOrigin: "center bottom",
-                            transform: "translateX(-50%)",
-                        }}
-                        animate={{
-                            rotate: [-100, 100, 70, 100, -100]
-                        }}
-                        transition={{
-                            duration: 4,
-                            repeat: Infinity,
-                            times: [0, 0.3, 0.5, 0.7, 1],
-                            ease: "easeInOut"
-                        }}
-                    >
-                        {/* Radial Glow that follows the needle */}
-                        <div
-                            className="absolute rounded-full pointer-events-none"
+                    {isInView && (
+                        <motion.div
                             style={{
-                                width: '120px',
-                                height: '110px',
-                                left: '50%',
-                                bottom: '-20px',
-                                transform: 'translateX(-50%)',
-                                background: 'radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 40%, rgba(255, 255, 255, 0) 70%)',
-                                filter: 'blur(25px)',
-                                zIndex: -1
+                                position: "absolute",
+                                bottom: "0px",
+                                left: "50%",
+                                transformOrigin: "center bottom",
+                                transform: "translateX(-50%)",
+                                willChange: "transform",
                             }}
-                        />
-
-                        {/* Needle Body - Tapered shape */}
-                        <svg
-                            width="8"
-                            height="120"
-                            viewBox="0 0 8 140"
-                            className="absolute bottom-0 left-1/2 -translate-x-1/2"
-                            style={{ overflow: 'visible' }}
+                            animate={{
+                                rotate: [-100, 100, 70, 100, -100]
+                            }}
+                            transition={{
+                                duration: 4,
+                                repeat: Infinity,
+                                times: [0, 0.3, 0.5, 0.7, 1],
+                                ease: "easeInOut",
+                                repeatDelay: 0
+                            }}
                         >
-                            <defs>
-                                <linearGradient id="needleGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                                    <stop offset="0%" stopColor="rgba(255, 255, 255, 0.3)" />
-                                    <stop offset="30%" stopColor="rgba(255, 255, 255, 0.7)" />
-                                    <stop offset="100%" stopColor="rgba(255, 255, 255, 0.95)" />
-                                </linearGradient>
-                                <filter id="needleGlow">
-                                    <feGaussianBlur stdDeviation="2" result="coloredBlur" />
-                                    <feMerge>
-                                        <feMergeNode in="coloredBlur" />
-                                        <feMergeNode in="SourceGraphic" />
-                                    </feMerge>
-                                </filter>
-                            </defs>
-
-                            {/* Needle shape - pointed at top, wider at bottom */}
-                            <path
-                                d="M 4 0 L 1 130 L 4 140 L 7 130 Z"
-                                fill="url(#needleGradient)"
-                                filter="url(#needleGlow)"
+                            {/* Radial Glow that follows the needle */}
+                            <div
+                                className="absolute rounded-full pointer-events-none"
                                 style={{
-                                    filter: 'drop-shadow(0 0 8px rgba(255, 255, 255, 0.5))'
+                                    width: '120px',
+                                    height: '110px',
+                                    left: '50%',
+                                    bottom: '-20px',
+                                    transform: 'translateX(-50%)',
+                                    background: 'radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 40%, rgba(255, 255, 255, 0) 70%)',
+                                    filter: 'blur(25px)',
+                                    zIndex: -1
                                 }}
                             />
-                        </svg>
 
-                        {/* Glowing Circle at Top of Needle */}
-                        <div
-                            className="absolute -top-[10px] left-1/2 -translate-x-1/2 w-[20px] h-[20px] bg-white rounded-full"
-                            style={{
-                                boxShadow: "0 0 30px rgba(255, 255, 255, 0.9), 0 0 50px rgba(255, 255, 255, 0.5), 0 0 70px rgba(255, 255, 255, 0.2)"
-                            }}
-                        />
-                    </motion.div>
+                            {/* Needle Body - Tapered shape */}
+                            <svg
+                                width="8"
+                                height="120"
+                                viewBox="0 0 8 140"
+                                className="absolute bottom-0 left-1/2 -translate-x-1/2"
+                                style={{ overflow: 'visible' }}
+                            >
+                                <defs>
+                                    <linearGradient id="needleGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stopColor="rgba(255, 255, 255, 0.3)" />
+                                        <stop offset="30%" stopColor="rgba(255, 255, 255, 0.7)" />
+                                        <stop offset="100%" stopColor="rgba(255, 255, 255, 0.95)" />
+                                    </linearGradient>
+                                    <filter id="needleGlow">
+                                        <feGaussianBlur stdDeviation="2" result="coloredBlur" />
+                                        <feMerge>
+                                            <feMergeNode in="coloredBlur" />
+                                            <feMergeNode in="SourceGraphic" />
+                                        </feMerge>
+                                    </filter>
+                                </defs>
+
+                                {/* Needle shape - pointed at top, wider at bottom */}
+                                <path
+                                    d="M 4 0 L 1 130 L 4 140 L 7 130 Z"
+                                    fill="url(#needleGradient)"
+                                    filter="url(#needleGlow)"
+                                    style={{
+                                        filter: 'drop-shadow(0 0 8px rgba(255, 255, 255, 0.5))'
+                                    }}
+                                />
+                            </svg>
+
+                            {/* Glowing Circle at Top of Needle */}
+                            <div
+                                className="absolute -top-[10px] left-1/2 -translate-x-1/2 w-[20px] h-[20px] bg-white rounded-full"
+                                style={{
+                                    boxShadow: "0 0 30px rgba(255, 255, 255, 0.9), 0 0 50px rgba(255, 255, 255, 0.5), 0 0 70px rgba(255, 255, 255, 0.2)"
+                                }}
+                            />
+                        </motion.div>
+                    )}
                 </div>
             </div>
 

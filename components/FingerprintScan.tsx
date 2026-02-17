@@ -1,12 +1,16 @@
 "use client";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import Image from "next/image";
 import { cardBodyStyle } from "./GlassStyle";
+import { useRef } from "react";
 
 
 
 
 export default function FingerprintScan() {
+    const ref = useRef(null);
+    const isInView = useInView(ref, { once: false, margin: "0px 0px -100px 0px" });
+
     // Glass theme variables (re-used)
     const glassVars: React.CSSProperties = {
         "--c-glass": "#bbbbbc",
@@ -17,7 +21,7 @@ export default function FingerprintScan() {
         "--saturation": "150%",
     } as React.CSSProperties;
     return (
-        <div className="flex flex-col items-center justify-center min-h-full w-full max-w-[700px] md:max-w-none p-8 relative overflow-hidden mx-auto"
+        <div ref={ref} className="flex flex-col items-center justify-center min-h-full w-full max-w-[700px] md:max-w-none p-8 relative overflow-hidden mx-auto"
             style={{ ...glassVars, ...cardBodyStyle }}
         >
             {/* Decorative Glow Ellipse */}
@@ -38,7 +42,7 @@ export default function FingerprintScan() {
             {/* <div className="absolute inset-0 bg-gradient-to-b from-white/[0.03] to-transparent rounded-[48px] pointer-events-none z-0" /> */}
             {/* Background Dots Animation */}
             {/* Background Dots Animation */}
-            <BackgroundGrid />
+            {isInView && <BackgroundGrid />}
 
             {/* Glowing Backdrop for Fingerprint Card */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[400px] h-[400px] bg-white/5 blur-[100px] rounded-full pointer-events-none" />
@@ -81,43 +85,49 @@ export default function FingerprintScan() {
                 </div>
 
                 {/* 2. Lit Fingerprint (Revealed by Laser) - Uses maskImage to create illumination effect */}
-                <motion.div
-                    className="absolute w-[160px] h-[160px] z-10"
-                    style={{
-                        // Creates a "window" of light that follows the laser
-                        maskImage: "linear-gradient(to bottom, transparent, black 15%, black 85%, transparent)",
-                        WebkitMaskImage: "linear-gradient(to bottom, transparent, black 15%, black 85%, transparent)",
-                        maskSize: "100% 40px", // Height of the "light" window
-                        WebkitMaskSize: "100% 40px",
-                        maskRepeat: "no-repeat",
-                        WebkitMaskRepeat: "no-repeat",
-                    }}
-                    animate={{
-                        // Synced with ScanningLaser times array for perfect alignment
-                        maskPosition: ["0% -50px", "0% 210px", "0% 210px", "0% -50px"],
-                    }}
-                    transition={{
-                        duration: 4,
-                        times: [0, 0.45, 0.55, 1], // Must match ScanningLaser times
-                        repeat: Infinity,
-                        ease: "easeInOut"
-                    }}
-                >
-                    {/* Color Processing: sepia + hue-rotate tints the fingerprint green without needing a second image */}
-                    <Image
-                        src="/fingerprint.png"
-                        alt="Scan Active"
-                        fill
-                        className="object-contain brightness-150 sepia-[1] hue-rotate-100 saturate-[3]"
-                        draggable={false}
-                    />
-                </motion.div>
+                {isInView && (
+                    <motion.div
+                        className="absolute w-[160px] h-[160px] z-10"
+                        style={{
+                            // Creates a "window" of light that follows the laser
+                            maskImage: "linear-gradient(to bottom, transparent, black 15%, black 85%, transparent)",
+                            WebkitMaskImage: "linear-gradient(to bottom, transparent, black 15%, black 85%, transparent)",
+                            maskSize: "100% 40px", // Height of the "light" window
+                            WebkitMaskSize: "100% 40px",
+                            maskRepeat: "no-repeat",
+                            WebkitMaskRepeat: "no-repeat",
+                            willChange: "transform",
+                            transformStyle: "preserve-3d",
+                            transform: "translateZ(0)"
+                        }}
+                        animate={{
+                            // Synced with ScanningLaser times array for perfect alignment
+                            maskPosition: ["0% -50px", "0% 210px", "0% 210px", "0% -50px"],
+                        }}
+                        transition={{
+                            duration: 4,
+                            times: [0, 0.45, 0.55, 1], // Must match ScanningLaser times
+                            repeat: Infinity,
+                            ease: "easeInOut",
+                            repeatDelay: 0
+                        }}
+                    >
+                        {/* Color Processing: sepia + hue-rotate tints the fingerprint green without needing a second image */}
+                        <Image
+                            src="/fingerprint.png"
+                            alt="Scan Active"
+                            fill
+                            className="object-contain brightness-150 sepia-[1] hue-rotate-100 saturate-[3]"
+                            draggable={false}
+                        />
+                    </motion.div>
+                )}
 
                 {/* Laser Scanner */}
-                <ScanningLaser />
+                {isInView && <ScanningLaser />}
 
                 {/* Status Text */}
-                <StatusText />
+                {isInView && <StatusText />}
             </div>
 
             {/* Text Content */}

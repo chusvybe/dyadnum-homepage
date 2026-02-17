@@ -1,6 +1,6 @@
 "use client";
-import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useRef } from "react";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 import Image from "next/image";
 import { cardBodyStyle } from "./GlassStyle";
 
@@ -28,6 +28,9 @@ const generateNotification = (id: number) => {
 };
 
 export default function NotificationAlert() {
+    const ref = useRef(null);
+    const isInView = useInView(ref, { once: false, margin: "0px 0px -100px 0px" });
+
     const [notifications, setNotifications] = useState([
         generateNotification(0),
         generateNotification(1),
@@ -64,6 +67,7 @@ export default function NotificationAlert() {
 
     return (
         <div
+            ref={ref}
             className="flex flex-col items-center justify-center min-h-full w-full max-w-[400px] md:max-w-none relative overflow-hidden mx-auto"
             style={{ ...glassVars, ...cardBodyStyle }}
         >
@@ -79,7 +83,7 @@ export default function NotificationAlert() {
                     background: '#D9D9D9',
                     filter: 'blur(100px)',
                     opacity: "200px"
-                    
+
                 }}
             />
 
@@ -115,10 +119,14 @@ export default function NotificationAlert() {
                         viewBox="0 0 24 24"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg"
-                        animate={shouldRing ? {
+                        animate={shouldRing && isInView ? {
                             rotate: [0, -15, 15, -15, 15, -10, 10, 0],
                         } : {}}
                         transition={{ duration: 0.6, ease: "easeInOut" }}
+                        style={{
+                            willChange: "transform",
+                            transform: "translateZ(0)"
+                        }}
                     >
                         <path d="M16.2633 9.58945L9.27335 11.4414C8.80122 11.5665 8.31701 11.2851 8.19191 10.8129C8.13184 10.5863 8.16431 10.3449 8.28215 10.1421L8.49647 9.77331C8.69635 9.42935 8.75142 9.02005 8.64952 8.6355L8.29662 7.30355C7.80155 5.43505 8.91502 3.51896 10.7835 3.02389C12.652 2.52885 14.5681 3.64227 15.0632 5.5108L15.4161 6.84275C15.5179 7.22725 15.7685 7.5556 16.1124 7.7555L16.4812 7.9698C16.684 8.0877 16.8317 8.28125 16.8918 8.508C17.0169 8.98015 16.7354 9.46435 16.2633 9.58945Z" fill="white" />
                         <path d="M14.029 10.521C14.1351 11.0214 13.6785 11.3897 13.0092 11.5671C12.3399 11.7444 11.7113 11.5636 11.6052 11.0632" stroke="#666666" strokeWidth="1.2" strokeLinecap="round" />
@@ -175,12 +183,14 @@ export default function NotificationAlert() {
                                     }}
                                     className="relative w-full"
                                     style={{
-                                        marginTop: isSecond ? '0px' : isThird ? '-6px' : '0px'
+                                        marginTop: isSecond ? '0px' : isThird ? '-6px' : '0px',
+                                        willChange: "transform, opacity",
+                                        transform: "translateZ(0)"
                                     }}
                                     onMouseEnter={() => isTop && setHoveredId(note.id)}
                                     onMouseLeave={() => setHoveredId(null)}
                                 >
-                                    
+
                                     <div className="relative">
                                         {/* Card Content with Glass Effect */}
                                         <div

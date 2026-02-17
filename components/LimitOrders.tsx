@@ -1,9 +1,12 @@
 "use client";
-import { motion, useMotionValue, useTransform, animate } from "framer-motion";
-import { useEffect } from "react";
+import { motion, useMotionValue, useTransform, animate, useInView } from "framer-motion";
+import { useEffect, useRef } from "react";
 import { cardBodyStyle, glassVars } from "./GlassStyle";
 
 export default function LimitOrders() {
+    const ref = useRef(null);
+    const isInView = useInView(ref, { once: false, margin: "0px 0px -100px 0px" });
+
     // Motion value for animation progress (0 to 1)
     const progress = useMotionValue(0);
 
@@ -16,19 +19,23 @@ export default function LimitOrders() {
     const pulseOpacity = useTransform(progress, [0, 0.5, 1], [0.6, 1, 0.6]);
 
     useEffect(() => {
+        if (!isInView) return;
+
         const animation = animate(progress, [0, 1], {
             duration: 4,
             repeat: Infinity,
             ease: "easeInOut",
-            repeatType: "reverse"
+            repeatType: "reverse",
+            repeatDelay: 0
         });
 
         return () => animation.stop();
-    }, [progress]);
+    }, [progress, isInView]);
 
     return (
         // Main Card
         <div
+            ref={ref}
             className="flex flex-col items-center justify-center min-h-full w-full max-w-[400px] md:max-w-none relative overflow-hidden mx-auto"
             style={{ ...glassVars, ...cardBodyStyle }}
         >
@@ -58,95 +65,114 @@ export default function LimitOrders() {
             {/* Content Container */}
             <div className="relative w-full h-[300px] mt-8 z-10">
                 {/* The Graph */}
-                <motion.div
-                    className="absolute inset-x-0 top-0 h-[241px] w-full flex items-start"
-                    style={{ scaleY: graphScale, transformOrigin: "bottom" }}
-                >
-                    <svg width="100%" height="100%" viewBox="0 0 391 243" fill="none" preserveAspectRatio="none" className="w-full h-full">
-                        <defs>
-                            <linearGradient id="graphGradient" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="0%" stopColor="rgba(36, 211, 102, 0.2)" />
-                                <stop offset="100%" stopColor="rgba(36, 211, 102, 0)" />
-                            </linearGradient>
-                        </defs>
+                {isInView && (
+                    <motion.div
+                        className="absolute inset-x-0 top-0 h-[241px] w-full flex items-start"
+                        style={{
+                            scaleY: graphScale,
+                            transformOrigin: "bottom",
+                            willChange: "transform",
+                            transform: "translateZ(0)"
+                        }}
+                    >
+                        <svg width="100%" height="100%" viewBox="0 0 391 243" fill="none" preserveAspectRatio="none" className="w-full h-full">
+                            <defs>
+                                <linearGradient id="graphGradient" x1="0" y1="0" x2="0" y2="1">
+                                    <stop offset="0%" stopColor="rgba(36, 211, 102, 0.2)" />
+                                    <stop offset="100%" stopColor="rgba(36, 211, 102, 0)" />
+                                </linearGradient>
+                            </defs>
 
-                        {/* Fill under the graph */}
-                        <path
-                            d="M-123.52 138.491C-123.52 138.491 -92.4292 118.722 -78.7346 118.722C-59.6328 118.722 -47.2742 122.393 -29.8784 122.393C-9.96509 122.393 3.47222 142.551 19.7182 140.79C39.7048 138.624 58.258 248.838 77.8275 241.974C89.3013 237.949 98.8676 53.3874 110.768 54.2604C122.612 55.1292 143.709 40.7566 159.625 39.6067C183.246 37.9002 195.527 14.6289 217.734 13.1611C235.13 12.0112 253.636 13.1611 275.473 13.1611C298.001 13.1611 310.686 0.0280376 333.213 0.513114C352.981 0.938814 364.673 10.8614 382.439 10.8614C401.954 10.8614 412.446 10.2175 431.665 10.8614C446.705 11.3653 470.158 13.1611 470.158 13.1611 L 470.158 243 L -123.52 243 Z"
-                            fill="url(#graphGradient)"
-                        />
+                            {/* Fill under the graph */}
+                            <path
+                                d="M-123.52 138.491C-123.52 138.491 -92.4292 118.722 -78.7346 118.722C-59.6328 118.722 -47.2742 122.393 -29.8784 122.393C-9.96509 122.393 3.47222 142.551 19.7182 140.79C39.7048 138.624 58.258 248.838 77.8275 241.974C89.3013 237.949 98.8676 53.3874 110.768 54.2604C122.612 55.1292 143.709 40.7566 159.625 39.6067C183.246 37.9002 195.527 14.6289 217.734 13.1611C235.13 12.0112 253.636 13.1611 275.473 13.1611C298.001 13.1611 310.686 0.0280376 333.213 0.513114C352.981 0.938814 364.673 10.8614 382.439 10.8614C401.954 10.8614 412.446 10.2175 431.665 10.8614C446.705 11.3653 470.158 13.1611 470.158 13.1611 L 470.158 243 L -123.52 243 Z"
+                                fill="url(#graphGradient)"
+                            />
 
-                        {/* The Line */}
-                        <path
-                            d="M-123.52 138.491C-123.52 138.491 -92.4292 118.722 -78.7346 118.722C-59.6328 118.722 -47.2742 122.393 -29.8784 122.393C-9.96509 122.393 3.47222 142.551 19.7182 140.79C39.7048 138.624 58.258 248.838 77.8275 241.974C89.3013 237.949 98.8676 53.3874 110.768 54.2604C122.612 55.1292 143.709 40.7566 159.625 39.6067C183.246 37.9002 195.527 14.6289 217.734 13.1611C235.13 12.0112 253.636 13.1611 275.473 13.1611C298.001 13.1611 310.686 0.0280376 333.213 0.513114C352.981 0.938814 364.673 10.8614 382.439 10.8614C401.954 10.8614 412.446 10.2175 431.665 10.8614C446.705 11.3653 470.158 13.1611 470.158 13.1611"
-                            stroke="#24D366"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                        />
-                    </svg>
-                </motion.div>
+                            {/* The Line */}
+                            <path
+                                d="M-123.52 138.491C-123.52 138.491 -92.4292 118.722 -78.7346 118.722C-59.6328 118.722 -47.2742 122.393 -29.8784 122.393C-9.96509 122.393 3.47222 142.551 19.7182 140.79C39.7048 138.624 58.258 248.838 77.8275 241.974C89.3013 237.949 98.8676 53.3874 110.768 54.2604C122.612 55.1292 143.709 40.7566 159.625 39.6067C183.246 37.9002 195.527 14.6289 217.734 13.1611C235.13 12.0112 253.636 13.1611 275.473 13.1611C298.001 13.1611 310.686 0.0280376 333.213 0.513114C352.981 0.938814 364.673 10.8614 382.439 10.8614C401.954 10.8614 412.446 10.2175 431.665 10.8614C446.705 11.3653 470.158 13.1611 470.158 13.1611"
+                                stroke="#24D366"
+                                strokeWidth="2"
+                                strokeLinecap="round"
+                            />
+                        </svg>
+                    </motion.div>
+                )}
 
                 {/* Take Profit Line & Indicator */}
-                <motion.div
-                    className="absolute left-0 w-full"
-                    style={{ top: takeProfitY }}
-                >
-                    {/* Green Line */}
-                    <svg width="100%" height="2" viewBox="0 0 391 2" fill="none" preserveAspectRatio="none">
-                        <path d="M0 1L391 1" stroke="url(#paint0_linear_tp)" strokeWidth="2" />
-                        <defs>
-                            <linearGradient id="paint0_linear_tp" x1="0" y1="1.5" x2="391" y2="1.5" gradientUnits="userSpaceOnUse">
-                                <stop stopColor="#24D366" stopOpacity="0" />
-                                <stop offset="0.5" stopColor="#24D366" />
-                                <stop offset="1" stopColor="#24D366" stopOpacity="0" />
-                            </linearGradient>
-                        </defs>
-                    </svg>
+                {isInView && (
+                    <motion.div
+                        className="absolute left-0 w-full"
+                        style={{
+                            top: takeProfitY,
+                            willChange: "transform",
+                            transform: "translateZ(0)"
+                        }}
+                    >
+                        {/* Green Line */}
+                        <svg width="100%" height="2" viewBox="0 0 391 2" fill="none" preserveAspectRatio="none">
+                            <path d="M0 1L391 1" stroke="url(#paint0_linear_tp)" strokeWidth="2" />
+                            <defs>
+                                <linearGradient id="paint0_linear_tp" x1="0" y1="1.5" x2="391" y2="1.5" gradientUnits="userSpaceOnUse">
+                                    <stop stopColor="#24D366" stopOpacity="0" />
+                                    <stop offset="0.5" stopColor="#24D366" />
+                                    <stop offset="1" stopColor="#24D366" stopOpacity="0" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
 
-                    {/* Pill */}
-                    <div className="absolute left-1/2 -translate-x-1/2 -top-[16px] bg-[#2E3330] border border-[#24D366]/30 rounded-full px-4 py-1.5 flex items-center gap-2 shadow-lg backdrop-blur-sm">
-                        <span className="text-white text-sm font-medium">Take Profit</span>
-                        <motion.span
-                            className="text-[#24D366] text-sm font-bold"
-                            style={{ opacity: pulseOpacity }}
-                        >
-                            <motion.span>+7%</motion.span>
-                        </motion.span>
-                    </div>
+                        {/* Pill */}
+                        <div className="absolute left-1/2 -translate-x-1/2 -top-[16px] bg-[#2E3330] border border-[#24D366]/30 rounded-full px-4 py-1.5 flex items-center gap-2 shadow-lg backdrop-blur-sm">
+                            <span className="text-white text-sm font-medium">Take Profit</span>
+                            <motion.span
+                                className="text-[#24D366] text-sm font-bold"
+                                style={{ opacity: pulseOpacity }}
+                            >
+                                <motion.span>+7%</motion.span>
+                            </motion.span>
+                        </div>
 
 
-                </motion.div>
+                    </motion.div>
+                )}
 
                 {/* Stop Loss Line & Indicator */}
-                <motion.div
-                    className="absolute left-0 w-full"
-                    style={{ top: stopLossY }}
-                >
-                    {/* White Line */}
-                    <svg width="100%" height="1" viewBox="0 0 391 1" fill="none" preserveAspectRatio="none">
-                        <path d="M0 0.5L391 0.5" stroke="url(#paint0_linear_sl)" />
-                        <defs>
-                            <linearGradient id="paint0_linear_sl" x1="0" y1="1" x2="391" y2="1" gradientUnits="userSpaceOnUse">
-                                <stop stopColor="white" stopOpacity="0" />
-                                <stop offset="0.5" stopColor="white" />
-                                <stop offset="1" stopColor="white" stopOpacity="0" />
-                            </linearGradient>
-                        </defs>
-                    </svg>
+                {isInView && (
+                    <motion.div
+                        className="absolute left-0 w-full"
+                        style={{
+                            top: stopLossY,
+                            willChange: "transform",
+                            transform: "translateZ(0)"
+                        }}
+                    >
+                        {/* White Line */}
+                        <svg width="100%" height="1" viewBox="0 0 391 1" fill="none" preserveAspectRatio="none">
+                            <path d="M0 0.5L391 0.5" stroke="url(#paint0_linear_sl)" />
+                            <defs>
+                                <linearGradient id="paint0_linear_sl" x1="0" y1="1" x2="391" y2="1" gradientUnits="userSpaceOnUse">
+                                    <stop stopColor="white" stopOpacity="0" />
+                                    <stop offset="0.5" stopColor="white" />
+                                    <stop offset="1" stopColor="white" stopOpacity="0" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
 
-                    {/* Pill */}
-                    <div className="absolute left-1/2 -translate-x-1/2 -top-[16px] bg-[#2A2A2A] border border-white/20 rounded-full px-4 py-1.5 flex items-center gap-2 shadow-lg backdrop-blur-sm">
-                        <span className="text-white text-sm font-medium">Stop Loss</span>
-                        <motion.span
-                            className="text-gray-400 text-sm font-bold"
-                            style={{ opacity: pulseOpacity }}
-                        >
-                            <motion.span>-2%</motion.span>
-                        </motion.span>
-                    </div>
+                        {/* Pill */}
+                        <div className="absolute left-1/2 -translate-x-1/2 -top-[16px] bg-[#2A2A2A] border border-white/20 rounded-full px-4 py-1.5 flex items-center gap-2 shadow-lg backdrop-blur-sm">
+                            <span className="text-white text-sm font-medium">Stop Loss</span>
+                            <motion.span
+                                className="text-gray-400 text-sm font-bold"
+                                style={{ opacity: pulseOpacity }}
+                            >
+                                <motion.span>-2%</motion.span>
+                            </motion.span>
+                        </div>
 
 
-                </motion.div>
+                    </motion.div>
+                )}
             </div>
 
             {/* Text Content */}

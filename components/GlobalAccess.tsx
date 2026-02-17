@@ -1,9 +1,13 @@
 "use client";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import Image from "next/image";
 import { cardBodyStyle, glassVars } from "./GlassStyle";
+import { useRef } from "react";
 
 export default function GlobalAccess() {
+    const ref = useRef(null);
+    const isInView = useInView(ref, { once: false, margin: "0px 0px -100px 0px" });
+
     // Moved Y coordinates down (higher numbers) to sit closer to the text
     const nodes = [
         { id: "america", label: "America", x: 17, y: 55 },
@@ -37,7 +41,7 @@ export default function GlobalAccess() {
     ];
 
     return (
-        <div className="flex flex-col items-center justify-between h-[480px] min-h-full w-full max-w-[700px] md:max-w-none p-8 relative overflow-hidden mx-auto"
+        <div ref={ref} className="flex flex-col items-center justify-between h-[480px] min-h-full w-full max-w-[700px] md:max-w-none p-8 relative overflow-hidden mx-auto"
             style={{ ...glassVars, ...cardBodyStyle }}
         >
             {/* Decorative Glow Ellipse */}
@@ -95,26 +99,33 @@ export default function GlobalAccess() {
                                 strokeWidth="0.2"
                                 strokeOpacity="0.3"
                             />
-                            <motion.path
-                                d={d}
-                                fill="none"
-                                stroke="#24D366"
-                                strokeWidth="0.4"
-                                strokeLinecap="round"
-                                initial={{ pathLength: 0, pathOffset: 0, opacity: 0 }}
-                                animate={{
-                                    pathLength: [0, 0.9, 0],
-                                    pathOffset: [0, 0.1, 1],
-                                    opacity: [0, 1, 0]
-                                }}
-                                transition={{
-                                    duration: 3,
-                                    repeat: Infinity,
-                                    ease: "easeInOut",
-                                    delay: i * 0.7
-                                }}
-                                style={{ filter: "drop-shadow(0 0 2px #24D366)" }}
-                            />
+                            {isInView && (
+                                <motion.path
+                                    d={d}
+                                    fill="none"
+                                    stroke="#24D366"
+                                    strokeWidth="0.4"
+                                    strokeLinecap="round"
+                                    initial={{ pathLength: 0, pathOffset: 0, opacity: 0 }}
+                                    animate={{
+                                        pathLength: [0, 0.9, 0],
+                                        pathOffset: [0, 0.1, 1],
+                                        opacity: [0, 1, 0]
+                                    }}
+                                    transition={{
+                                        duration: 3,
+                                        repeat: Infinity,
+                                        ease: "easeInOut",
+                                        delay: i * 0.7,
+                                        repeatDelay: 0
+                                    }}
+                                    style={{
+                                        filter: "drop-shadow(0 0 2px #24D366)",
+                                        willChange: "opacity",
+                                        transform: "translateZ(0)"
+                                    }}
+                                />
+                            )}
                         </g>
                     ))}
                 </svg>

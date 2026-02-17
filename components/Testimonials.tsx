@@ -74,7 +74,7 @@ export default function TestimonialsSection() {
         </div>
 
         {/* Testimonials Container */}
-        <div className="space-y-8 max-w-[1440px] mx-auto">
+        <div className="space-y-8 max-w-[2990px] mx-auto">
           {/* Top Row - Scrolling Left */}
           <div
             className="relative"

@@ -1,6 +1,7 @@
 "use client";
 
-import { motion, Variants } from "framer-motion";
+import { motion, Variants, useInView } from "framer-motion";
+import { useRef } from "react";
 
 const cardVariants: Variants = {
   hidden: {
@@ -31,6 +32,9 @@ const phoneContainer: Variants = {
 };
 
 export default function PhoneAnimation() {
+  const ref = useRef(null);
+  const isInView = useInView(ref, { once: false, margin: "0px 0px -100px 0px" });
+
   // We use an array of objects but define 'top' as a percentage
   // so it scales perfectly regardless of the phone height.
   const cards = [
@@ -43,43 +47,52 @@ export default function PhoneAnimation() {
   ];
 
   return (
-    <div className="flex items-center justify-center min-h-screen bg-[#050505] overflow-hidden skew-x-12">
+    <div ref={ref} className="flex items-center justify-center min-h-screen bg-[#050505] overflow-hidden skew-x-12">
       {/* Responsive Container: 
          Mobile: w-[300px] h-[450px]
          Desktop: w-[402px] h-[874px] 
       */}
-      <motion.div
-        variants={phoneContainer}
-        initial="hidden"
-        whileInView="visible"
-        className="relative w-[300px] h-[450px] md:w-[402px] md:h-[874px] skew-x-12 transition-all duration-500"
-      >
-        {/* Main Phone Image */}
-        <img
-          src="/phone.png"
-          className="absolute inset-0 w-full h-full object-contain z-10"
-          alt="Phone"
-        />
+      {isInView && (
+        <motion.div
+          variants={phoneContainer}
+          initial="hidden"
+          whileInView="visible"
+          className="relative w-[300px] h-[450px] md:w-[402px] md:h-[874px] skew-x-12 transition-all duration-500"
+          style={{
+            willChange: "transform",
+            transformStyle: "preserve-3d",
+            transform: "translateZ(0)"
+          }}
+        >
+          {/* Main Phone Image */}
+          <img
+            src="/phone.png"
+            className="absolute inset-0 w-full h-full object-contain z-10"
+            alt="Phone"
+          />
 
-        {/* The Card Images Container */}
-        <div className="absolute inset-0 z-20">
-          {cards.map((c) => (
-            <motion.img
-              key={c.src}
-              variants={cardVariants}
-              custom={{ delay: c.delay }}
-              src={c.src}
-              alt={c.src}
-              className="absolute left-[200px] md:left-[250px] -translate-x-1/2 w-[85%] object-contain shadow-2xl"
-              style={{
-                top: c.top,
-                zIndex: c.z,
-                // Using transform instead of 'right' for better centering
-              }}
-            />
-          ))}
-        </div>
-      </motion.div>
+          {/* The Card Images Container */}
+          <div className="absolute inset-0 z-20">
+            {cards.map((c) => (
+              <motion.img
+                key={c.src}
+                variants={cardVariants}
+                custom={{ delay: c.delay }}
+                src={c.src}
+                alt={c.src}
+                className="absolute left-[200px] md:left-[250px] -translate-x-1/2 w-[85%] object-contain shadow-2xl"
+                style={{
+                  top: c.top,
+                  zIndex: c.z,
+                  willChange: "transform",
+                  transformStyle: "preserve-3d",
+                  transform: "translateZ(0)"
+                }}
+              />
+            ))}
+          </div>
+        </motion.div>
+      )}
     </div>
   );
 }

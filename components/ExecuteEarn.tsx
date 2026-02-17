@@ -1,10 +1,12 @@
 "use client";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useRef } from "react";
 
 export default function ExecuteEarn() {
     const [isHovered, setIsHovered] = useState(false);
+    const ref = useRef(null);
+    const isInView = useInView(ref, { once: false, margin: "0px 0px -100px 0px" });
 
     const ORBIT_SPEED = 20;
 
@@ -19,7 +21,7 @@ export default function ExecuteEarn() {
 
     return (
         // Main Card - Removed full screen wrapper
-        <div className="relative w-full max-w-[389px] md:max-w-none h-[480px] bg-[#0A0A0A] rounded-[48px] p-10 flex flex-col items-center justify-between overflow-hidden border border-white/5 shadow-2xl gap-10 mx-auto"
+        <div ref={ref} className="relative w-full max-w-[389px] md:max-w-none h-[480px] bg-[#0A0A0A] rounded-[48px] p-10 flex flex-col items-center justify-between overflow-hidden border border-white/5 shadow-2xl gap-10 mx-auto"
             style={{
                 background: "linear-gradient(0deg, rgba(16, 16, 16, 0.3), rgba(16, 16, 16, 0.3)), linear-gradient(0deg, #141416, #141416)",
                 boxShadow: "0px 0px 30px 0px #0000001A",
@@ -66,9 +68,14 @@ export default function ExecuteEarn() {
                     className="relative z-30 cursor-pointer"
                     onMouseEnter={() => setIsHovered(true)}
                     onMouseLeave={() => setIsHovered(false)}
-                    animate={{ rotateY: isHovered ? 360 : 0 }}
+                    animate={{ rotateY: isInView && isHovered ? 360 : 0 }}
                     transition={{ duration: 1.5, ease: "easeInOut" }}
-                    style={{ transformStyle: "preserve-3d", perspective: "1000px" }}
+                    style={{
+                        transformStyle: "preserve-3d",
+                        perspective: "1000px",
+                        willChange: "transform",
+                        transform: "translateZ(0)"
+                    }}
                 >
                     <div className="w-[75px] h-[75px] relative">
                         <Image
@@ -82,7 +89,7 @@ export default function ExecuteEarn() {
                 </motion.div>
 
                 {/* Orbiting Tokens Logic */}
-                {orbitTokens.map((token) => {
+                {isInView && orbitTokens.map((token) => {
                     // Radius matches the dashed circles
                     const radius = token.orbit === 1 ? 90 : 140;
                     const isInner = token.orbit === 1;
@@ -91,7 +98,12 @@ export default function ExecuteEarn() {
                         <motion.div
                             key={token.name}
                             className="absolute flex items-center justify-center"
-                            style={{ width: 1, height: 1 }} // Pivot point
+                            style={{
+                                width: 1,
+                                height: 1,
+                                willChange: "transform",
+                                transform: "translateZ(0)"
+                            }} // Pivot point with GPU acceleration
                             animate={{
                                 // Inner: Anti-Clockwise, Outer: Clockwise
                                 rotate: isInner ? [token.angle, token.angle - 360] : [token.angle, token.angle + 360]
@@ -108,7 +120,9 @@ export default function ExecuteEarn() {
                                 style={{
                                     x: radius,
                                     width: token.size,
-                                    height: token.size
+                                    height: token.size,
+                                    willChange: "transform",
+                                    transform: "translateZ(0)"
                                 }}
                                 animate={{
                                     // Counter-rotate to keep logo upright

@@ -1,11 +1,16 @@
 "use client";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import Image from "next/image";
+import { useRef } from "react";
 
 export default function CardScanAnimation() {
+    const ref = useRef(null);
+    const isInView = useInView(ref, { once: false, margin: "0px 0px -100px 0px" });
+
     return (
         // Main Card Container - Removed full screen wrapper
         <div
+            ref={ref}
             className="relative w-full max-w-[389px] md:max-w-none h-[480px] p-4 flex flex-col items-center justify-between overflow-hidden z-10 mx-auto"
             style={{
                 background: "linear-gradient(0deg, rgba(16, 16, 16, 0.3), rgba(16, 16, 16, 0.3)), linear-gradient(0deg, #141416, #141416)",
@@ -45,20 +50,25 @@ export default function CardScanAnimation() {
                     />
 
                     {/* Single Scanning Green Light Effect - Restricted to card area */}
-                    <motion.div
-                        className="absolute inset-y-0 w-[150px] z-10"
-                        style={{
-                            background: "linear-gradient(90deg, rgba(34, 122, 67, 0) 0%, rgba(34, 122, 67, 0.4) 50%, rgba(34, 122, 67, 0) 100%)",
-                        }}
-                        initial={{ left: "-150px" }}
-                        animate={{ left: "100%" }}
-                        transition={{
-                            duration: 2.5,
-                            repeat: Infinity,
-                            ease: "linear",
-                            repeatDelay: 0.5
-                        }}
-                    />
+                    {isInView && (
+                        <motion.div
+                            className="absolute inset-y-0 w-[150px] z-10"
+                            style={{
+                                background: "linear-gradient(90deg, rgba(34, 122, 67, 0) 0%, rgba(34, 122, 67, 0.4) 50%, rgba(34, 122, 67, 0) 100%)",
+                                willChange: "transform",
+                                transformStyle: "preserve-3d",
+                                transform: "translateZ(0)"
+                            }}
+                            initial={{ left: "-150px" }}
+                            animate={{ left: "100%" }}
+                            transition={{
+                                duration: 2.5,
+                                repeat: Infinity,
+                                ease: "linear",
+                                repeatDelay: 0
+                            }}
+                        />
+                    )}
                 </div>
             </div>
 

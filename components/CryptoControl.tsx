@@ -1,7 +1,7 @@
 "use client";
-import { motion } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import Image from "next/image";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { cardBodyStyle } from "./GlassStyle";
 
 // Icon data
@@ -48,11 +48,16 @@ const paths = [
 ];
 
 export default function CryptoControl() {
+    const ref = useRef(null);
+    const isInView = useInView(ref, { once: false, margin: "0px 0px -100px 0px" });
+
     // State to trigger playing animations in sequence
     // 0: none, 1: icon 0, 2: icon 1, etc.
     const [activePath, setActivePath] = useState<number>(-1);
 
     useEffect(() => {
+        if (!isInView) return;
+
         // Start animation loop
         const runLoop = () => {
             // Sequence starts: 0 -> 1 -> 2 -> 3 -> 4
@@ -74,7 +79,7 @@ export default function CryptoControl() {
         runLoop();
 
         return () => clearInterval(interval);
-    }, []);
+    }, [isInView]);
 
     // Glass theme variables (re-used)
     const glassVars: React.CSSProperties = {
@@ -89,6 +94,7 @@ export default function CryptoControl() {
     return (
         // Main Card
         <div
+            ref={ref}
             className="flex flex-col items-center justify-center min-h-full w-full max-w-[600px] md:max-w-none relative overflow-hidden mx-auto"
             style={{ ...glassVars, ...cardBodyStyle }}
         >
@@ -119,6 +125,11 @@ export default function CryptoControl() {
                                 scale: activePath === index ? 1.2 : 1
                             }}
                             transition={{ duration: 0.5 }}
+                            style={{
+                                willChange: "transform, opacity",
+                                transformStyle: "preserve-3d",
+                                transform: "translateZ(0)"
+                            }}
                         />
 
                         {/* Icon Wrapper */}
@@ -160,7 +171,7 @@ export default function CryptoControl() {
                         </g>
 
                         {/* Animated Green Paths */}
-                        {paths.map((pathD, i) => (
+                        {isInView && paths.map((pathD, i) => (
                             <motion.path
                                 key={i}
                                 d={pathD}
@@ -177,6 +188,10 @@ export default function CryptoControl() {
                                     duration: 1.5,
                                     ease: "easeInOut",
                                     times: [0, 1]
+                                }}
+                                style={{
+                                    willChange: "opacity",
+                                    transform: "translateZ(0)"
                                 }}
                             />
                         ))}
@@ -237,6 +252,10 @@ export default function CryptoControl() {
                         <motion.div
                             className="absolute inset-0 bg-[#24D366] blur-2xl rounded-full"
                             animate={{ opacity: activePath !== -1 ? 0.3 : 0 }}
+                            style={{
+                                willChange: "opacity",
+                                transform: "translateZ(0)"
+                            }}
                         />
                         <div
                             className="absolute pointer-events-none"

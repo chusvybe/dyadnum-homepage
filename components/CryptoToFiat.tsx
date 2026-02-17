@@ -1,7 +1,7 @@
 "use client";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useRef } from "react";
 
 // Reusable Glass Style
 const glassStyle: React.CSSProperties = {
@@ -25,6 +25,8 @@ const glassStyle: React.CSSProperties = {
 
 export default function CryptoToFiat() {
     const [isSwapped, setIsSwapped] = useState(false);
+    const ref = useRef(null);
+    const isInView = useInView(ref, { once: false, margin: "0px 0px -100px 0px" });
 
     // Toggle state for swap animation
     const handleSwap = () => {
@@ -64,6 +66,7 @@ export default function CryptoToFiat() {
     return (
         // Main Card
         <div
+            ref={ref}
             className="relative w-full max-w-[500px] md:max-w-none h-[600px] shadow-2xl flex flex-col items-center justify-center p-4 sm:p-8 overflow-hidden mx-auto"
             style={{
                 ...glassVars,
@@ -81,7 +84,12 @@ export default function CryptoToFiat() {
                     <motion.div
                         layout
                         className="relative h-[88px] w-full flex items-center justify-between px-6 sm:px-10 cursor-pointer group"
-                        style={glassStyle}
+                        style={{
+                            ...glassStyle,
+                            willChange: "transform",
+                            transformStyle: "preserve-3d",
+                            transform: "translateZ(0)"
+                        }}
                         whileHover={{ scale: 1.01 }}
                         transition={{ type: "spring", stiffness: 400, damping: 25 }}
                     >
@@ -131,7 +139,12 @@ export default function CryptoToFiat() {
                         whileTap={{ scale: 0.9, rotate: 180 }}
                         whileHover={{ scale: 1.1, backgroundColor: "rgba(255,255,255,0.08)" }}
                         className="w-10 h-10 rounded-full flex items-center justify-center"
-                        style={glassStyle}
+                        style={{
+                            ...glassStyle,
+                            willChange: "transform",
+                            transformStyle: "preserve-3d",
+                            transform: "translateZ(0)"
+                        }}
                     >
                         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="text-white">
                             <path d="M7 10v12" />
@@ -148,7 +161,12 @@ export default function CryptoToFiat() {
                     <motion.div
                         layout
                         className="relative h-[88px] w-full flex items-center justify-between px-10 cursor-pointer group"
-                        style={glassStyle}
+                        style={{
+                            ...glassStyle,
+                            willChange: "transform",
+                            transformStyle: "preserve-3d",
+                            transform: "translateZ(0)"
+                        }}
                         whileHover={{ scale: 1.01 }}
                         transition={{ type: "spring", stiffness: 400, damping: 25 }}
                     >

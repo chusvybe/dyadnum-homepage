@@ -1,14 +1,16 @@
 "use client";
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useState, useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import Image from "next/image";
 import { cardBodyStyle } from "./GlassStyle";
 
 export default function WalletCards() {
     const [isHovered, setIsHovered] = useState(false);
+    const ref = useRef(null);
+    const isInView = useInView(ref, { once: false, margin: "0px 0px -100px 0px" });
 
     return (
-        <div className="relative w-full max-w-[500px] md:max-w-none h-[480px] rounded-[48px] border flex flex-col overflow-hidden p-10 justify-between mx-auto"
+        <div ref={ref} className="relative w-full max-w-[500px] md:max-w-none h-[480px] rounded-[48px] border flex flex-col overflow-hidden p-10 justify-between mx-auto"
             style={cardBodyStyle}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
@@ -61,32 +63,44 @@ export default function WalletCards() {
                 />
 
                 {/* Black Card (The one behind) */}
-                <motion.div
-                    animate={{
-                        y: isHovered ? -50 : 0,
-                        rotate: isHovered ? 13 : 0,
-                        scale: isHovered ? 1.05 : 1,
-                    }}
-                    transition={{ type: "spring", stiffness: 200, damping: 20 }}
-                    className="absolute w-[234px] h-[147px]"
-                    style={{ zIndex: 1 }}
-                >
-                    <Image src="/blackvisa-card.png" alt="Premium Card" width={234} height={147} draggable={false} />
-                </motion.div>
+                {isInView && (
+                    <motion.div
+                        animate={{
+                            y: isHovered ? -50 : 0,
+                            rotate: isHovered ? 13 : 0,
+                            scale: isHovered ? 1.05 : 1,
+                        }}
+                        transition={{ type: "spring", stiffness: 200, damping: 20 }}
+                        className="absolute w-[234px] h-[147px]"
+                        style={{
+                            zIndex: 1,
+                            willChange: "transform",
+                            transform: "translateZ(0)"
+                        }}
+                    >
+                        <Image src="/blackvisa-card.png" alt="Premium Card" width={234} height={147} draggable={false} />
+                    </motion.div>
+                )}
 
                 {/* Silver/White Card (The one in front) */}
-                <motion.div
-                    animate={{
-                        y: isHovered ? -35 : 18,
-                        rotate: isHovered ? -6 : 0,
-                        scale: isHovered ? 1.05 : 1,
-                    }}
-                    transition={{ type: "spring", stiffness: 200, damping: 22 }}
-                    className="absolute w-[234px] h-[147px]"
-                    style={{ zIndex: 2 }}
-                >
-                    <Image src="/visa-card.png" alt="Premium Card" width={234} height={147} draggable={false} />
-                </motion.div>
+                {isInView && (
+                    <motion.div
+                        animate={{
+                            y: isHovered ? -35 : 18,
+                            rotate: isHovered ? -6 : 0,
+                            scale: isHovered ? 1.05 : 1,
+                        }}
+                        transition={{ type: "spring", stiffness: 200, damping: 22 }}
+                        className="absolute w-[234px] h-[147px]"
+                        style={{
+                            zIndex: 2,
+                            willChange: "transform",
+                            transform: "translateZ(0)"
+                        }}
+                    >
+                        <Image src="/visa-card.png" alt="Premium Card" width={234} height={147} draggable={false} />
+                    </motion.div>
+                )}
 
                 {/* The Wallet Pocket (Glassmorphic) */}
                 <div
