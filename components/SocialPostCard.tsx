@@ -105,6 +105,9 @@ const SocialPostCard: React.FC<SocialPostCardProps> = React.memo(({ tweetData, i
         year: 'numeric'
     });
 
+    const tweetUrl = encodeURIComponent(`https://x.com/${author.username}/status/${data.id}`);
+    const tweetText = encodeURIComponent(data.text || '');
+
     return (
         <div
             className="w-full max-w-[580px] h-full sm:h-[400px] rounded-[32px] bg-[#141416] border-[1.13px] border-[#414141] p-5 sm:p-8 flex flex-col space-grotesk overflow-hidden"
@@ -134,7 +137,14 @@ const SocialPostCard: React.FC<SocialPostCardProps> = React.memo(({ tweetData, i
                         <span className="text-white/30 text-sm truncate">@{author.username}</span>
                     </div>
                 </a>
-                <TwitterXIcon width={24} height={24} className="text-white opacity-80 shrink-0" />
+                <a
+                    href={`https://x.com/${author.username}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                >
+                    <TwitterXIcon width={24} height={24} className="text-white opacity-80 shrink-0 hover:opacity-100 transition-opacity" />
+                </a>
             </div>
 
             {/* Body Content */}
@@ -157,22 +167,46 @@ const SocialPostCard: React.FC<SocialPostCardProps> = React.memo(({ tweetData, i
 
             {/* Action Footer */}
             <div className="flex items-center gap-8 text-white/30 text-sm">
-                <div className="flex items-center gap-2 group cursor-pointer hover:text-white transition-colors">
+                <a
+                    href={`https://twitter.com/intent/like?tweet_id=${data.id}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="flex items-center gap-2 group cursor-pointer hover:text-[#F91880] transition-colors"
+                >
                     <HeartIcon width={16} height={15} className="group-hover:fill-current" />
                     <span className="font-medium">{metrics.like_count}</span>
-                </div>
-                <div className="flex items-center gap-2 group cursor-pointer hover:text-white transition-colors">
+                </a>
+                <a
+                    href={`https://twitter.com/intent/retweet?tweet_id=${data.id}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="flex items-center gap-2 group cursor-pointer hover:text-[#00BA7C] transition-colors"
+                >
                     <RetweetIcon width={19} height={15} className="group-hover:fill-current" />
                     <span className="font-medium">{metrics.retweet_count}</span>
-                </div>
-                <div className="flex items-center gap-2 group cursor-pointer hover:text-white transition-colors">
+                </a>
+                <a
+                    href={`https://www.linkedin.com/sharing/share-offsite/?url=${tweetUrl}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="flex items-center gap-2 group cursor-pointer hover:text-[#0A66C2] transition-colors"
+                >
                     <LinkedInIcon width={14} height={14} className="group-hover:fill-current" />
                     <span className="font-medium">LinkedIn</span>
-                </div>
-                <div className="flex items-center gap-2 group cursor-pointer hover:text-white transition-colors">
+                </a>
+                <a
+                    href={`https://www.reddit.com/submit?url=${tweetUrl}&title=${tweetText}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="flex items-center gap-2 group cursor-pointer hover:text-[#FF4500] transition-colors"
+                >
                     <RedditIcon width={16} height={16} className="group-hover:fill-current" />
                     <span className="font-medium">Reddit</span>
-                </div>
+                </a>
             </div>
         </div>
     );

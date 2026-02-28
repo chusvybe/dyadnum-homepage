@@ -31,7 +31,7 @@ export const mockTweetData: Record<string, TweetData> = {
   "2021290369669832749": {
     data: {
       id: "2021290369669832749",
-      text: "The world’s first native WhatsApp trading bot, @Dyadnum, is now on Polygon\nDyadnum unifies + simplifies DeFi into a seamless experience inside the most trusted messaging platform on the planet, powered by Polygon’s fast, low-cost transactions.\nOur distribution surface just got wider ↓",
+      text: "The world’s first native WhatsApp trading bot, @Dyadnum, is now on Polygon. Dyadnum unifies + simplifies DeFi into a seamless experience inside the most trusted messaging platform on the planet, powered by Polygon’s fast, low-cost transactions.\nOur distribution surface just got wider ↓",
       created_at: "2025-12-13T10:30:00.000Z",
       public_metrics: {
         retweet_count: 43,
@@ -48,7 +48,7 @@ export const mockTweetData: Record<string, TweetData> = {
       users: [
         {
           id: "987654321",
-          name: "Polygon | Aggregrated",
+          name: "Polygon | POL",
           username: "0xPolygon",
           profile_image_url:
             "https://pbs.twimg.com/profile_images/1947285584679936001/x0yfJ9e__400x400.jpg",
@@ -197,7 +197,7 @@ export const mockTweetData: Record<string, TweetData> = {
   "1994461648950616403": {
     data: {
       id: "1994461648950616403",
-      text: "We’re partnering with @Dyadnum, the world's first WhatsApp-native trade engine, to power instant cross-chain swaps inside WhatsApp.\nThe largest and most trusted messaging platform DeFi has yet to reach, now unlocked for the billions waiting on the other side. \n\nMove with Mayan.",
+      text: "We’re partnering with @Dyadnum, the world's first WhatsApp-native trade engine, to power instant cross-chain swaps inside WhatsApp.\nThe largest and most trusted messaging platform DeFi has yet to reach, now unlocked for the billions waiting on the other side. Move with Mayan.",
       created_at: "2025-12-19T13:30:00.000Z",
       public_metrics: {
         retweet_count: 11,
