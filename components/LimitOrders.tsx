@@ -1,11 +1,24 @@
 "use client";
-import { motion, useMotionValue, useTransform, animate, useInView } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { motion, useMotionValue, useTransform } from "framer-motion";
+import { useEffect, useRef, useState, useMemo } from "react";
 import { cardBodyStyle, glassVars } from "./GlassStyle";
 
 export default function LimitOrders() {
-    const ref = useRef(null);
-    const isInView = useInView(ref, { once: false, margin: "0px 0px -100px 0px" });
+    const ref = useRef<HTMLDivElement>(null);
+    const [isInView, setIsInView] = useState(false);
+
+    // Native IntersectionObserver
+    useEffect(() => {
+        if (!ref.current) return;
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                setIsInView(entry.isIntersecting);
+            },
+            { rootMargin: "0px 0px -100px 0px" }
+        );
+        observer.observe(ref.current);
+        return () => observer.disconnect();
+    }, []);
 
     // Motion value for animation progress (0 to 1)
     const progress = useMotionValue(0);
@@ -18,18 +31,31 @@ export default function LimitOrders() {
     const stopLossPercent = useTransform(progress, [0, 0.5, 1], [2, 5, 2]);
     const pulseOpacity = useTransform(progress, [0, 0.5, 1], [0.6, 1, 0.6]);
 
+    // Native requestAnimationFrame loop
     useEffect(() => {
         if (!isInView) return;
 
-        const animation = animate(progress, [0, 1], {
-            duration: 4,
-            repeat: Infinity,
-            ease: "easeInOut",
-            repeatType: "reverse",
-            repeatDelay: 0
-        });
+        let animationFrameId: number;
+        const startTime = performance.now();
+        const DURATION = 4000; // 4s cycle
 
-        return () => animation.stop();
+        const tick = (time: number) => {
+            const elapsed = time - startTime;
+            // 0 -> 1 -> 0 over 8000ms totally
+            const cycle = (elapsed % (DURATION * 2)) / DURATION;
+            const currentVal = cycle <= 1 ? cycle : 2 - cycle;
+
+            // easeInOutSine
+            const easedVal = -(Math.cos(Math.PI * currentVal) - 1) / 2;
+
+            progress.set(easedVal);
+
+            animationFrameId = requestAnimationFrame(tick);
+        };
+
+        animationFrameId = requestAnimationFrame(tick);
+
+        return () => cancelAnimationFrame(animationFrameId);
     }, [progress, isInView]);
 
     return (
@@ -65,7 +91,7 @@ export default function LimitOrders() {
             {/* Content Container */}
             <div className="relative w-full h-[300px] mt-8 z-10">
                 {/* The Graph */}
-                {isInView && (
+                {useMemo(() => isInView && (
                     <motion.div
                         className="absolute inset-x-0 top-0 h-[241px] w-full flex items-start"
                         style={{
@@ -98,14 +124,14 @@ export default function LimitOrders() {
                             />
                         </svg>
                     </motion.div>
-                )}
+                ), [isInView, graphScale])}
 
                 {/* Take Profit Line & Indicator */}
                 {isInView && (
                     <motion.div
-                        className="absolute left-0 w-full"
+                        className="absolute left-0 w-full top-0"
                         style={{
-                            top: takeProfitY,
+                            y: takeProfitY,
                             willChange: "transform",
                             transform: "translateZ(0)"
                         }}
@@ -123,7 +149,7 @@ export default function LimitOrders() {
                         </svg>
 
                         {/* Pill */}
-                        <div className="absolute left-1/2 -translate-x-1/2 -top-[16px] bg-[#2E3330] border border-[#24D366]/30 rounded-full px-4 py-1.5 flex items-center gap-2 shadow-lg backdrop-blur-sm">
+                        <div className="absolute left-1/2 -translate-x-1/2 -top-[16px] bg-[#2E3330] border border-[#24D366]/30 rounded-full px-4 py-1.5 flex items-center gap-2 shadow-lg">
                             <span className="text-white text-sm font-medium">Take Profit</span>
                             <motion.span
                                 className="text-[#24D366] text-sm font-bold"
@@ -140,9 +166,9 @@ export default function LimitOrders() {
                 {/* Stop Loss Line & Indicator */}
                 {isInView && (
                     <motion.div
-                        className="absolute left-0 w-full"
+                        className="absolute left-0 w-full top-0"
                         style={{
-                            top: stopLossY,
+                            y: stopLossY,
                             willChange: "transform",
                             transform: "translateZ(0)"
                         }}
@@ -160,7 +186,7 @@ export default function LimitOrders() {
                         </svg>
 
                         {/* Pill */}
-                        <div className="absolute left-1/2 -translate-x-1/2 -top-[16px] bg-[#2A2A2A] border border-white/20 rounded-full px-4 py-1.5 flex items-center gap-2 shadow-lg backdrop-blur-sm">
+                        <div className="absolute left-1/2 -translate-x-1/2 -top-[16px] bg-[#2A2A2A] border border-white/20 rounded-full px-4 py-1.5 flex items-center gap-2 shadow-lg">
                             <span className="text-white text-sm font-medium">Stop Loss</span>
                             <motion.span
                                 className="text-gray-400 text-sm font-bold"

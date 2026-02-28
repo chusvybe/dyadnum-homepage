@@ -1,8 +1,61 @@
 "use client";
 import { useState, useRef, useEffect, useCallback } from "react";
-import { motion, AnimatePresence, useInView } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { cardBodyStyle } from "./GlassStyle";
+import { useNativeInView } from "@/hooks/useNativeInView";
+
+// Auto-typing messages — hoisted to module scope
+const autoMessages = [
+    "Analyze my portfolio..",
+    "Check market sentiment..",
+    "Protect my profit on ETH..",
+    "Show me trending alts..",
+    "Best entry for BTC?"
+];
+
+// Glass theme variables — hoisted to module scope
+const chatGlassVars = {
+    "--c-glass": "#bbbbbc",
+    "--c-light": "#fff",
+    "--c-dark": "#000",
+    "--glass-reflex-dark": "2",
+    "--glass-reflex-light": "0.3",
+    "--saturation": "150%",
+} as React.CSSProperties;
+
+// Glassy style for AI messages — hoisted (backdropFilter REMOVED)
+const glassyAiStyle: React.CSSProperties = {
+    backgroundColor: "color-mix(in srgb, var(--c-glass) 12%, transparent)",
+    boxShadow: `
+        inset 0 0 0 1px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 10%), transparent),
+        inset 1.8px 3px 0px -2px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 90%), transparent),
+        inset -2px -2px 0px -2px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 80%), transparent),
+        inset -0.3px -1px 4px 0px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 12%), transparent),
+        inset -3px -8px 1px -6px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 60%), transparent),
+        inset -1.5px 2.5px 0px -2px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 20%), transparent),
+        inset 0px 3px 4px -2px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 20%), transparent),
+        inset 2px -6.5px 1px -4px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 10%), transparent),
+        0px 1px 5px 0px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 10%), transparent),
+        0px 6px 16px 0px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 8%), transparent)
+    `,
+};
+
+// Glassy style for user messages — hoisted (backdropFilter REMOVED)
+const glassyUserStyle: React.CSSProperties = {
+    backgroundColor: "color-mix(in srgb, #24D366 24%, transparent)",
+    boxShadow: `
+        inset 0 0 0 1px color-mix(in srgb, #24D366 20%, transparent),
+        inset 1.8px 3px 0px -2px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 60%), transparent),
+        inset -2px -2px 0px -2px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 50%), transparent),
+        inset -3px -8px 1px -6px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 40%), transparent),
+        inset -0.3px -1px 4px 0px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 8%), transparent),
+        inset -1.5px 2.5px 0px -2px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 15%), transparent),
+        inset 0px 3px 4px -2px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 15%), transparent),
+        inset 2px -6.5px 1px -4px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 8%), transparent),
+        0px 4px 16px 0px rgba(36, 211, 102, 0.15)
+    `,
+};
 
 interface Message {
     id: number;
@@ -26,21 +79,12 @@ export default function AiPoweredChat() {
     const autoMsgIndexRef = useRef(0);
     const [isAutoTyping, setIsAutoTyping] = useState(true);
 
-    const autoMessages = [
-        "Analyze my portfolio..",
-        "Check market sentiment..",
-        "Protect my profit on ETH..",
-        "Show me trending alts..",
-        "Best entry for BTC?"
-    ];
-
     const messagesEndRef = useRef<HTMLDivElement>(null);
     const chatContainerRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
 
-    // Viewport detection for performance optimization
-    const viewportRef = useRef<HTMLDivElement>(null);
-    const isInView = useInView(viewportRef, { once: false, margin: "0px 0px -100px 0px" });
+    // Viewport detection — native IntersectionObserver
+    const { ref: viewportRef, isInView } = useNativeInView();
 
     // Auto-typing logic — only setInputValue triggers re-render
     // charIndex/isDeleting/autoMsgIndex are refs = zero re-renders
@@ -72,29 +116,27 @@ export default function AiPoweredChat() {
         return () => clearTimeout(timeout);
     }, [inputValue, isFocused, isAutoTyping, isInView]);
 
-    const scrollToBottom = () => {
+    const scrollToBottom = useCallback(() => {
         if (chatContainerRef.current) {
             chatContainerRef.current.scrollTop = chatContainerRef.current.scrollHeight;
         }
-    };
+    }, []);
 
     useEffect(() => {
-        // Small delay to let the animation settle before scrolling
         const timer = setTimeout(scrollToBottom, 50);
         return () => clearTimeout(timer);
-    }, [messages]);
+    }, [messages, scrollToBottom]);
 
-    const handleSend = () => {
+    const handleSend = useCallback(() => {
         if (inputValue.trim()) {
             const newMessage: Message = {
                 id: Date.now(),
                 text: inputValue,
                 isUser: true,
             };
-            setMessages([...messages, newMessage]);
+            setMessages(prev => [...prev, newMessage]);
             setInputValue("");
 
-            // AI auto-response after 1 second
             setTimeout(() => {
                 const aiResponses = [
                     "Great choice! Smart move to lock in profits.",
@@ -110,63 +152,22 @@ export default function AiPoweredChat() {
                 setMessages((prev) => [...prev, aiMessage]);
             }, 1000);
         }
-    };
+    }, [inputValue]);
 
-    const handleKeyPress = (e: React.KeyboardEvent) => {
+    const handleKeyPress = useCallback((e: React.KeyboardEvent) => {
         if (e.key === "Enter" && !e.shiftKey) {
             e.preventDefault();
             handleSend();
         }
-    };
+    }, [handleSend]);
 
-    // Glass theme variables
-    const glassVars = {
-        "--c-glass": "#bbbbbc",
-        "--c-light": "#fff",
-        "--c-dark": "#000",
-        "--glass-reflex-dark": "2",
-        "--glass-reflex-light": "0.3",
-        "--saturation": "150%",
-    } as React.CSSProperties;
 
-    // Glassy style for AI messages — backdropFilter REMOVED (expensive during AnimatePresence)
-    const glassyAiStyle: React.CSSProperties = {
-        backgroundColor: "color-mix(in srgb, var(--c-glass) 12%, transparent)",
-        boxShadow: `
-            inset 0 0 0 1px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 10%), transparent),
-            inset 1.8px 3px 0px -2px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 90%), transparent),
-            inset -2px -2px 0px -2px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 80%), transparent),
-            inset -0.3px -1px 4px 0px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 12%), transparent),
-            inset -3px -8px 1px -6px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 60%), transparent),
-            inset -1.5px 2.5px 0px -2px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 20%), transparent),
-            inset 0px 3px 4px -2px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 20%), transparent),
-            inset 2px -6.5px 1px -4px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 10%), transparent),
-            0px 1px 5px 0px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 10%), transparent),
-            0px 6px 16px 0px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 8%), transparent)
-        `,
-    };
-
-    // Glassy style for user messages — backdropFilter REMOVED (expensive during AnimatePresence)
-    const glassyUserStyle: React.CSSProperties = {
-        backgroundColor: "color-mix(in srgb, #24D366 24%, transparent)",
-        boxShadow: `
-            inset 0 0 0 1px color-mix(in srgb, #24D366 20%, transparent),
-            inset 1.8px 3px 0px -2px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 60%), transparent),
-            inset -2px -2px 0px -2px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 50%), transparent),
-            inset -3px -8px 1px -6px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 40%), transparent),
-            inset -0.3px -1px 4px 0px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 8%), transparent),
-            inset -1.5px 2.5px 0px -2px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 15%), transparent),
-            inset 0px 3px 4px -2px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 15%), transparent),
-            inset 2px -6.5px 1px -4px color-mix(in srgb, var(--c-dark) calc(var(--glass-reflex-dark) * 8%), transparent),
-            0px 4px 16px 0px rgba(36, 211, 102, 0.15)
-        `,
-    };
 
     return (
         <div
             ref={viewportRef}
             className="relative w-full max-w-[600px] lg:max-w-none h-[640px] rounded-[48px] border flex flex-col overflow-hidden mx-auto"
-            style={{ ...glassVars, ...cardBodyStyle, willChange: "transform", transform: "translateZ(0)" }}
+            style={{ ...chatGlassVars, ...cardBodyStyle, willChange: "transform", transform: "translateZ(0)" }}
         >
 
             {/* Decorative Glow Ellipse — GPU promoted */}

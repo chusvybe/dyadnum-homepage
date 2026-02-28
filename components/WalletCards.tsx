@@ -1,13 +1,13 @@
 "use client";
-import { useState, useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { useState } from "react";
+import { motion } from "framer-motion";
 import Image from "next/image";
 import { cardBodyStyle } from "./GlassStyle";
+import { useNativeInView } from "@/hooks/useNativeInView";
 
 export default function WalletCards() {
     const [isHovered, setIsHovered] = useState(false);
-    const ref = useRef(null);
-    const isInView = useInView(ref, { once: false, margin: "0px 0px -100px 0px" });
+    const { ref, isInView } = useNativeInView();
 
     return (
         <div ref={ref} className="relative w-full max-w-[600px] lg:max-w-none h-[480px] rounded-[48px] border flex flex-col overflow-hidden p-10 justify-between mx-auto"

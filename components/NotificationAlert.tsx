@@ -1,8 +1,22 @@
 "use client";
-import { useState, useRef } from "react";
-import { motion, AnimatePresence, useInView } from "framer-motion";
+import { useState, useCallback } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 import { cardBodyStyle } from "./GlassStyle";
+import { useNativeInView } from "@/hooks/useNativeInView";
+
+// Glass theme variables — hoisted to module scope
+const notifGlassVars = {
+    "--c-glass": "#bbbbbc",
+    "--c-light": "#fff",
+    "--c-dark": "#000",
+    "--c-content": "#e1e1e1",
+    "--c-action": "#03d5ff",
+    "--c-bg": "#1b1b1d",
+    "--glass-reflex-dark": "2",
+    "--glass-reflex-light": "0.3",
+    "--saturation": "150%",
+} as React.CSSProperties;
 
 // Helper to generate mock notifications
 const generateNotification = (id: number) => {
@@ -28,8 +42,7 @@ const generateNotification = (id: number) => {
 };
 
 export default function NotificationAlert() {
-    const ref = useRef(null);
-    const isInView = useInView(ref, { once: false, margin: "0px 0px -100px 0px" });
+    const { ref, isInView } = useNativeInView();
 
     const [notifications, setNotifications] = useState([
         generateNotification(0),
@@ -40,36 +53,24 @@ export default function NotificationAlert() {
     const [hoveredId, setHoveredId] = useState<number | null>(null);
     const [shouldRing, setShouldRing] = useState(false);
 
-    // Glass theme variables
-    const glassVars = {
-        "--c-glass": "#bbbbbc",
-        "--c-light": "#fff",
-        "--c-dark": "#000",
-        "--c-content": "#e1e1e1",
-        "--c-action": "#03d5ff",
-        "--c-bg": "#1b1b1d",
-        "--glass-reflex-dark": "2",
-        "--glass-reflex-light": "0.3",
-        "--saturation": "150%",
-    } as React.CSSProperties;
 
-    const removeNotification = (id: number) => {
+
+    const removeNotification = useCallback((id: number) => {
         setNotifications((prev) => {
             const filtered = prev.filter((n) => n.id !== id);
-            // Add a new one to the bottom
             const newNotif = generateNotification(nextId);
             setShouldRing(true);
             setTimeout(() => setShouldRing(false), 500);
             return [...filtered, newNotif];
         });
         setNextId((prev) => prev + 1);
-    };
+    }, [nextId]);
 
     return (
         <div
             ref={ref}
             className="flex flex-col items-center justify-center min-h-full w-full max-w-[600px] lg:max-w-none relative overflow-hidden mx-auto"
-            style={{ ...glassVars, ...cardBodyStyle }}
+            style={{ ...notifGlassVars, ...cardBodyStyle }}
         >
 
             {/* Decorative Glow Ellipse */}
@@ -167,7 +168,6 @@ export default function NotificationAlert() {
                                         opacity: stackOpacity,
                                         y: stackOffset,
                                         scale: stackScale,
-                                        zIndex: zIndex
                                     }}
                                     exit={{
                                         opacity: 0,

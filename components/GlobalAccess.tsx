@@ -1,12 +1,11 @@
 "use client";
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import Image from "next/image";
 import { cardBodyStyle, glassVars } from "./GlassStyle";
-import { useRef } from "react";
+import { useNativeInView } from "@/hooks/useNativeInView";
 
 export default function GlobalAccess() {
-    const ref = useRef(null);
-    const isInView = useInView(ref, { once: false, margin: "0px 0px -100px 0px" });
+    const { ref, isInView } = useNativeInView();
 
     // Moved Y coordinates down (higher numbers) to sit closer to the text
     const nodes = [

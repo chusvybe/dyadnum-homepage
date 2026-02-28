@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from 'react';
+import React, { useState, useCallback } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import GlassButton from './glass-button';
@@ -17,7 +17,7 @@ const navLinks = [
 const GlassNavbar = () => {
   const [currentOption, setCurrentOption] = useState(1);
 
-  const handleScroll = (e: React.MouseEvent<HTMLAnchorElement, MouseEvent>, href: string) => {
+  const handleScroll = useCallback((e: React.MouseEvent<HTMLAnchorElement, MouseEvent>, href: string) => {
     if (href.startsWith('#')) {
       e.preventDefault();
       const id = href.substring(1);
@@ -27,11 +27,10 @@ const GlassNavbar = () => {
           behavior: 'smooth',
           block: 'start',
         });
-        // Update URL hash without jumping
         window.history.pushState(null, '', href);
       }
     }
-  };
+  }, []);
 
   const glassVars = {
     "--c-glass": "#bbbbbc",

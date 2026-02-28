@@ -46,7 +46,7 @@ const SkeletonRow = ({ width, height = "12px", className = "" }: { width: string
     />
 );
 
-const SocialPostCard: React.FC<SocialPostCardProps> = ({ tweetData, isLoading }) => {
+const SocialPostCard: React.FC<SocialPostCardProps> = React.memo(({ tweetData, isLoading }) => {
     if (isLoading) {
         return (
             <div className="w-full max-w-[580px] h-[400px] sm:h-[410px] rounded-[32px] bg-[#141416] border-[1.13px] border-[#414141] p-5 sm:p-8 flex flex-col space-grotesk overflow-hidden">
@@ -176,6 +176,8 @@ const SocialPostCard: React.FC<SocialPostCardProps> = ({ tweetData, isLoading })
             </div>
         </div>
     );
-};
+});
+
+SocialPostCard.displayName = "SocialPostCard";
 
 export default SocialPostCard;

@@ -1,7 +1,7 @@
 "use client";
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import Image from "next/image";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useMemo } from "react";
 import { cardBodyStyle } from "./GlassStyle";
 
 // Icon data
@@ -48,37 +48,56 @@ const paths = [
 ];
 
 export default function CryptoControl() {
-    const ref = useRef(null);
-    const isInView = useInView(ref, { once: false, margin: "0px 0px -100px 0px" });
+    const ref = useRef<HTMLDivElement>(null);
+    const [isInView, setIsInView] = useState(false);
 
-    // State to trigger playing animations in sequence
+    // 1. Native Intersection Observer replacement for useInView
+    useEffect(() => {
+        if (!ref.current) return;
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                setIsInView(entry.isIntersecting);
+            },
+            { rootMargin: "0px 0px -100px 0px" }
+        );
+        observer.observe(ref.current);
+        return () => observer.disconnect();
+    }, []);
+
+    // 2. RequestAnimationFrame Loop replacement for setInterval
     // 0: none, 1: icon 0, 2: icon 1, etc.
     const [activePath, setActivePath] = useState<number>(-1);
+    const activePathRef = useRef<number>(-1);
 
     useEffect(() => {
         if (!isInView) return;
 
-        // Start animation loop
-        const runLoop = () => {
-            // Sequence starts: 0 -> 1 -> 2 -> 3 -> 4
-            // We can trigger them with delays
-            setActivePath(0);
+        let animationFrameId: number;
+        const startTime = performance.now();
 
-            setTimeout(() => setActivePath(1), 1200);
-            setTimeout(() => setActivePath(2), 2400);
-            setTimeout(() => setActivePath(3), 3600);
-            setTimeout(() => setActivePath(4), 4800);
+        const tick = (time: number) => {
+            const elapsed = time - startTime;
+            const cycleTime = elapsed % 8000;
 
-            // Loop resets after all are done + some pause
-            setTimeout(() => setActivePath(-1), 6000);
+            let newActive = -1;
+            if (cycleTime < 1200) newActive = 0;
+            else if (cycleTime < 2400) newActive = 1;
+            else if (cycleTime < 3600) newActive = 2;
+            else if (cycleTime < 4800) newActive = 3;
+            else if (cycleTime < 6000) newActive = 4;
+            // 6000-8000ms delay block
+
+            if (activePathRef.current !== newActive) {
+                activePathRef.current = newActive;
+                setActivePath(newActive);
+            }
+
+            animationFrameId = requestAnimationFrame(tick);
         };
 
-        const interval = setInterval(runLoop, 8000); // 8s loop
+        animationFrameId = requestAnimationFrame(tick);
 
-        // Initial run
-        runLoop();
-
-        return () => clearInterval(interval);
+        return () => cancelAnimationFrame(animationFrameId);
     }, [isInView]);
 
     // Glass theme variables (re-used)
@@ -115,7 +134,7 @@ export default function CryptoControl() {
 
             {/* Icons Row */}
             <div className="relative z-20 flex justify-center gap-3 sm:gap-6 mt-12 mb-0 w-full px-6 sm:px-4">
-                {icons.map((icon, index) => (
+                {useMemo(() => icons.map((icon, index) => (
                     <div key={index} className="relative group">
                         {/* Active Glow behind icon */}
                         <motion.div
@@ -148,7 +167,7 @@ export default function CryptoControl() {
                             />
                         </div>
                     </div>
-                ))}
+                )), [activePath])}
             </div>
 
             {/* Central Connections Area */}
@@ -171,7 +190,7 @@ export default function CryptoControl() {
                         </g>
 
                         {/* Animated Green Paths */}
-                        {isInView && paths.map((pathD, i) => (
+                        {useMemo(() => isInView && paths.map((pathD, i) => (
                             <motion.path
                                 key={i}
                                 d={pathD}
@@ -194,7 +213,7 @@ export default function CryptoControl() {
                                     transform: "translateZ(0)"
                                 }}
                             />
-                        ))}
+                        )), [isInView, activePath])}
 
                         {/* Gradient Defs */}
                         <defs>

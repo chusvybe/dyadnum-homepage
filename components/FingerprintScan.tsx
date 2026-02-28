@@ -1,26 +1,26 @@
 "use client";
-import { useInView } from "framer-motion";
 import Image from "next/image";
 import { cardBodyStyle } from "./GlassStyle";
-import { useRef } from "react";
+import { useNativeInView } from "@/hooks/useNativeInView";
+
+// Glass theme variables — hoisted to module scope
+const fpGlassVars = {
+    "--c-glass": "#bbbbbc",
+    "--c-light": "#fff",
+    "--c-dark": "#000",
+    "--glass-reflex-dark": "2",
+    "--glass-reflex-light": "0.3",
+    "--saturation": "150%",
+} as React.CSSProperties;
 
 export default function FingerprintScan() {
-    const ref = useRef(null);
-    const isInView = useInView(ref, { once: false, margin: "0px 0px -100px 0px" });
+    const { ref, isInView } = useNativeInView();
 
-    // Glass theme variables (re-used)
-    const glassVars: React.CSSProperties = {
-        "--c-glass": "#bbbbbc",
-        "--c-light": "#fff",
-        "--c-dark": "#000",
-        "--glass-reflex-dark": "2",
-        "--glass-reflex-light": "0.3",
-        "--saturation": "150%",
-    } as React.CSSProperties;
+
 
     return (
         <div ref={ref} className="flex flex-col items-center justify-center min-h-full w-full max-w-[600px] lg:max-w-none p-8 relative overflow-hidden mx-auto"
-            style={{ ...glassVars, ...cardBodyStyle }}
+            style={{ ...fpGlassVars, ...cardBodyStyle }}
         >
             {/* Decorative Glow Ellipse — GPU promoted */}
             <div

@@ -1,23 +1,25 @@
 "use client";
-import { useInView } from "framer-motion";
 import Image from "next/image";
-import { useState, useRef } from "react";
+import { useState } from "react";
+import { useNativeInView } from "@/hooks/useNativeInView";
+
+// Orbiting tokens — hoisted to module scope
+const orbitTokens = [
+    { name: "btc", image: "/btc.png", orbit: 2, angle: 0, size: 32 },
+    { name: "sol", image: "/sol.png", orbit: 2, angle: 90, size: 32 },
+    { name: "eth", image: "/eth.png", orbit: 2, angle: 180, size: 32 },
+    { name: "arb", image: "/arb.png", orbit: 2, angle: 270, size: 32 },
+    { name: "usdc", image: "/usdc.png", orbit: 1, angle: 45, size: 32 },
+    { name: "base", image: "/base.png", orbit: 1, angle: 225, size: 32 },
+];
 
 export default function ExecuteEarn() {
     const [isHovered, setIsHovered] = useState(false);
-    const ref = useRef(null);
-    const isInView = useInView(ref, { once: false, margin: "0px 0px -100px 0px" });
+    const { ref, isInView } = useNativeInView();
 
     const ORBIT_SPEED = 20;
 
-    const orbitTokens = [
-        { name: "btc", image: "/btc.png", orbit: 2, angle: 0, size: 32 },
-        { name: "sol", image: "/sol.png", orbit: 2, angle: 90, size: 32 },
-        { name: "eth", image: "/eth.png", orbit: 2, angle: 180, size: 32 },
-        { name: "arb", image: "/arb.png", orbit: 2, angle: 270, size: 32 },
-        { name: "usdc", image: "/usdc.png", orbit: 1, angle: 45, size: 32 },
-        { name: "base", image: "/base.png", orbit: 1, angle: 225, size: 32 },
-    ];
+
 
     return (
         // Main Card
