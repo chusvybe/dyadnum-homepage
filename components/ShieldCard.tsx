@@ -1,5 +1,5 @@
 "use client";
-import { motion, useInView } from "framer-motion";
+import { useInView } from "framer-motion";
 import Image from "next/image";
 import React, { useRef } from "react";
 import { cardBodyStyle, glassVars } from "./GlassStyle";
@@ -12,11 +12,11 @@ export default function NonCustodialWallets() {
     // Main Card
     <div
       ref={ref}
-      className="flex flex-col items-center justify-center min-h-full w-full max-w-[600px] md:max-w-none relative overflow-hidden mx-auto"
+      className="flex flex-col items-center justify-center min-h-full w-full max-w-[600px] lg:max-w-none relative overflow-hidden mx-auto"
       style={{ ...glassVars, ...cardBodyStyle }}
     >
 
-      {/* Decorative Glow Ellipse */}
+      {/* Decorative Glow Ellipse — GPU promoted */}
       <div
         className="absolute rounded-full pointer-events-none z-0"
         style={{
@@ -26,7 +26,9 @@ export default function NonCustodialWallets() {
           top: '-75px',
           background: '#D9D9D9',
           filter: 'blur(80px)',
-          opacity: 0.15
+          opacity: 0.15,
+          willChange: 'filter',
+          transform: 'translateZ(0)',
         }}
       />
       <div
@@ -38,7 +40,7 @@ export default function NonCustodialWallets() {
       />
       {/* TOP SECTION: Masked Background & Animation */}
       <div className="relative w-full h-[320px] ">
-        {/* Masked BG - Limited to top half, doesn't reach text */}
+        {/* Masked BG */}
         <div className="absolute inset-0 z-0">
           <Image
             src="/mask-bg.png"
@@ -48,36 +50,27 @@ export default function NonCustodialWallets() {
             className="object-cover opacity-80"
             draggable={false}
           />
-          {/* Vignette & Fade to prevent code from reaching text area */}
         </div>
 
-        {/* Rotating Green Beam - Behind shield */}
+        {/* Rotating Green Beam — CSS @keyframes beam-rotate (fixes duplicate transform bug) */}
         <div className="absolute inset-0 flex items-center justify-center">
-          {/* SHARP GREEN BEAM: Sharp front, dull back */}
           {isInView && (
-            <motion.div
+            <div
               className="absolute w-[800px] h-[800px] z-10"
-              animate={{ rotate: -360 }}
-              transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
               style={{
-                // Using a very tight conic stop for that "concrete" sharp leading edge
                 background:
                   "conic-gradient(from 0deg, rgba(34, 211, 102, 0.9) 0deg, rgba(34, 211, 102, 0.1) 15deg, transparent 100deg)",
                 maskImage:
                   "radial-gradient(circle, black 15%, transparent 60%)",
                 WebkitMaskImage:
                   "radial-gradient(circle, black 15%, transparent 60%)",
-                // Flip the gradient horizontally so the sharp edge points the opposite way
-                transform: "scaleX(-1)",
-                // GPU acceleration for smooth scrolling
+                animation: "beam-rotate 4s linear infinite",
                 willChange: "transform",
-                // @ts-ignore - translateZ is valid but not in TS types
-                transform: "scaleX(-1) translateZ(0)",
               }}
             />
           )}
         </div>
-        {/* Central Shield Icon - Centered in Card */}
+        {/* Central Shield Icon */}
         <div className="absolute inset-0 flex items-center justify-center z-20">
           <div className="relative w-[180px] h-[180px]">
             <Image
@@ -92,19 +85,21 @@ export default function NonCustodialWallets() {
           </div>
         </div>
 
+        {/* Center glow — GPU promoted */}
         <div
           className="absolute pointer-events-none"
           style={{
             width: "150px",
             height: "150px",
             left: "50%",
-            top: "30%", // Positioned at the top edge of the card area
-            transform: "translate(-50%, -50%)", // Pull it up so center is at top edge
+            top: "30%",
+            transform: "translate(-50%, -50%) translateZ(0)",
             background: "#D9D9D9",
             opacity: 0.64,
             filter: "blur(80px)",
             zIndex: 0,
             borderRadius: "100px",
+            willChange: "filter",
           }}
         />
       </div>

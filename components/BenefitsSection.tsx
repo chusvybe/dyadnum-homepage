@@ -36,21 +36,21 @@ const BenefitsSection = () => {
       {/* Benefits Grid */}
       <div className="max-w-7xl mx-auto space-y-6">
         {/* Top Row - Uneven columns (3:2 ratio) */}
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
-          <div className="md:col-span-3">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+          <div className="lg:col-span-3">
             <FingerprintScan />
           </div>
-          <div className="md:col-span-2">
+          <div className="lg:col-span-2">
             <AiPoweredChat />
           </div>
         </div>
 
         {/* Bottom Row - Uneven columns (2:3 ratio) */}
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-6">
-          <div className="md:col-span-2">
+        <div className="grid grid-cols-1 lg:grid-cols-5 gap-6">
+          <div className="lg:col-span-2">
             <WalletCards />
           </div>
-          <div className="md:col-span-3">
+          <div className="lg:col-span-3">
             <GlobalAccess />
           </div>
         </div>

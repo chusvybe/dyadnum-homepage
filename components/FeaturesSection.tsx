@@ -36,15 +36,15 @@ const FeaturesSection = () => {
 
       {/* Features Grid */}
       <div className="max-w-7xl mx-auto space-y-6">
-        {/* Top Row - 3 columns */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 place-items-center">
+        {/* Top Row - 3 columns on lg+, 1 column on mobile/tablet */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <LimitOrders />
           <NotificationAlert />
           <CryptoToFiat />
         </div>
 
-        {/* Bottom Row - 2 columns */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 place-items-center">
+        {/* Bottom Row - 2 columns on lg+, 1 column on mobile/tablet */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           <CryptoControl />
           <ShieldCard />
         </div>

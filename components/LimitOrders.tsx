@@ -36,7 +36,7 @@ export default function LimitOrders() {
         // Main Card
         <div
             ref={ref}
-            className="flex flex-col items-center justify-center min-h-full w-full max-w-[400px] md:max-w-none relative overflow-hidden mx-auto"
+            className="flex flex-col items-center justify-center min-h-full w-full max-w-[600px] lg:max-w-none relative overflow-hidden mx-auto"
             style={{ ...glassVars, ...cardBodyStyle }}
         >
 

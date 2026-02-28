@@ -1,6 +1,6 @@
 "use client";
-import { useState, useRef, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useRef, useEffect, useCallback } from "react";
+import { motion, AnimatePresence, useInView } from "framer-motion";
 import Image from "next/image";
 import { cardBodyStyle } from "./GlassStyle";
 
@@ -20,10 +20,10 @@ export default function AiPoweredChat() {
     const [isHovered, setIsHovered] = useState(false);
     const [isFocused, setIsFocused] = useState(false);
 
-    // Auto-typing animation state
-    const [autoMessageIndex, setAutoMessageIndex] = useState(0);
-    const [charIndex, setCharIndex] = useState(0);
-    const [isDeleting, setIsDeleting] = useState(false);
+    // Auto-typing — using refs to avoid per-character re-renders
+    const charIndexRef = useRef(0);
+    const isDeletingRef = useRef(false);
+    const autoMsgIndexRef = useRef(0);
     const [isAutoTyping, setIsAutoTyping] = useState(true);
 
     const autoMessages = [
@@ -38,34 +38,39 @@ export default function AiPoweredChat() {
     const chatContainerRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLInputElement>(null);
 
-    // Auto-typing logic
+    // Viewport detection for performance optimization
+    const viewportRef = useRef<HTMLDivElement>(null);
+    const isInView = useInView(viewportRef, { once: false, margin: "0px 0px -100px 0px" });
+
+    // Auto-typing logic — only setInputValue triggers re-render
+    // charIndex/isDeleting/autoMsgIndex are refs = zero re-renders
     useEffect(() => {
-        if (isFocused || !isAutoTyping) return;
+        if (isFocused || !isAutoTyping || !isInView) return;
 
         const timeout = setTimeout(() => {
-            const currentMessage = autoMessages[autoMessageIndex];
+            const currentMessage = autoMessages[autoMsgIndexRef.current];
 
-            if (!isDeleting) {
-                if (charIndex < currentMessage.length) {
-                    setInputValue(currentMessage.substring(0, charIndex + 1));
-                    setCharIndex(prev => prev + 1);
+            if (!isDeletingRef.current) {
+                if (charIndexRef.current < currentMessage.length) {
+                    charIndexRef.current += 1;
+                    setInputValue(currentMessage.substring(0, charIndexRef.current));
                 } else {
-                    // Pause at the end of the message
-                    setTimeout(() => setIsDeleting(true), 2000);
+                    setTimeout(() => { isDeletingRef.current = true; setInputValue(v => v); }, 2000);
                 }
             } else {
-                if (charIndex > 0) {
-                    setInputValue(currentMessage.substring(0, charIndex - 1));
-                    setCharIndex(prev => prev - 1);
+                if (charIndexRef.current > 0) {
+                    charIndexRef.current -= 1;
+                    setInputValue(currentMessage.substring(0, charIndexRef.current));
                 } else {
-                    setIsDeleting(false);
-                    setAutoMessageIndex((prev) => (prev + 1) % autoMessages.length);
+                    isDeletingRef.current = false;
+                    autoMsgIndexRef.current = (autoMsgIndexRef.current + 1) % autoMessages.length;
+                    setInputValue("");
                 }
             }
-        }, isDeleting ? 50 : 100);
+        }, isDeletingRef.current ? 50 : 100);
 
         return () => clearTimeout(timeout);
-    }, [charIndex, isDeleting, autoMessageIndex, isFocused, isAutoTyping]);
+    }, [inputValue, isFocused, isAutoTyping, isInView]);
 
     const scrollToBottom = () => {
         if (chatContainerRef.current) {
@@ -124,11 +129,9 @@ export default function AiPoweredChat() {
         "--saturation": "150%",
     } as React.CSSProperties;
 
-    // Glassy style for AI messages
+    // Glassy style for AI messages — backdropFilter REMOVED (expensive during AnimatePresence)
     const glassyAiStyle: React.CSSProperties = {
         backgroundColor: "color-mix(in srgb, var(--c-glass) 12%, transparent)",
-        backdropFilter: "blur(8px) saturate(var(--saturation))",
-        WebkitBackdropFilter: "blur(8px) saturate(var(--saturation))",
         boxShadow: `
             inset 0 0 0 1px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 10%), transparent),
             inset 1.8px 3px 0px -2px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 90%), transparent),
@@ -143,11 +146,9 @@ export default function AiPoweredChat() {
         `,
     };
 
-    // Glassy style for user messages (green tint)
+    // Glassy style for user messages — backdropFilter REMOVED (expensive during AnimatePresence)
     const glassyUserStyle: React.CSSProperties = {
         backgroundColor: "color-mix(in srgb, #24D366 24%, transparent)",
-        backdropFilter: "blur(8px) saturate(var(--saturation))",
-        WebkitBackdropFilter: "blur(8px) saturate(var(--saturation))",
         boxShadow: `
             inset 0 0 0 1px color-mix(in srgb, #24D366 20%, transparent),
             inset 1.8px 3px 0px -2px color-mix(in srgb, var(--c-light) calc(var(--glass-reflex-light) * 60%), transparent),
@@ -162,11 +163,13 @@ export default function AiPoweredChat() {
     };
 
     return (
-        <div className="relative w-full max-w-[500px] md:max-w-none h-[640px] rounded-[48px] border flex flex-col overflow-hidden mx-auto"
-            style={{ ...glassVars, ...cardBodyStyle }}
+        <div
+            ref={viewportRef}
+            className="relative w-full max-w-[600px] lg:max-w-none h-[640px] rounded-[48px] border flex flex-col overflow-hidden mx-auto"
+            style={{ ...glassVars, ...cardBodyStyle, willChange: "transform", transform: "translateZ(0)" }}
         >
 
-            {/* Decorative Glow Ellipse */}
+            {/* Decorative Glow Ellipse — GPU promoted */}
             <div
                 className="absolute rounded-full pointer-events-none z-0"
                 style={{
@@ -176,7 +179,9 @@ export default function AiPoweredChat() {
                     top: '-75px',
                     background: '#D9D9D9',
                     filter: 'blur(80px)',
-                    opacity: 0.15
+                    opacity: 0.15,
+                    willChange: 'filter',
+                    transform: 'translateZ(0)',
                 }}
             />
 
@@ -197,10 +202,11 @@ export default function AiPoweredChat() {
                             <motion.div
                                 key={message.id}
                                 initial={{ opacity: 0, y: 20, scale: 0.95 }}
-                                animate={{ opacity: 1, y: 0, scale: 1 }}
+                                animate={isInView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 20, scale: 0.95 }}
                                 exit={{ opacity: 0, scale: 0.95 }}
                                 transition={{ duration: 0.3, ease: "easeOut" }}
                                 className={`flex ${message.isUser ? 'justify-end' : 'justify-start'}`}
+                                style={{ willChange: "transform", transform: "translateZ(0)" }}
                             >
                                 {/* Message Bubble */}
                                 <div
@@ -289,20 +295,16 @@ export default function AiPoweredChat() {
                                 className="w-full px-2 py-2.5 rounded-full bg-[#181818] border border-white/5 text-white placeholder:text-[#666] text-[15px] outline-none focus:border-white/10 transition-all caret-transparent"
                             />
 
-                            {/* Blinking Cursor - Visible only when manually typing or auto-typing */}
-                            {(inputValue !== "" || isFocused) && (
-                                <motion.div
-                                    animate={{ opacity: [1, 1, 0, 0] }}
-                                    transition={{
-                                        duration: 0.8,
-                                        repeat: Infinity,
-                                        times: [0, 0.5, 0.5, 1],
-                                        ease: "linear"
-                                    }}
+                            {/* Blinking Cursor — CSS @keyframes instead of framer-motion */}
+                            {isInView && (inputValue !== "" || isFocused) && (
+                                <div
                                     className="absolute pointer-events-none w-[2px] h-[20px] bg-[#24D366]"
                                     style={{
-                                        left: `${Math.min(inputValue.length * 8.5 + 12, 180)}px`, // Approximate positioning
-                                        display: isFocused ? 'block' : (isAutoTyping ? 'block' : 'none')
+                                        left: `${Math.min(inputValue.length * 8.5 + 12, 180)}px`,
+                                        display: isFocused ? 'block' : (isAutoTyping ? 'block' : 'none'),
+                                        animation: 'blink-cursor 0.8s step-end infinite',
+                                        willChange: 'opacity',
+                                        transform: 'translateZ(0)',
                                     }}
                                 />
                             )}
@@ -363,8 +365,8 @@ export default function AiPoweredChat() {
                 </p>
             </div>
 
-            {/* Background ambient glow */}
-            <div className="absolute bottom-[200px] left-1/2 -translate-x-1/2 w-[300px] h-[300px] bg-[#24D366]/5 blur-[100px] rounded-full pointer-events-none" />
+            {/* Background ambient glow — GPU promoted */}
+            <div className="absolute bottom-[200px] left-1/2 -translate-x-1/2 w-[300px] h-[300px] bg-[#24D366]/5 blur-[100px] rounded-full pointer-events-none" style={{ willChange: "filter, transform", transform: "translateZ(0)" }} />
         </div>
     );
 }

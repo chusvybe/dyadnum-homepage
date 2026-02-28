@@ -41,7 +41,7 @@ export default function GlobalAccess() {
     ];
 
     return (
-        <div ref={ref} className="flex flex-col items-center justify-between h-[480px] min-h-full w-full max-w-[700px] md:max-w-none p-8 relative overflow-hidden mx-auto"
+        <div ref={ref} className="flex flex-col items-center justify-between h-[480px] min-h-full w-full max-w-[600px] lg:max-w-none p-8 relative overflow-hidden mx-auto"
             style={{ ...glassVars, ...cardBodyStyle }}
         >
             {/* Decorative Glow Ellipse */}
@@ -120,7 +120,6 @@ export default function GlobalAccess() {
                                         repeatDelay: 0
                                     }}
                                     style={{
-                                        filter: "drop-shadow(0 0 2px #24D366)",
                                         willChange: "opacity",
                                         transform: "translateZ(0)"
                                     }}

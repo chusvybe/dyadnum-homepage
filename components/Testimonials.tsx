@@ -42,6 +42,8 @@ export default function TestimonialsSection() {
   const topRowTweets = tweets.slice(0, Math.ceil(tweets.length / 2));
   const bottomRowTweets = tweets.slice(Math.ceil(tweets.length / 2));
 
+  const cardClass = "shrink-0 w-[calc(100vw-40px)] sm:w-[420px] md:w-[480px] xl:w-[520px] h-[410px] sm:h-[400px]";
+
   return (
     <div className="min-h-screen bg-black py-20 overflow-hidden relative z-10">
       <div className="">
@@ -74,25 +76,46 @@ export default function TestimonialsSection() {
         </div>
 
         {/* Testimonials Container */}
-        <div className="space-y-8 max-w-[2990px] mx-auto">
+        <div className="space-y-8 mx-auto">
           {/* Top Row - Scrolling Left */}
+          {/* On screens >= 1440px this row shows ALL tweets in a single row */}
           <div
             className="relative"
             onMouseEnter={() => setPausedRow('top')}
             onMouseLeave={() => setPausedRow(null)}
           >
             <div className="flex gap-6 overflow-hidden">
+              {/* Default: top half of tweets */}
               <div
-                className="flex gap-6 animate-scroll-left w-max"
+                className="flex gap-6 animate-scroll-left w-max desktop:hidden will-change-transform"
                 style={{
                   animationPlayState: pausedRow === 'top' ? 'paused' : 'running'
                 }}
               >
-                {/* Render cards twice for seamless loop */}
                 {[...topRowTweets, ...topRowTweets].map((id, index) => (
                   <div
-                    key={`${id}-${index}`}
-                    className="shrink-0 w-[calc(100vw-40px)] md:w-[580px] h-[410px] sm:h-[400px]"
+                    key={`top-sm-${id}-${index}`}
+                    className={cardClass}
+                  >
+                    <SocialPostCard
+                      tweetData={tweetDataMap[id]}
+                      isLoading={loading && !tweetDataMap[id]}
+                    />
+                  </div>
+                ))}
+              </div>
+
+              {/* Wide screens (1440px+): all tweets in one row */}
+              <div
+                className="hidden desktop:flex gap-6 animate-scroll-left w-max will-change-transform"
+                style={{
+                  animationPlayState: pausedRow === 'top' ? 'paused' : 'running'
+                }}
+              >
+                {[...tweets, ...tweets].map((id, index) => (
+                  <div
+                    key={`top-lg-${id}-${index}`}
+                    className={cardClass}
                   >
                     <SocialPostCard
                       tweetData={tweetDataMap[id]}
@@ -104,24 +127,23 @@ export default function TestimonialsSection() {
             </div>
           </div>
 
-          {/* Bottom Row - Scrolling Right */}
+          {/* Bottom Row - Scrolling Right — hidden on screens >= 1440px */}
           <div
-            className="relative"
+            className="relative desktop:hidden"
             onMouseEnter={() => setPausedRow('bottom')}
             onMouseLeave={() => setPausedRow(null)}
           >
             <div className="flex gap-6 overflow-hidden">
               <div
-                className="flex gap-6 animate-scroll-right w-max"
+                className="flex gap-6 animate-scroll-right w-max will-change-transform"
                 style={{
                   animationPlayState: pausedRow === 'bottom' ? 'paused' : 'running'
                 }}
               >
-                {/* Render cards twice for seamless loop */}
                 {[...bottomRowTweets, ...bottomRowTweets].map((id, index) => (
                   <div
-                    key={`${id}-${index}`}
-                    className="shrink-0 w-[calc(100vw-40px)] md:w-[580px] h-[410px] sm:h-[400px]"
+                    key={`bottom-${id}-${index}`}
+                    className={cardClass}
                   >
                     <SocialPostCard
                       tweetData={tweetDataMap[id]}
@@ -137,3 +159,5 @@ export default function TestimonialsSection() {
     </div>
   );
 }
+
+

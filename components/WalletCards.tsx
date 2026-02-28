@@ -10,7 +10,7 @@ export default function WalletCards() {
     const isInView = useInView(ref, { once: false, margin: "0px 0px -100px 0px" });
 
     return (
-        <div ref={ref} className="relative w-full max-w-[500px] md:max-w-none h-[480px] rounded-[48px] border flex flex-col overflow-hidden p-10 justify-between mx-auto"
+        <div ref={ref} className="relative w-full max-w-[600px] lg:max-w-none h-[480px] rounded-[48px] border flex flex-col overflow-hidden p-10 justify-between mx-auto"
             style={cardBodyStyle}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}

@@ -29,12 +29,12 @@ const OnboardingSection = () => {
         </h2>
         <p className="text-gray-400 mt-6 max-w-xl mx-auto text-sm md:text-xl leading-relaxed space-grotesk">
           Execute trades, flip positions, and cash out profits to
-          fiat all without ever leaving WhatsApp
+          fiat all without ever leaving WhatsApp 
         </p>
       </div>
 
       {/* Grid Container */}
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 place-items-center">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-6">
         <SpeedometerTile />
         <ExecuteEarn />
         <CardScanAnimation />

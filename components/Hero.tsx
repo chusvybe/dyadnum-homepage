@@ -57,9 +57,9 @@ const HeroSection = () => {
 
             {/* Back Phone (Left) */}
             <div className="absolute left-0 top-0 w-[125px] md:w-[340px] animate-float-slow z-10">
-              <div className="relative group">
-                {/* Optional: Glow effect behind phone */}
-                <div className="absolute -inset-4 bg-emerald-500/10 blur-[100px] rounded-full opacity-50" />
+              <div className="relative group" style={{ willChange: "filter, transform", transform: "translateZ(0)" }}>
+                {/* Optional: Glow effect behind phone — GPU promoted */}
+                <div className="absolute -inset-4 bg-emerald-500/10 blur-[100px] rounded-full opacity-50" style={{ willChange: 'filter', transform: 'translateZ(0)' }} />
                 <Image
                   src="/hero-left.webp"
                   alt="Dyadnum Interface"
@@ -74,9 +74,9 @@ const HeroSection = () => {
 
             {/* Front Phone (Right) */}
             <div className="absolute right-0 top-[15%] w-[124px] md:w-[338px] animate-float-fast z-20">
-              <div className="relative">
-                {/* Optional: Glow effect behind phone */}
-                <div className="absolute -inset-4 bg-emerald-400/10 blur-[80px] rounded-full opacity-30" />
+              <div className="relative" style={{ willChange: "filter, transform", transform: "translateZ(0)" }}>
+                {/* Optional: Glow effect behind phone — GPU promoted */}
+                <div className="absolute -inset-4 bg-emerald-400/10 blur-[80px] rounded-full opacity-30" style={{ willChange: 'filter', transform: 'translateZ(0)' }} />
                 <Image
                   src="/hero-right.webp"
                   alt="Dyadnum Cards"

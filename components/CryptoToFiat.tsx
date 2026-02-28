@@ -67,7 +67,7 @@ export default function CryptoToFiat() {
         // Main Card
         <div
             ref={ref}
-            className="relative w-full max-w-[500px] md:max-w-none h-[600px] shadow-2xl flex flex-col items-center justify-center p-4 sm:p-8 overflow-hidden mx-auto"
+            className="relative w-full max-w-[600px] lg:max-w-none h-[600px] shadow-2xl flex flex-col items-center justify-center p-4 sm:p-8 overflow-hidden mx-auto"
             style={{
                 ...glassVars,
                 background: "linear-gradient(0deg, rgba(16, 16, 16, 0.3), rgba(16, 16, 16, 0.3)), linear-gradient(0deg, #141416, #141416)",
@@ -82,7 +82,6 @@ export default function CryptoToFiat() {
                 <div className="flex flex-col gap-2 relative">
                     <span className="text-[#6F6F6F] text-[13px] ml-1.5">You send</span>
                     <motion.div
-                        layout
                         className="relative h-[88px] w-full flex items-center justify-between px-6 sm:px-10 cursor-pointer group"
                         style={{
                             ...glassStyle,
@@ -159,7 +158,6 @@ export default function CryptoToFiat() {
                 <div className="flex flex-col gap-2 relative">
                     <span className="text-[#6F6F6F] text-[13px] ml-1.5">You receive</span>
                     <motion.div
-                        layout
                         className="relative h-[88px] w-full flex items-center justify-between px-10 cursor-pointer group"
                         style={{
                             ...glassStyle,

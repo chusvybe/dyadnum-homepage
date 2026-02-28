@@ -68,7 +68,7 @@ export default function NotificationAlert() {
     return (
         <div
             ref={ref}
-            className="flex flex-col items-center justify-center min-h-full w-full max-w-[400px] md:max-w-none relative overflow-hidden mx-auto"
+            className="flex flex-col items-center justify-center min-h-full w-full max-w-[600px] lg:max-w-none relative overflow-hidden mx-auto"
             style={{ ...glassVars, ...cardBodyStyle }}
         >
 
@@ -133,8 +133,8 @@ export default function NotificationAlert() {
                     </motion.svg>
                 </div>
 
-                {/* Glow behind bell */}
-                <div className="absolute inset-0 bg-white/5 blur-2xl rounded-full -z-10" />
+                {/* Glow behind bell - GPU promoted */}
+                <div className="absolute inset-0 bg-white/5 blur-2xl rounded-full -z-10" style={{ willChange: "filter" }} />
             </div>
 
             {/* Stack Container */}
@@ -162,7 +162,6 @@ export default function NotificationAlert() {
                             return (
                                 <motion.div
                                     key={note.id}
-                                    layout
                                     initial={{ opacity: 0, y: 100, scale: 0.95 }}
                                     animate={{
                                         opacity: stackOpacity,

@@ -69,7 +69,7 @@ const GlassNavbar = () => {
       `}</style>
 
       {/* Logo Section - Stays Top Left */}
-      <motion.div layout className="z-50 shrink-0">
+      <div className="z-50 shrink-0">
         <Image
           className="dark:invert w-[150px] md:w-[160px] lg:w-[210.35px] h-full object-contain"
           src="/page-logo.png"
@@ -79,15 +79,14 @@ const GlassNavbar = () => {
           priority
           draggable={false}
         />
-      </motion.div>
+      </div>
 
       {/* Glassmorphism Navigation Menu 
           - Mobile: Fixed at bottom, centered.
           - Desktop: Relative position in the header.
       */}
-      <motion.div
-        layout
-        className="fixed bottom-6 left-1/2 -translate-x-1/2 z-100 md:relative md:bottom-auto md:left-auto md:translate-x-0 shrink mx-2"
+      <div
+        className="fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] md:relative md:bottom-auto md:left-auto md:translate-x-0 shrink mx-2"
       >
         <div
           className="flex items-center p-1.5 rounded-full glass-container whitespace-nowrap overflow-x-auto no-scrollbar max-w-[90vw] md:max-w-none hide-scrollbar"
@@ -114,11 +113,11 @@ const GlassNavbar = () => {
             </Link>
           ))}
         </div>
-      </motion.div>
+      </div>
 
       {/* Early Access Button - Stays Top Right */}
 
-      <motion.div layout className="flex justify-end w-auto shrink-0">
+      <div className="flex justify-end w-auto shrink-0">
         <GlassButton isDark={true} className="text-xs">
           <button
             type="submit"
@@ -132,7 +131,7 @@ const GlassNavbar = () => {
             </div>
           </button>
         </GlassButton>
-      </motion.div>
+      </div>
 
       {/* SVG Liquid Filter */}
       <svg className="absolute w-0 h-0 invisible">

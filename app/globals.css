@@ -189,6 +189,135 @@
   animation: scroll-right 40s linear infinite;
 }
 
+/* ===== Performance Animation Keyframes ===== */
+/* All animations use ONLY compositor-friendly properties: transform, opacity */
+
+/* FingerprintScan: Scanning laser moves via translateY instead of top */
+@keyframes scan-laser {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  45% {
+    transform: translateY(56px);
+  }
+  55% {
+    transform: translateY(56px);
+  }
+}
+
+/* FingerprintScan: Mask reveal synced with laser */
+@keyframes reveal-scan {
+  0%,
+  100% {
+    mask-position: 0% -50px;
+    -webkit-mask-position: 0% -50px;
+  }
+  45% {
+    mask-position: 0% 210px;
+    -webkit-mask-position: 0% 210px;
+  }
+  55% {
+    mask-position: 0% 210px;
+    -webkit-mask-position: 0% 210px;
+  }
+}
+
+/* FingerprintScan: Status text pulse */
+@keyframes pulse-text {
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* FingerprintScan: Dot grid shimmer */
+@keyframes dot-shimmer {
+  0%,
+  100% {
+    opacity: 0.2;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+/* ShieldCard: Green beam rotation */
+@keyframes beam-rotate {
+  from {
+    transform: scaleX(-1) rotate(0deg) translateZ(0);
+  }
+  to {
+    transform: scaleX(-1) rotate(360deg) translateZ(0);
+  }
+}
+
+/* CardScanAnimation: Scan sweep via translateX */
+@keyframes card-scan-sweep {
+  from {
+    transform: translateX(-150px) translateZ(0);
+  }
+  to {
+    transform: translateX(calc(100vw)) translateZ(0);
+  }
+}
+
+/* ExecuteEarn: Orbit rotations */
+@keyframes orbit-cw {
+  from {
+    transform: rotate(var(--start-angle)) translateZ(0);
+  }
+  to {
+    transform: rotate(calc(var(--start-angle) + 360deg)) translateZ(0);
+  }
+}
+
+@keyframes orbit-ccw {
+  from {
+    transform: rotate(var(--start-angle)) translateZ(0);
+  }
+  to {
+    transform: rotate(calc(var(--start-angle) - 360deg)) translateZ(0);
+  }
+}
+
+@keyframes counter-cw {
+  from {
+    transform: translateX(var(--radius)) rotate(calc(-1 * var(--start-angle)))
+      translateZ(0);
+  }
+  to {
+    transform: translateX(var(--radius))
+      rotate(calc(-1 * var(--start-angle) - 360deg)) translateZ(0);
+  }
+}
+
+@keyframes counter-ccw {
+  from {
+    transform: translateX(var(--radius)) rotate(calc(-1 * var(--start-angle)))
+      translateZ(0);
+  }
+  to {
+    transform: translateX(var(--radius))
+      rotate(calc(-1 * var(--start-angle) + 360deg)) translateZ(0);
+  }
+}
+
+/* AiPoweredChat: Blinking cursor */
+@keyframes blink-cursor {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

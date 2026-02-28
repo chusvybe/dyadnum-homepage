@@ -1,5 +1,5 @@
 "use client";
-import { motion, useInView } from "framer-motion";
+import { useInView } from "framer-motion";
 import Image from "next/image";
 import { useState, useRef } from "react";
 
@@ -20,20 +20,20 @@ export default function ExecuteEarn() {
     ];
 
     return (
-        // Main Card - Removed full screen wrapper
-        <div ref={ref} className="relative w-full max-w-[389px] md:max-w-none h-[480px] bg-[#0A0A0A] rounded-[48px] p-10 flex flex-col items-center justify-between overflow-hidden border border-white/5 shadow-2xl gap-10 mx-auto"
+        // Main Card
+        <div ref={ref} className="relative w-full max-w-[600px] lg:max-w-none h-[480px] bg-[#0A0A0A] rounded-[48px] p-10 flex flex-col items-center justify-between overflow-hidden border border-white/5 shadow-2xl gap-10 mx-auto"
             style={{
                 background: "linear-gradient(0deg, rgba(16, 16, 16, 0.3), rgba(16, 16, 16, 0.3)), linear-gradient(0deg, #141416, #141416)",
                 boxShadow: "0px 0px 30px 0px #0000001A",
                 border: "1px solid #414141",
                 borderRadius: "32px",
-
             }}
         >
 
-            {/* Atom Animation Area - Increased Height to Ensure Visibility */}
+            {/* Atom Animation Area */}
             <div className="relative w-full h-[320px] flex items-center justify-center">
 
+                {/* Background glow — GPU promoted */}
                 <div
                     className="absolute rounded-full pointer-events-none"
                     style={{
@@ -41,11 +41,12 @@ export default function ExecuteEarn() {
                         height: '174px',
                         left: '50%',
                         top: '20%',
-                        transform: 'translate(-50%, -50%)',
+                        transform: 'translate(-50%, -50%) translateZ(0)',
                         background: '#D9D9D9',
                         filter: 'blur(100px)',
                         opacity: 0.2,
-                        zIndex: 0
+                        zIndex: 0,
+                        willChange: 'filter',
                     }}
                 />
 
@@ -63,18 +64,17 @@ export default function ExecuteEarn() {
                     strokeDasharray: "6 6",
                 }} />
 
-                {/* Center Token: Slow 3D Spin */}
-                <motion.div
+                {/* Center Token */}
+                <div
                     className="relative z-30 cursor-pointer"
                     onMouseEnter={() => setIsHovered(true)}
                     onMouseLeave={() => setIsHovered(false)}
-                    animate={{ rotateY: isInView && isHovered ? 360 : 0 }}
-                    transition={{ duration: 1.5, ease: "easeInOut" }}
                     style={{
+                        transform: isHovered && isInView ? "rotateY(360deg) translateZ(0)" : "rotateY(0deg) translateZ(0)",
+                        transition: "transform 1.5s ease-in-out",
                         transformStyle: "preserve-3d",
                         perspective: "1000px",
                         willChange: "transform",
-                        transform: "translateZ(0)"
                     }}
                 >
                     <div className="w-[75px] h-[75px] relative">
@@ -86,53 +86,43 @@ export default function ExecuteEarn() {
                             draggable={false}
                         />
                     </div>
-                </motion.div>
+                </div>
 
-                {/* Orbiting Tokens Logic */}
-                {isInView && orbitTokens.map((token) => {
-                    // Radius matches the dashed circles
+                {/* Orbiting Tokens — CSS @keyframes instead of framer-motion */}
+                {orbitTokens.map((token) => {
                     const radius = token.orbit === 1 ? 90 : 140;
                     const isInner = token.orbit === 1;
 
                     return (
-                        <motion.div
+                        <div
                             key={token.name}
                             className="absolute flex items-center justify-center"
                             style={{
                                 width: 1,
                                 height: 1,
+                                // CSS custom properties for keyframes
+                                "--start-angle": `${token.angle}deg`,
+                                "--radius": `${radius}px`,
+                                // CSS animation instead of JS
+                                animation: isInView
+                                    ? `${isInner ? "orbit-ccw" : "orbit-cw"} ${ORBIT_SPEED}s linear infinite`
+                                    : "none",
                                 willChange: "transform",
-                                transform: "translateZ(0)"
-                            }} // Pivot point with GPU acceleration
-                            animate={{
-                                // Inner: Anti-Clockwise, Outer: Clockwise
-                                rotate: isInner ? [token.angle, token.angle - 360] : [token.angle, token.angle + 360]
-                            }}
-                            transition={{
-                                duration: ORBIT_SPEED,
-                                repeat: Infinity,
-                                ease: "linear",
-                            }}
+                            } as React.CSSProperties}
                         >
-                            {/* The Token: Positioned at the radius distance */}
-                            <motion.div
+                            {/* Token positioned at radius, counter-rotating to stay upright */}
+                            <div
                                 className="absolute"
                                 style={{
-                                    x: radius,
                                     width: token.size,
                                     height: token.size,
+                                    "--start-angle": `${token.angle}deg`,
+                                    "--radius": `${radius}px`,
+                                    animation: isInView
+                                        ? `${isInner ? "counter-ccw" : "counter-cw"} ${ORBIT_SPEED}s linear infinite`
+                                        : "none",
                                     willChange: "transform",
-                                    transform: "translateZ(0)"
-                                }}
-                                animate={{
-                                    // Counter-rotate to keep logo upright
-                                    rotate: isInner ? [-(token.angle), -(token.angle - 360)] : [-(token.angle), -(token.angle + 360)]
-                                }}
-                                transition={{
-                                    duration: ORBIT_SPEED,
-                                    repeat: Infinity,
-                                    ease: "linear",
-                                }}
+                                } as React.CSSProperties}
                             >
                                 <Image
                                     src={token.image}
@@ -142,8 +132,8 @@ export default function ExecuteEarn() {
                                     className="object-contain"
                                     draggable={false}
                                 />
-                            </motion.div>
-                        </motion.div>
+                            </div>
+                        </div>
                     );
                 })}
             </div>

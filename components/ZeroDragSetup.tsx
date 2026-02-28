@@ -7,52 +7,51 @@ export default function SpeedometerTile() {
     const isInView = useInView(ref, { once: false, margin: "0px 0px -100px 0px" });
 
     return (
-        // Main Card Container - Removed full screen wrapper
-        <div ref={ref} className="relative w-full max-w-[372px] md:max-w-none h-[480px] bg-gradient-to-b from-[#1a1a1a] to-[#0a0a0a] p-10 flex flex-col items-center justify-between overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.8)] mx-auto"
+        // Main Card Container
+        <div ref={ref} className="relative w-full max-w-[600px] lg:max-w-none h-[480px] p-10 flex flex-col items-center justify-between overflow-hidden mx-auto"
 
             style={{
                 background: "linear-gradient(0deg, rgba(16, 16, 16, 0.3), rgba(16, 16, 16, 0.3)), linear-gradient(0deg, #141416, #141416)",
                 boxShadow: "0px 0px 30px 0px #0000001A",
                 border: "1px solid #414141",
                 borderRadius: "32px",
-
             }}
         >
 
-            {/* Gauge Container */}
-            <div className="relative w-full h-10 flex items-center justify-center mt-4">
+            {/* Gauge Container — tall enough to hold the semicircle arc + needle */}
+            <div className="relative w-full flex items-end justify-center" style={{ height: '220px' }}>
 
                 {/* Background Glow */}
                 <div
                     className="absolute rounded-full pointer-events-none"
                     style={{
-                        width: '174px',
-                        height: '174px',
+                        width: '200px',
+                        height: '200px',
                         left: '50%',
-                        top: '20%',
-                        transform: 'translate(-50%, -50%)',
+                        top: '50%',
+                        transform: 'translate(-50%, -50%) translateZ(0)',
                         background: '#D9D9D9',
                         filter: 'blur(120px)',
                         opacity: 0.2,
-                        zIndex: 0
+                        zIndex: 0,
+                        willChange: 'filter',
                     }}
                 />
 
-                {/* The Arc (Background Gauge) - Using Conic Gradient */}
+                {/* The Arc (Background Gauge) — centered via left:50% / translateX(-50%) */}
                 <div
                     className="absolute"
                     style={{
                         width: '240px',
                         height: '120px',
-                        left: '40%',
-                        top: '20px',
+                        left: '50%',
+                        bottom: '80px',           // sits above needle pivot
                         transform: 'translateX(-50%)',
                         borderRadius: '240px 240px 0 0',
-                        background: '',
                         border: '0.91px solid transparent',
                         backgroundOrigin: 'border-box',
                         backgroundClip: 'padding-box, border-box',
-                        position: 'relative',
+                        position: 'absolute',
                         zIndex: 10
                     }}
                 >
@@ -71,8 +70,8 @@ export default function SpeedometerTile() {
                     />
                 </div>
 
-                {/* Indicator Container - positioned at arc center bottom */}
-                <div className="absolute bottom-[-50px] left-1/2 -translate-x-1/2 z-20">
+                {/* Needle pivot — sits at the bottom-center of the gauge area */}
+                <div className="absolute z-20" style={{ bottom: '80px', left: '50%', transform: 'translateX(-50%)' }}>
 
                     {/* Rotating Needle with Radial Glow */}
                     {isInView && (
@@ -96,7 +95,7 @@ export default function SpeedometerTile() {
                                 repeatDelay: 0
                             }}
                         >
-                            {/* Radial Glow that follows the needle */}
+                            {/* Radial Glow */}
                             <div
                                 className="absolute rounded-full pointer-events-none"
                                 style={{
@@ -104,14 +103,15 @@ export default function SpeedometerTile() {
                                     height: '110px',
                                     left: '50%',
                                     bottom: '-20px',
-                                    transform: 'translateX(-50%)',
+                                    transform: 'translateX(-50%) translateZ(0)',
                                     background: 'radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.05) 40%, rgba(255, 255, 255, 0) 70%)',
                                     filter: 'blur(25px)',
-                                    zIndex: -1
+                                    zIndex: -1,
+                                    willChange: 'filter',
                                 }}
                             />
 
-                            {/* Needle Body - Tapered shape */}
+                            {/* Needle Body */}
                             <svg
                                 width="8"
                                 height="120"
@@ -133,19 +133,16 @@ export default function SpeedometerTile() {
                                         </feMerge>
                                     </filter>
                                 </defs>
-
-                                {/* Needle shape - pointed at top, wider at bottom */}
                                 <path
                                     d="M 4 0 L 1 130 L 4 140 L 7 130 Z"
                                     fill="url(#needleGradient)"
-                                    filter="url(#needleGlow)"
                                     style={{
                                         filter: 'drop-shadow(0 0 8px rgba(255, 255, 255, 0.5))'
                                     }}
                                 />
                             </svg>
 
-                            {/* Glowing Circle at Top of Needle */}
+                            {/* Glowing Circle at Tip of Needle */}
                             <div
                                 className="absolute -top-[10px] left-1/2 -translate-x-1/2 w-[20px] h-[20px] bg-white rounded-full"
                                 style={{
@@ -171,3 +168,4 @@ export default function SpeedometerTile() {
         </div>
     );
 }
+
