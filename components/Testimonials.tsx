@@ -1,48 +1,60 @@
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import SocialPostCard from './SocialPostCard';
-import { tweets, TweetData } from '@/data/tweets';
+import { tweets } from '@/data/tweets';
+import { mockTweetData } from '@/data/mockTweets';
 
 export default function TestimonialsSection() {
   const [pausedRow, setPausedRow] = useState<string | null>(null);
-  const [tweetDataMap, setTweetDataMap] = useState<Record<string, TweetData>>({});
-  const [loading, setLoading] = useState<boolean>(true);
 
-  useEffect(() => {
-    const fetchTweets = async () => {
-      setLoading(true);
-      const results: Record<string, TweetData> = {};
+  // Split tweets into two rows sequentially (odds/evens to interleave)
+  const topRowTweets = tweets.filter((_, i) => i % 2 === 0);
+  const bottomRowTweets = tweets.filter((_, i) => i % 2 === 1);
 
-      try {
-        await Promise.all(
-          tweets.map(async (id) => {
-            try {
-              const res = await fetch(`/api/tweet?id=${id}`);
-              if (res.ok) {
-                results[id] = await res.json();
-              }
-            } catch (err) {
-              console.error(`Failed to fetch tweet ${id}:`, err);
-            }
-          })
-        );
-        setTweetDataMap(results);
-      } catch (err) {
-        console.error('Error fetching tweets:', err);
-      } finally {
-        setLoading(false);
-      }
-    };
+  const cardClass = "sm:w-[480px] md:w-[500px] lg:w-[510px] xl:w-[520px] 2xl:w-[580px] h-[410px] sm:h-[380px] lg:h-[400px] xl:h-[440px]";
 
-    fetchTweets();
-  }, []);
+  const renderRow = (rowTweets: string[], type: 'top' | 'bottom') => {
+    // Ensure the scrolling content is wide enough to fill any screen before looping
+    // We duplicate the row enough times to exceed 5000px, then double that for the marquee
+    let baseList = [...rowTweets];
+    // Estimate card width (max 800px + 16px gap)
+    while (baseList.length * 816 < 5000) {
+      baseList = [...baseList, ...rowTweets];
+    }
+    const duplicatedTweets = [...baseList, ...baseList];
 
-  // Split tweets into two rows
-  const topRowTweets = tweets.slice(0, Math.ceil(tweets.length / 2));
-  const bottomRowTweets = tweets.slice(Math.ceil(tweets.length / 2));
+    const animationClass = type === 'top' ? 'animate-scroll-left' : 'animate-scroll-right';
 
-  const cardClass = "shrink-0 w-[calc(100vw-40px)] sm:w-[420px] md:w-[480px] xl:w-[520px] h-[410px] sm:h-[400px]";
+    return (
+      <div
+        className="relative"
+        onMouseEnter={() => setPausedRow(type)}
+        onMouseLeave={() => setPausedRow(null)}
+      >
+        <div className="flex gap-4 overflow-hidden">
+          <div
+            className={`flex gap-4 ${animationClass} w-max will-change-transform`}
+            style={{
+              animationPlayState: pausedRow === type ? 'paused' : 'running'
+            }}
+          >
+            {duplicatedTweets.map((id, index) => (
+              <div
+                key={`${type}-${id}-${index}`}
+                className={cardClass}
+              >
+                <SocialPostCard
+                  tweetData={mockTweetData[id]}
+                  isLoading={false}
+                />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
+  };
 
   return (
     <div className="min-h-screen bg-black py-20 overflow-hidden relative z-10">
@@ -76,88 +88,11 @@ export default function TestimonialsSection() {
         </div>
 
         {/* Testimonials Container */}
-        <div className="space-y-8 mx-auto">
-          {/* Top Row - Scrolling Left */}
-          {/* On screens >= 1440px this row shows ALL tweets in a single row */}
-          <div
-            className="relative"
-            onMouseEnter={() => setPausedRow('top')}
-            onMouseLeave={() => setPausedRow(null)}
-          >
-            <div className="flex gap-6 overflow-hidden">
-              {/* Default: top half of tweets */}
-              <div
-                className="flex gap-6 animate-scroll-left w-max desktop:hidden will-change-transform"
-                style={{
-                  animationPlayState: pausedRow === 'top' ? 'paused' : 'running'
-                }}
-              >
-                {[...topRowTweets, ...topRowTweets].map((id, index) => (
-                  <div
-                    key={`top-sm-${id}-${index}`}
-                    className={cardClass}
-                  >
-                    <SocialPostCard
-                      tweetData={tweetDataMap[id]}
-                      isLoading={loading && !tweetDataMap[id]}
-                    />
-                  </div>
-                ))}
-              </div>
-
-              {/* Wide screens (1440px+): all tweets in one row */}
-              <div
-                className="hidden desktop:flex gap-6 animate-scroll-left w-max will-change-transform"
-                style={{
-                  animationPlayState: pausedRow === 'top' ? 'paused' : 'running'
-                }}
-              >
-                {[...tweets, ...tweets].map((id, index) => (
-                  <div
-                    key={`top-lg-${id}-${index}`}
-                    className={cardClass}
-                  >
-                    <SocialPostCard
-                      tweetData={tweetDataMap[id]}
-                      isLoading={loading && !tweetDataMap[id]}
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          {/* Bottom Row - Scrolling Right — hidden on screens >= 1440px */}
-          <div
-            className="relative desktop:hidden"
-            onMouseEnter={() => setPausedRow('bottom')}
-            onMouseLeave={() => setPausedRow(null)}
-          >
-            <div className="flex gap-6 overflow-hidden">
-              <div
-                className="flex gap-6 animate-scroll-right w-max will-change-transform"
-                style={{
-                  animationPlayState: pausedRow === 'bottom' ? 'paused' : 'running'
-                }}
-              >
-                {[...bottomRowTweets, ...bottomRowTweets].map((id, index) => (
-                  <div
-                    key={`bottom-${id}-${index}`}
-                    className={cardClass}
-                  >
-                    <SocialPostCard
-                      tweetData={tweetDataMap[id]}
-                      isLoading={loading && !tweetDataMap[id]}
-                    />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+        <div className="space-y-2 mx-auto">
+          {renderRow(topRowTweets, 'top')}
+          {renderRow(bottomRowTweets, 'bottom')}
         </div>
       </div>
     </div>
   );
 }
-
-

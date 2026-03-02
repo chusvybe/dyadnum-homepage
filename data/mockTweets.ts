@@ -217,7 +217,63 @@ export const mockTweetData: Record<string, TweetData> = {
           name: "Mayan",
           username: "mayan",
           profile_image_url:
-            "https://pbs.twimg.com/profile_images/1995516018748219392/4Q4w7xBt_400x400.png",
+            "https://pbs.twimg.com/profile_images/2024603291741544448/sJEXZbYk_400x400.png",
+        },
+      ],
+    },
+  },
+  "2025995423803142294": {
+    data: {
+      id: "2025995423803142294",
+      text: "Users can now trade any token on Arbitrum directly from WhatsApp via @dyadnum. This integration brings fast settlement, predictable low fees and deep liquidity to millions of users inside the world's most widely used messenger platform.",
+      created_at: "2026-02-23T18:05:00.000Z",
+      public_metrics: {
+        retweet_count: 59,
+        reply_count: 39,
+        like_count: 276,
+        quote_count: 15,
+        bookmark_count: 14,
+        impression_count: 19900,
+      },
+      edit_history_tweet_ids: ["2025995423803142294"],
+      author_id: "6677889900",
+    },
+    includes: {
+      users: [
+        {
+          id: "6677889900",
+          name: "Arbitrum",
+          username: "arbitrum",
+          profile_image_url:
+            "https://pbs.twimg.com/profile_images/1952411676621295616/KUOmiy3l_400x400.jpg",
+        },
+      ],
+    },
+  },
+  "1994250444663631900": {
+    data: {
+      id: "1994250444663631900",
+      text: "Excited to be hosting @Dyadnum in the server for an AMA next week!",
+      created_at: "2025-11-28T03:42:12.000Z",
+      public_metrics: {
+        retweet_count: 7,
+        reply_count: 3,
+        like_count: 30,
+        quote_count: 2,
+        bookmark_count: 1,
+        impression_count: 4131,
+      },
+      edit_history_tweet_ids: ["1994250444663631900"],
+      author_id: "7788990011",
+    },
+    includes: {
+      users: [
+        {
+          id: "7788990011",
+          name: "Unidentified. 🛸",
+          username: "UnidentifiedDao",
+          profile_image_url:
+            "https://pbs.twimg.com/profile_images/1580955743406153736/dTB_yv0M_400x400.jpg",
         },
       ],
     },
