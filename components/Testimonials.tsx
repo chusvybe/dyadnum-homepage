@@ -24,7 +24,7 @@ export default function TestimonialsSection() {
     }
     const duplicatedTweets = [...baseList, ...baseList];
 
-    const animationClass = type === 'top' ? 'animate-scroll-left' : 'animate-scroll-right';
+    const animationClass = type === 'top' ? 'animate-scroll-left delay-100' : 'animate-scroll-right delay-100';
 
     return (
       <div
@@ -88,7 +88,7 @@ export default function TestimonialsSection() {
         </div>
 
         {/* Testimonials Container */}
-        <div className="space-y-2 mx-auto">
+        <div className="space-y-2 mx-auto ">
           {renderRow(topRowTweets, 'top')}
           {renderRow(bottomRowTweets, 'bottom')}
         </div>

@@ -250,6 +250,34 @@ export const mockTweetData: Record<string, TweetData> = {
       ],
     },
   },
+  "2028518129542844638": {
+    data: {
+      id: "2028518129542844638",
+      text: "Crosschain swaps on Polygon are now live inside WhatsApp at http://open.dyadnum.com\n\nA new gateway for liquidity has opened through @Dyadnum 🔥",
+      created_at: "2026-03-02T17:09:44.000Z",
+      public_metrics: {
+        retweet_count: 18,
+        reply_count: 22,
+        like_count: 126,
+        quote_count: 0,
+        bookmark_count: 0,
+        impression_count: 42000,
+      },
+      edit_history_tweet_ids: ["2028518129542844638"],
+      author_id: "987654321",
+    },
+    includes: {
+      users: [
+        {
+          id: "987654321",
+          name: "Polygon | POL",
+          username: "0xPolygon",
+          profile_image_url:
+            "https://pbs.twimg.com/profile_images/1947285584679936001/x0yfJ9e__400x400.jpg",
+        },
+      ],
+    },
+  },
   "1994250444663631900": {
     data: {
       id: "1994250444663631900",
@@ -274,6 +302,62 @@ export const mockTweetData: Record<string, TweetData> = {
           username: "UnidentifiedDao",
           profile_image_url:
             "https://pbs.twimg.com/profile_images/1580955743406153736/dTB_yv0M_400x400.jpg",
+        },
+      ],
+    },
+  },
+  "2028529732401467742": {
+    data: {
+      id: "2028529732401467742",
+      text: "The world's first WhatsApp native trade engine is now live\n\nSwap across @ethereum, @BNBCHAIN, @arbitrum, @base, @0xPolygon and @solana on WhatsApp with @Dyadnum\n\nConnected by @wormhole and @mayan",
+      created_at: "2026-03-02T17:55:51.000Z",
+      public_metrics: {
+        retweet_count: 2,
+        reply_count: 1,
+        like_count: 18,
+        quote_count: 0,
+        bookmark_count: 0,
+        impression_count: 8500,
+      },
+      edit_history_tweet_ids: ["2028529732401467742"],
+      author_id: "4455667788",
+    },
+    includes: {
+      users: [
+        {
+          id: "4455667788",
+          name: "Wormhole Ecosystem",
+          username: "WormholeEco",
+          profile_image_url:
+            "https://pbs.twimg.com/profile_images/1795493108777463815/cbcMnHnd_400x400.png",
+        },
+      ],
+    },
+  },
+  "2028529901490332005": {
+    data: {
+      id: "2028529901490332005",
+      text: "Swapping across chains is now as easy as sending a message.\n\n@Dyadnum brings cross-chain trading natively into WhatsApp, powered by Mayan and @wormhole.\n\nTry it here: http://open.dyadnum.com",
+      created_at: "2026-03-02T17:56:31.000Z",
+      public_metrics: {
+        retweet_count: 8,
+        reply_count: 8,
+        like_count: 30,
+        quote_count: 0,
+        bookmark_count: 0,
+        impression_count: 14000,
+      },
+      edit_history_tweet_ids: ["2028529901490332005"],
+      author_id: "5566778899",
+    },
+    includes: {
+      users: [
+        {
+          id: "5566778899",
+          name: "Mayan",
+          username: "mayan",
+          profile_image_url:
+            "https://pbs.twimg.com/profile_images/2024603291741544448/sJEXZbYk_400x400.png",
         },
       ],
     },
