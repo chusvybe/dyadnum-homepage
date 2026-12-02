@@ -3,6 +3,7 @@ import React, { useRef, useEffect } from 'react';
 import { useSlider } from '@/hooks/useSlider';
 import BlogCard from './BlogCard';
 import GlassButton from './glass-button';
+import Link from 'next/link';
 
 interface BlogPost {
   title: string;
@@ -132,11 +133,12 @@ const BlogSection: React.FC = () => {
       {/* Footer */}
 
       <div className="mt-16 flex justify-center">
-        <GlassButton isDark={true} className="text-base w-[168px]">
-          <button className="w-full py-4 px-8 flex items-center justify-center gap-2 group relative overflow-hidden cursor-pointer">
-            <span className="relative text-white font-medium flex items-center gap-2">
-              Visit Our Blog
-              <span className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
+        <Link href="/blog">
+          <GlassButton isDark={true} className="text-base w-[168px]">
+            <button className="w-full py-4 px-8 flex items-center justify-center gap-2 group relative overflow-hidden cursor-pointer">
+              <span className="relative text-white font-medium flex items-center gap-2">
+                Visit Our Blog
+                <span className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1">
                 <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <path d="M11.5312 0H12.2812V9H10.7812V2.5625L1.5625 11.7812L1.03125 12.3125L0 11.25L0.53125 10.7188L9.75 1.5H3.28125V0H11.5312Z" fill="white" />
                 </svg>
@@ -144,6 +146,7 @@ const BlogSection: React.FC = () => {
             </span>
           </button>
         </GlassButton>
+        </Link>
       </div>
     </section>
   );
